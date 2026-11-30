@@ -7,6 +7,8 @@
 #include "core/cpu_core_private.h"
 #include "core/settings.h"
 
+#include "common-tests/temp_file.h"
+
 #include "common/error.h"
 #include "common/scoped_guard.h"
 
@@ -413,6 +415,70 @@ TEST(Cheats, ParseCodeInfoErrors)
   EXPECT_FALSE(Cheats::ImportCodesFromString(&codes, "[Code]\nOptionRange = 10:1\n80010000 0001\n",
                                              Cheats::FileFormat::DuckStation, true, &error));
   EXPECT_TRUE(error.IsValid());
+}
+
+TEST(Cheats, ParseOptionBases)
+{
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes,
+                                            "[Code]\nType = Gameshark\nActivation = EndFrame\n"
+                                            "Option = Padded:08\nOption = Padded2:010\nOption = Hex:0x10\n"
+                                            "Option = Binary:0b10\nOptionRange = 00:0100\n80010000 00??\n",
+                                            Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+
+  const Cheats::CodeInfo& code = codes.front();
+  ASSERT_EQ(code.options.size(), 4u);
+  EXPECT_EQ(code.options[0], Cheats::CodeOption("Padded", 8));
+  EXPECT_EQ(code.options[1], Cheats::CodeOption("Padded2", 10));
+  EXPECT_EQ(code.options[2], Cheats::CodeOption("Hex", 0x10));
+  EXPECT_EQ(code.options[3], Cheats::CodeOption("Binary", 2));
+  EXPECT_EQ(code.option_range_start, 0);
+  EXPECT_EQ(code.option_range_end, 100);
+}
+
+TEST(Cheats, OverrideCPUOverclockTrailingCharacters)
+{
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes,
+                                            "[Code]\nType = Gameshark\nActivation = EndFrame\n"
+                                            "OverrideCPUOverclock = 200%\n80010000 0001\n",
+                                            Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+  EXPECT_FALSE(codes.front().override_cpu_overclock.has_value());
+}
+
+TEST(Cheats, FindChtFilesWithHashInFileName)
+{
+  static constexpr std::string_view serial = "TEST-12345";
+  static constexpr GameHash hash = 0x0123456789ABCDEFull;
+
+  const std::string old_cheats = std::move(EmuFolders::Cheats);
+  const ScopedGuard restore_cheats = [&old_cheats]() { EmuFolders::Cheats = old_cheats; };
+  EmuFolders::Cheats = FileSystem::GetWorkingDirectory();
+
+  const auto is_found = [](std::string_view suffix) {
+    TempFile file(fmt::format("{}_{}", serial, suffix), "cht");
+    if (!file.IsValid() ||
+        !FileSystem::WriteStringToFile(file.GetPath().c_str(), "[Test]\nType = Gameshark\n80001000 0001\n"))
+    {
+      ADD_FAILURE() << "Failed to write " << file.GetPath();
+      return false;
+    }
+
+    return !Cheats::GetCodeInfoList(serial, hash, true, false, false).empty();
+  };
+
+  EXPECT_TRUE(is_found("0123456789ABCDEF"));
+  EXPECT_FALSE(is_found("0123456789ABCDEE"));
+
+  // Not a hash, even though it starts with hex digits.
+  EXPECT_TRUE(is_found("Deadline Extension"));
+  EXPECT_TRUE(is_found("60fps and widescreen"));
 }
 
 TEST(Cheats, ParseGamesharkCode)

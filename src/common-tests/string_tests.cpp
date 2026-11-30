@@ -4,6 +4,7 @@
 #include "common/string_util.h"
 
 #include <gtest/gtest.h>
+#include <limits>
 #include <string_view>
 #include <tuple>
 
@@ -310,15 +311,79 @@ TEST(StringUtil, FromCharsWithOptionalBase)
   ASSERT_TRUE(bin.has_value());
   ASSERT_EQ(*bin, 10);
 
-  // Test octal prefix
-  auto oct = StringUtil::FromCharsWithOptionalBase<int>("0123");
-  ASSERT_TRUE(oct.has_value());
-  ASSERT_EQ(*oct, 83); // 123 in octal = 83 in decimal
+  // Leading zeros are not an octal prefix
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0123"), 123);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("08"), 8);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0"), 0);
 
   // Test decimal (no prefix)
   auto dec = StringUtil::FromCharsWithOptionalBase<int>("123");
   ASSERT_TRUE(dec.has_value());
   ASSERT_EQ(*dec, 123);
+
+  // Test uppercase hex prefix
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0XFF"), 255);
+
+  // Test hex default base, 0 and 0b are digits rather than prefixes
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("80012345", 16), 0x80012345u);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0x80012345", 16), 0x80012345u);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("00012345", 16), 0x12345u);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0b1234", 16), 0xB1234u);
+
+  // Test decimal default base
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0123", 10), 123);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0xFF", 10), 255);
+
+  // Test negative, the sign precedes the prefix
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-16"), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-010"), -10);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x10"), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0b10"), -2);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x10", 10), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-10", 16), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0"), 0);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s8>("-0x80"), -128);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-2147483648"), std::numeric_limits<s32>::min());
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x80000000"), std::numeric_limits<s32>::min());
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s64>("-0x8000000000000000"), std::numeric_limits<s64>::min());
+  for (const std::string_view str :
+       {"-", "--5", "-0x", "0x-10", "-0x-10", "0b-1", "-junk", "-2147483649", "-0xffffffff", "0xffffffff"})
+    ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<s32>(str).has_value()) << str;
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<s8>("-129").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<u32>("-0x10").has_value());
+
+  // Test endptr
+  std::string_view endptr;
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x5 (0xfb)", -1, &endptr), -5);
+  ASSERT_EQ(endptr, " (0xfb)");
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0x10+4", 16, &endptr), 0x10u);
+  ASSERT_EQ(endptr, "+4");
+
+  // Test invalid
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<u32>("0x", 16).has_value());
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<u32>("", 16).has_value());
+}
+
+TEST(StringUtil, FromCharsExact)
+{
+  ASSERT_EQ(StringUtil::FromCharsExact<u32>("123"), 123u);
+  ASSERT_EQ(StringUtil::FromCharsExact<s32>("-123"), -123);
+  ASSERT_EQ(StringUtil::FromCharsExact<u32>("1F", 16), 0x1Fu);
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("junk").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("1junk").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("1 ").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("0x1F", 16).has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u8>("256").has_value());
+
+  ASSERT_EQ(StringUtil::FromCharsExact<float>("0.5"), 0.5f);
+  ASSERT_FALSE(StringUtil::FromCharsExact<float>("").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<float>("0.5x").has_value());
+
+  ASSERT_EQ(StringUtil::FromCharsExact<bool>("true"), true);
+  ASSERT_EQ(StringUtil::FromCharsExact<bool>("0"), false);
+  ASSERT_FALSE(StringUtil::FromCharsExact<bool>("truex").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<bool>("").has_value());
 }
 
 TEST(StringUtil, FromCharsFloatingPoint)
@@ -368,6 +433,17 @@ TEST(StringUtil, FromCharsBool)
   // Test invalid
   ASSERT_FALSE(StringUtil::FromChars<bool>("maybe", 10).has_value());
   ASSERT_FALSE(StringUtil::FromChars<bool>("2", 10).has_value());
+
+  // Partial words and empty strings are not accepted
+  for (const std::string_view str : {"", "t", "tru", "y", "o", "e", "enable", "f", "fals", "n", "of", "d", "disable"})
+    ASSERT_FALSE(StringUtil::FromChars<bool>(str, 10).has_value()) << str;
+
+  // Neither are trailing characters
+  for (const std::string_view str : {"truex", "true ", "10", "offx", "00"})
+    ASSERT_FALSE(StringUtil::FromChars<bool>(str, 10).has_value()) << str;
+
+  // Should not read past the end of the string
+  ASSERT_TRUE(StringUtil::FromChars<bool>(std::string_view("onx", 2), 10).value_or(false));
 }
 
 TEST(StringUtil, ToCharsIntegral)

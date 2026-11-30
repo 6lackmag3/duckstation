@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
+#include "temp_file.h"
+
 #include "common/binary_reader_writer.h"
 #include "common/small_string.h"
 
@@ -865,4 +867,29 @@ TEST(BinarySpanRoundTrip, MixedContent)
   EXPECT_EQ(reader.ReadSizePrefixedString(), "Payload"sv);
   EXPECT_FLOAT_EQ(reader.ReadFloat(), 2.5f);
   EXPECT_FALSE(reader.ReadBool());
+}
+
+//////////////////////////////////////////////////////////////////////////
+// BinaryFileWriter Tests
+//////////////////////////////////////////////////////////////////////////
+
+TEST(BinaryFileWriter, WriteCString)
+{
+  TempFile file("duckstation_test_binary_writer");
+  ASSERT_TRUE(file.Open("wb"));
+
+  BinaryFileWriter writer(file.GetFile());
+  EXPECT_TRUE(writer.WriteCString("Hello"));
+  EXPECT_TRUE(writer.WriteCString(""));
+  EXPECT_TRUE(writer.WriteCString("World!"));
+  ASSERT_TRUE(writer.Flush());
+  EXPECT_EQ(file.GetContents(), "Hello\0\0World!\0"sv);
+}
+
+TEST(BinaryFileWriter, WriteCStringWithoutFile)
+{
+  BinaryFileWriter writer;
+  EXPECT_FALSE(writer.WriteCString("Hello"));
+  EXPECT_FALSE(writer.WriteCString(""));
+  EXPECT_TRUE(writer.HasError());
 }

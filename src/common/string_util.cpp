@@ -9,6 +9,7 @@
 #include <charconv>
 #include <cstdio>
 #include <iomanip>
+#include <limits>
 #include <memory>
 
 #ifndef __APPLE__
@@ -247,31 +248,50 @@ std::optional<T> StringUtil::FromChars(const std::string_view str, const int bas
 
 template<typename T>
   requires std::is_integral_v<T>
-std::optional<T> StringUtil::FromCharsWithOptionalBase(const std::string_view str,
+std::optional<T> StringUtil::FromCharsWithOptionalBase(const std::string_view str, const int default_base /*= -1*/,
                                                        std::string_view* const endptr /*= nullptr*/)
 {
+  // The sign comes before the prefix. Parse as unsigned, because the magnitude of the minimum value doesn't fit in T.
+  if constexpr (std::is_signed_v<T>)
+  {
+    if (str.starts_with('-'))
+    {
+      using UnsignedT = std::make_unsigned_t<T>;
+      const std::optional<UnsignedT> magnitude =
+        FromCharsWithOptionalBase<UnsignedT>(str.substr(1), default_base, endptr);
+      if (!magnitude.has_value() || magnitude.value() > (static_cast<UnsignedT>(std::numeric_limits<T>::max()) + 1u))
+        return std::nullopt;
+
+      return static_cast<T>(UnsignedT{0} - magnitude.value());
+    }
+  }
+
   int base;
   std::string_view data;
-  if (str.starts_with("0x"))
+  if (str.starts_with("0x") || str.starts_with("0X"))
   {
     base = 16;
     data = str.substr(2);
+  }
+  else if (default_base >= 0)
+  {
+    base = default_base;
+    data = str;
   }
   else if (str.starts_with("0b"))
   {
     base = 2;
     data = str.substr(2);
   }
-  else if (str.starts_with("0") && str.length() > 1)
-  {
-    base = 8;
-    data = str.substr(1);
-  }
   else
   {
     base = 10;
     data = str;
   }
+
+  // The sign can't come after the prefix.
+  if (data.starts_with('-'))
+    return std::nullopt;
 
   if (endptr)
     return FromChars<T>(data, base, endptr);
@@ -355,7 +375,8 @@ std::string StringUtil::ToChars(const T value)
 #define X(T)                                                                                                           \
   template std::optional<T> StringUtil::FromChars<T>(const std::string_view, const int);                               \
   template std::optional<T> StringUtil::FromChars<T>(const std::string_view, const int, std::string_view* const);      \
-  template std::optional<T> StringUtil::FromCharsWithOptionalBase<T>(const std::string_view, std::string_view* const); \
+  template std::optional<T> StringUtil::FromCharsWithOptionalBase<T>(const std::string_view, const int,                \
+                                                                     std::string_view* const);                         \
   template std::string StringUtil::ToChars<T>(const T, const int);
 TO_FROM_CHARS_INTEGRAL_TYPES(X);
 #undef X
@@ -376,16 +397,14 @@ TO_FROM_CHARS_FLOATING_POINT_TYPES(X);
 template<>
 std::optional<bool> StringUtil::FromChars(const std::string_view str, int base)
 {
-  if (Strncasecmp("true", str.data(), str.length()) == 0 || Strncasecmp("yes", str.data(), str.length()) == 0 ||
-      Strncasecmp("on", str.data(), str.length()) == 0 || Strncasecmp("1", str.data(), str.length()) == 0 ||
-      Strncasecmp("enabled", str.data(), str.length()) == 0)
+  if (EqualNoCase(str, "true") || EqualNoCase(str, "yes") || EqualNoCase(str, "on") || EqualNoCase(str, "1") ||
+      EqualNoCase(str, "enabled"))
   {
     return true;
   }
 
-  if (Strncasecmp("false", str.data(), str.length()) == 0 || Strncasecmp("no", str.data(), str.length()) == 0 ||
-      Strncasecmp("off", str.data(), str.length()) == 0 || Strncasecmp("0", str.data(), str.length()) == 0 ||
-      Strncasecmp("disabled", str.data(), str.length()) == 0)
+  if (EqualNoCase(str, "false") || EqualNoCase(str, "no") || EqualNoCase(str, "off") || EqualNoCase(str, "0") ||
+      EqualNoCase(str, "disabled"))
   {
     return false;
   }
