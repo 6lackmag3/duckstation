@@ -6,8 +6,12 @@
 #include "core/system.h"
 
 #include "util/ini_settings_interface.h"
+#include "util/input_manager.h"
 
 #include <gtest/gtest.h>
+
+#include <limits>
+#include <tuple>
 
 TEST(Settings, LoadUsesDefaultsAndClamps)
 {
@@ -22,6 +26,31 @@ TEST(Settings, LoadUsesDefaultsAndClamps)
   EXPECT_TRUE(s.gpu_automatic_resolution_scale);
   EXPECT_EQ(s.gpu_renderer, Settings::DEFAULT_GPU_RENDERER);
   EXPECT_EQ(s.gpu_multisamples, 1);
+}
+
+// Overclock ratios are reduced, so large numerators can't overflow the SPU's tick divider.
+TEST(Settings, LoadReducesOverclockRatio)
+{
+  for (const auto [numerator, denominator, expected_numerator, expected_denominator] :
+       {std::tuple<u32, u32, u32, u32>{16777216, 16777216, 1, 1},
+        {30000000, 10000000, 3, 1},
+        {16777217, 16777216, 1, 1},
+        {4000000000u, 3000000000u, 4, 3},
+        {1, 10000000, 1, 100}})
+  {
+    SCOPED_TRACE(numerator);
+    INISettingsInterface si;
+    si.SetBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", true);
+    si.SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", numerator);
+    si.SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", denominator);
+
+    Settings s;
+    s.Load(si, si);
+    EXPECT_EQ(s.cpu_overclock_numerator, expected_numerator);
+    EXPECT_EQ(s.cpu_overclock_denominator, expected_denominator);
+    EXPECT_LE(static_cast<u64>(s.cpu_overclock_numerator) * 768,
+              static_cast<u64>(std::numeric_limits<TickCount>::max()));
+  }
 }
 
 TEST(Settings, LoadNegativeUnsignedUsesDefault)
@@ -144,6 +173,39 @@ TEST(Settings, CopyOptionalGroups)
   EXPECT_EQ(dst.GetStringValue("PostProcessing/Stage1", "ShaderName"), "A");
   EXPECT_FALSE(dst.ContainsValue("PostProcessing/Stage1", "Strength"));
   EXPECT_FALSE(dst.ContainsValue("PostProcessing/Stage2", "ShaderName"));
+}
+
+TEST(Settings, DefaultControllerConfigOnlyWritesBindings)
+{
+  INISettingsInterface si;
+  si.SetStringValue("Pad1", "Type", "DigitalController");
+  si.SetStringValue("Pad2", "Type", "DigitalController");
+  si.SetStringValue("Pad2", "Up", "Keyboard/Up");
+
+  Settings::SetDefaultControllerConfig(si);
+  EXPECT_TRUE(si.ContainsValue("Pad1", "Up"));
+  EXPECT_TRUE(si.ContainsValue("Pad1", "LUp"));
+  EXPECT_FALSE(si.ContainsValue("Pad1", "Type"));
+  EXPECT_FALSE(si.ContainsValue("Pad2", "Up"));
+  EXPECT_FALSE(si.ContainsValue("Pad2", "Type"));
+
+  Settings s;
+  s.Load(si, si);
+  EXPECT_EQ(s.controller_types[0], Settings::DEFAULT_CONTROLLER_1_TYPE);
+  EXPECT_EQ(s.controller_types[1], Settings::DEFAULT_CONTROLLER_2_TYPE);
+}
+
+TEST(Settings, CopyConfigurationOnlyCopiesPresentControllerTypes)
+{
+  INISettingsInterface src, dst;
+  src.SetStringValue("Pad1", "LUp", "Keyboard/W");
+  src.SetStringValue("Pad2", "Type", "DigitalController");
+  dst.SetStringValue("Pad1", "Type", "DigitalController");
+
+  InputManager::CopyConfiguration(&dst, src, true, false, true, false);
+  EXPECT_FALSE(dst.ContainsValue("Pad1", "Type"));
+  EXPECT_EQ(dst.GetStringValue("Pad1", "LUp"), "Keyboard/W");
+  EXPECT_EQ(dst.GetStringValue("Pad2", "Type"), "DigitalController");
 }
 
 TEST(Settings, ParseDisplayAspectRatio)

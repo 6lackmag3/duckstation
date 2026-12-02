@@ -147,7 +147,7 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>Track Unpromoted Achievements</source>
-        <translation>미승격 업적 추적</translation>
+        <translation>미승격 도전 과제 추적</translation>
     </message>
     <message>
         <source>Enable Sound Effects</source>
@@ -258,11 +258,11 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
-        <translation>미승격 업적 테스트</translation>
+        <translation>미승격 도전 과제 테스트</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>활성화하면 DuckStation이 미승격 업적을 추적합니다. 해제 기록은 로컬에 저장되며 RetroAchievements로 전송되지 않습니다.</translation>
+        <translation>활성화하면 DuckStation이 미승격 도전 과제를 추적합니다. 달성 기록은 로컬에 저장되며 RetroAchievements로 전송되지 않습니다.</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
@@ -560,10 +560,6 @@ Unread messages: {}</source>
         <extracomment>Summary for login notification.</extracomment>
         <translation>점수: {} ({} 캐주얼)
 읽지 않은 메시지: {}</translation>
-    </message>
-    <message>
-        <source>Achievements Unavailable</source>
-        <translation>도전 과제를 사용할 수 없음</translation>
     </message>
     <message>
         <source>Score: {} ({} casual)</source>
@@ -940,11 +936,11 @@ Error: {}</source>
     </message>
     <message>
         <source>You have unlocked {0} of {1} unpromoted achievements, earning {2} of {3} possible points.</source>
-        <translation>미승격 업적 {1}개 중 {0}개를 달성하여 가능한 {3}점 중 {2}점을 획득했습니다.</translation>
+        <translation>미승격 도전 과제 {1}개 중 {0}개를 달성하여 가능한 {3}점 중 {2}점을 획득했습니다.</translation>
     </message>
     <message>
         <source>Reset Unpromoted Unlocks</source>
-        <translation>미승격 업적 달성 기록 초기화</translation>
+        <translation>미승격 도전 과제 달성 기록 초기화</translation>
     </message>
     <message>
         <source>{:.1f}% of players have this achievement</source>
@@ -1055,7 +1051,7 @@ Error: {}</source>
     </message>
     <message>
         <source>Readahead Sectors:</source>
-        <translation>미리 읽기 섹터:</translation>
+        <translation>미리 읽을 섹터 수:</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1167,7 +1163,7 @@ Error: {}</source>
     </message>
     <message>
         <source>Readahead Sectors</source>
-        <translation>미리 읽기 섹터</translation>
+        <translation>미리 읽을 섹터 수</translation>
     </message>
     <message numerus="yes">
         <source>%n sectors</source>
@@ -1717,11 +1713,6 @@ Error: {}</source>
         <translation>인터페이스</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>영상</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>음향</translation>
@@ -2148,11 +2139,6 @@ Current Binding: %s</source>
         <translation>게임 목록에서 각 게임 옆에 표시할 이미지를 선택합니다.</translation>
     </message>
     <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>영상 설정</translation>
-    </message>
-    <message>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>알림</translation>
@@ -2210,12 +2196,12 @@ Current Binding: %s</source>
     <message>
         <source>Track Unpromoted Achievements</source>
         <comment>settings_track_unpromoted_achievements</comment>
-        <translation>미승격 업적 추적</translation>
+        <translation>미승격 도전 과제 추적</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
         <comment>settings_summary_track_unpromoted_achievements</comment>
-        <translation>활성화하면 DuckStation이 미승격 업적을 추적합니다. 해제 기록은 로컬에 저장되며 RetroAchievements로 전송되지 않습니다.</translation>
+        <translation>활성화하면 DuckStation이 미승격 도전 과제를 추적합니다. 달성 기록은 로컬에 저장되며 RetroAchievements로 전송되지 않습니다.</translation>
     </message>
     <message>
         <source>Not Logged In.</source>
@@ -3499,6 +3485,36 @@ Current Binding: %s</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>메모리 카드</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>밤의 정원</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>신문지</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>고대비</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>빙하</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>신스웨이브</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>없음(2배속)</translation>
@@ -3574,6 +3590,11 @@ Current Binding: %s</source>
         <translation>에뮬레이션</translation>
     </message>
     <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>그래픽</translation>
+    </message>
+    <message>
         <source>Start BIOS</source>
         <comment>game_list_start_bios</comment>
         <translation>바이오스 시작</translation>
@@ -3607,6 +3628,11 @@ Current Binding: %s</source>
         <source>Back</source>
         <comment>dialog_back</comment>
         <translation>뒤로</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>초기화</translation>
     </message>
     <message>
         <source>Controller Settings</source>
@@ -4169,6 +4195,11 @@ Current Binding: %s</source>
         <translation>고급 렌더링</translation>
     </message>
     <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>그래픽 설정</translation>
+    </message>
+    <message>
         <source>From Game List</source>
         <comment>emulation_menu_change_media_game_list</comment>
         <translation>게임 목록에서</translation>
@@ -4453,7 +4484,7 @@ Current Binding: %s</source>
         <comment>achievement_unpromoted_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
         <translation>
-            <numerusform>미승격 업적 %2$d개 중 %1$d개를 해제하여 가능한 점수 %4$d점 중 %3$d점을 획득했습니다.</numerusform>
+            <numerusform>미승격 도전 과제 %2$d개 중 %1$d개를 달성하여 가능한 %4$d점 중 %3$d점을 획득했습니다.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -4472,17 +4503,17 @@ Current Binding: %s</source>
     <message>
         <source>Reset Unpromoted Achievement</source>
         <comment>achievement_reset_unpromoted_title</comment>
-        <translation>미승격 업적 초기화</translation>
+        <translation>미승격 도전 과제 달성 기록 초기화</translation>
     </message>
     <message>
         <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
         <comment>achievement_reset_unpromoted_message</comment>
-        <translation>‘%1$s’의 해제 상태를 제거합니다. 이 작업은 취소할 수 없습니다.</translation>
+        <translation>‘%1$s’의 달성 기록이 삭제됩니다. 이 작업은 취소할 수 없습니다.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
-        <translation>미승격 업적 해제 상태를 초기화했습니다.</translation>
+        <translation>미승격 도전 과제 달성 기록을 초기화했습니다.</translation>
     </message>
     <message>
         <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
@@ -4597,7 +4628,7 @@ Current Binding: %s</source>
     <message>
         <source>Outside Big Picture</source>
         <comment>touchscreen_controller_show_outside_big_picture</comment>
-        <translation>Big Picture 외부에서</translation>
+        <translation>빅피처 모드가 아닐 때</translation>
     </message>
     <message>
         <source>Always</source>
@@ -4782,7 +4813,7 @@ Current Binding: %s</source>
     <message>
         <source>The sequence is empty. Add inputs and waits, use Quick Setup, or record it from a controller.</source>
         <comment>edit_macro_sequence_empty</comment>
-        <translation>시퀀스가 비어 있습니다. 입력과 대기를 추가하거나 빠른 설정을 사용하거나 컨트롤러로 녹화하세요.</translation>
+        <translation>시퀀스가 비어 있습니다. 입력과 대기를 추가하거나, 빠른 설정을 사용하거나, 컨트롤러 입력을 기록하세요.</translation>
     </message>
     <message>
         <source>Add Input</source>
@@ -4898,17 +4929,17 @@ Current Binding: %s</source>
     <message>
         <source>Record</source>
         <comment>edit_macro_record</comment>
-        <translation>녹화</translation>
+        <translation>기록</translation>
     </message>
     <message>
         <source>Stop Recording</source>
         <comment>edit_macro_stop_recording</comment>
-        <translation>녹화 중지</translation>
+        <translation>기록 중지</translation>
     </message>
     <message>
         <source>Recording. Press the inputs of the sequence on a controller or keyboard, then tap Stop. Touchscreen input is not recorded.</source>
         <comment>edit_macro_recording_message</comment>
-        <translation>녹화 중입니다. 컨트롤러나 키보드로 시퀀스를 입력한 후 ‘녹화 중지’를 탭하세요. 터치스크린 입력은 녹화되지 않습니다.</translation>
+        <translation>입력을 기록하고 있습니다. 컨트롤러나 키보드로 시퀀스를 입력한 다음 ‘기록 중지’를 탭하세요. 터치스크린 입력은 기록되지 않습니다.</translation>
     </message>
     <message>
         <source>Enable Game Vibration</source>
@@ -5231,6 +5262,11 @@ Current Binding: %s</source>
         <translation>RA 해시</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>후처리 설정 복사</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>게임을 실행하기 전에 몇 가지 설정만 하면 됩니다.</translation>
@@ -5475,7 +5511,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>단계 작업</translation>
+        <translation>셰이더 단계 작업</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -5540,7 +5576,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>오버레이 이미지의 투명도를 사용하여 게임을 혼합합니다.</translation>
+        <translation>오버레이 이미지의 투명도에 따라 게임 화면의 밝기를 조정합니다.</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -6588,6 +6624,16 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>게임이 CD-ROM을 정지하면 게임의 다음 디스크로 자동 전환합니다. 모든 게임에서 작동하는 것은 아닙니다.</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>렌더러, 해상도, 화면 및 스크린샷</translation>
+    </message>
+    <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>프레임 속도</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>하향 표본화 화면 표시 크기</translation>
@@ -6598,6 +6644,201 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>최종 이미지에 적용할 해상도 배율을 선택합니다. 1배를 선택하면 원래 콘솔 해상도로 다운샘플링됩니다.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>텍스처 덤핑 활성화</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>교체할 수 있도록 텍스처를 이미지 파일로 덤프합니다. 일부 게임에서는 이 기능을 사용할 수 없습니다. 덤프에 많은 저장 공간이 필요할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>업로드 항상 추적</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>필요 여부에 관계없이 텍스처 업로드 추적을 강제로 활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>교체된 텍스처 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>교체용 텍스처가 이미 로드된 원본 텍스처를 덤프합니다.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>비디오램 쓰기 덤핑 활성화</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>교체할 수 있는 배경을 덤프 디렉터리에 저장합니다. 덤프에 많은 저장 공간이 필요할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>텍스처 교체 설정</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>텍스처 교체 동작을 세부적으로 조정합니다.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>이 대화상자의 모든 텍스처 교체 설정을 기본값으로 되돌립니다. 계속하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>텍스처 덤핑 모드</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>텍스처 페이지 덤프</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>텍스처는 페이지 모드 또는 쓰기 추적 모드에서 덤프할 수 있습니다. 어느 방식으로 덤프했든 교체용 텍스처를 불러올 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>전체 텍스처 페이지 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>그려진 영역만 처리하는 대신 256×256 크기의 텍스처 페이지 전체를 덤프하고 교체합니다. 페이지 모드에서만 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>C16 텍스처 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>주로 동영상과 후처리에 쓰이는 직접 색상 텍스처(16비트)를 덤프합니다. 끄면 불필요한 덤프가 줄지만 일부 게임에서는 이 옵션이 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>팔레트 범위 줄이기</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>팔레트를 사용된 색상으로 제한하여 중복을 줄이고 메탈 기어 솔리드 등 일부 게임에서 8비트 텍스처 교체의 안정성을 높입니다.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>쓰기 추적 옵션</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>쓰기 병합 최대 너비</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>쓰기 병합 최대 높이</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>이 크기 이하의 비디오램 쓰기를 왼쪽이나 위의 직전 쓰기와 병합합니다. 텍스처를 한 줄씩 업로드하는 게임에 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>최대 부분 덮어쓰기 횟수</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>비디오램 쓰기 추적을 중단하기 전에 허용할 부분 덮어쓰기 횟수를 지정합니다. 그란 투리스모 등 일부 게임에 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>복사를 쓰기로 처리</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>추적 중인 쓰기 영역으로의 비디오램 복사를 새 쓰기로 처리합니다. 파이널 판타지 VIII처럼 복사로 애니메이션 텍스처를 만드는 게임에 필요하지만 중복 덤프가 생깁니다.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>교체 텍스처에 쌍선형 크기 조정 적용</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>같은 페이지의 텍스처 배율이 서로 다르거나 텍스처가 페이지 전체를 덮지 않을 때 쌍선형 필터링으로 교체용 텍스처의 크기를 조정합니다.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>텍스처 덤핑 옵션</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>덤프할 최소 너비</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>덤프될 텍스처의 최소 크기를 결정합니다. 이 값보다 작은 크기의 텍스처는 무시됩니다.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>덤프할 최소 높이</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>알파 채널 설정</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 텍스처를 덤프합니다.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 배경을 덤프합니다.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>배경 덤프 옵션</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>배경 덤핑 모드에서 덤프할 비디오램 쓰기의 최소 크기를 지정합니다. 이 크기보다 작은 업로드는 무시됩니다.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>게임 시작 시 SPU 초기화</translation>
@@ -6606,6 +6847,166 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>게임 시작 시 SPU를 초기화하여 SPU를 초기화하지 않는 게임에서 남아 있는 BIOS 잔향을 제거합니다. 빠른 부팅 시에는 효과가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>컴퓨트 셰이더 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>컴퓨트 셰이더 사용을 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>압축 텍스처 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>압축 텍스처 사용을 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>메모리 가져오기 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>호스트 메모리 가져오기를 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>래스터라이저 순서 뷰 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>래스터라이저 순서 뷰 사용을 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>와이어프레임 렌더링</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>일반 삼각형 렌더링에 와이어프레임/선 보기를 덧씌우거나 렌더링을 해당 보기로 대체합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>텍스처 비활성화</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>GPU의 텍스처 에뮬레이션을 비활성화하여 모든 프리미티브가 정점 색상만 표시하도록 강제합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>정점 조명 비활성화</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>GPU의 정점 조명을 비활성화하여 모든 프리미티브가 원래 텍스처 색상으로만 표시되도록 합니다.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>리컴파일러 메모리 예외 활성화</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>정렬 예외와 버스 예외를 활성화합니다. 이 기능이 필요한 것으로 알려진 게임은 없습니다.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>반투명 다각형 깊이 테스트</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>반투명 다각형에 깊이 테스트를 적용합니다. 일반적으로 그림자가 여기에 포함되며, 깊이 테스트를 켜면 이러한 다각형이 지면을 뚫고 들어갈 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>기하 공차</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>정밀 값을 버리는 기준이 되는 임계값을 설정합니다. 값을 비교한 차이가 이 임계값을 넘으면 정밀 값을 버립니다. 일부 게임에서 그래픽 오류를 줄이는 데 도움이 될 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>아날로그 입력용 런어헤드</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>아날로그 입력이 변경될 때 런어헤드를 활성화하며, 시스템 요구 사항이 크게 증가합니다.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>저장 상태에서 장치 불러오기</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>이 기능을 활성화하면 저장 상태를 불러올 때 메모리 카드와 컨트롤러를 덮어씁니다.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>MDEC 사용 시 읽기 가속 비활성화</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>동영상을 감지하여 XA 스트리밍 오디오를 사용하지 않는 게임에서 읽기 가속을 비활성화하려고 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>SBI 파일 없이 부팅 허용</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>필수 SBI 파일 없이도 부팅을 계속할 수 있습니다. 이러한 게임은 제대로 실행되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>GPU 사용량 표시</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>화면 오른쪽 위에 호스트의 GPU 사용량을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>로그 파일 타임스탬프</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>애플리케이션을 시작한 뒤 경과한 시간을 로그 파일에 기록합니다.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -6732,7 +7133,7 @@ ${serial}: Serial of the game.</source>
         <translation>${title}: 게임 제목.
 ${savetitle}: 지역 접미사가 포함된 게임의 저장용 제목.
 ${localizedtitle}: 게임의 원래 언어로 현지화된 제목.
-${filetitle}: 게임 파일명에서 이름에 해당하는 부분.
+${filetitle}: 확장자를 제외한 게임 파일 이름.
 ${serial}: 게임 일련번호.</translation>
     </message>
     <message>
@@ -6915,11 +7316,6 @@ ${serial}: 게임 일련번호.</translation>
         <translation>속도, 지연 시간, 되감기 및 상태 저장</translation>
     </message>
     <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>렌더러, 해상도, 화면 및 스크린샷</translation>
-    </message>
-    <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
         <translation>음량 및 사운드 출력 설정</translation>
@@ -6977,7 +7373,7 @@ ${serial}: 게임 일련번호.</translation>
     <message>
         <source>Controller type and bindings</source>
         <comment>controller_settings_tab_port_summary</comment>
-        <translation>컨트롤러 유형 및 버튼 할당</translation>
+        <translation>컨트롤러 유형 및 입력 매핑</translation>
     </message>
     <message>
         <source>Shortcuts for emulator actions</source>
@@ -7101,11 +7497,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>시스템에 표시하기 위해 인터레이스 프레임을 프로그레시브 프레임으로 변환하는 데 사용되는 알고리즘을 결정합니다.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>영상 타이밍 강제 적용</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9673,26 +10064,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>게임이 CD-ROM 모터를 멈추면 자동으로 게임의 다음 디스크로 전환합니다. 게임의 마지막 디스크가 이미 선택된 경우 전환이 발생하지 않습니다. &lt;strong&gt;모든 게임에서 작동하는 것은 아닙니다.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>CPU 오버클럭을 활성화하면 게임이 중단되고 버그가 발생하며 성능이 저하되고 시스템 요구 사항이 크게 증가할 수 있습니다.
-
-이 옵션을 활성화하면 오버클럭을 비활성화한 상태에서도 버그가 발생하는지 확인하지 않는 한 버그 보고서를 작성하지 않는 데 동의하는 것입니다.
-
-이 경고는 한 번만 표시됩니다.</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>예, 보고하기 전에 오버클럭을 하지 않고 버그를 확인하겠습니다.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>아니오, 안전한 곳으로 데려다주세요.</translation>
-    </message>
-    <message>
         <source>CPU Overclocking Warning</source>
         <translation>CPU 오버클럭 경고</translation>
     </message>
@@ -9734,14 +10105,6 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>컨트롤러 {}가 게임에 의해 디지털 모드로 고정되어 있습니다.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>{} 컨트롤러가 JogCon 모드로 전환되었습니다.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>{} 컨트롤러가 디지털 모드로 전환되었습니다.</translation>
     </message>
 </context>
 <context>
@@ -9797,6 +10160,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller %1 %2</source>
         <translation>컨트롤러 %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>컨트롤러 포트 %1에 연결된 컨트롤러가 없습니다.
+연결하려면 위에서 컨트롤러 유형을 선택하세요.</translation>
     </message>
     <message>
         <source>Axes</source>
@@ -9963,6 +10332,10 @@ This warning will only be shown once.</source>
     <message>
         <source>Select</source>
         <translation>선택</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>모드 LED</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10475,6 +10848,10 @@ This warning will only be shown once.</source>
         <translation>R</translation>
     </message>
     <message>
+        <source>Mode LED</source>
+        <translation>모드 LED</translation>
+    </message>
+    <message>
         <source>Face Buttons</source>
         <translation>페이스 버튼</translation>
     </message>
@@ -10791,7 +11168,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Record</source>
-        <translation>녹화</translation>
+        <translation>기록</translation>
     </message>
     <message>
         <source>Replaces the sequence with one which holds a button, or toggles it on and off every N frames (turbo).</source>
@@ -11158,22 +11535,6 @@ This file is approximately 206KB, do you want to download it now?</source>
     <message>
         <source>Failed to save state: %1</source>
         <translation>상태 저장 실패 : %1</translation>
-    </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>이미지 없음</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>게임 : %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>영상 : %1 FPS(%2%)</translation>
     </message>
 </context>
 <context>
@@ -12237,6 +12598,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>되감기</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> 프레임</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>소프트웨어 렌더러 사용 (VRAM 절약 모드)</translation>
+    </message>
+    <message>
         <source>Runahead:</source>
         <translation>선행 실행 :</translation>
     </message>
@@ -12337,6 +12706,30 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>선택됨</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;되감기 활성화:&lt;/b&gt; 에뮬레이션 상태를 주기적으로 저장하여 플레이 중 실수했을 때 되감을 수 있게 합니다.&lt;br&gt; &lt;b&gt;되감기 저장 빈도:&lt;/b&gt; 되감기용 상태를 얼마나 자주 저장할지 설정합니다. 저장 빈도가 높을수록 시스템 요구 사항이 높아집니다.&lt;br&gt; &lt;b&gt;되감기 버퍼 크기:&lt;/b&gt; 되감기용으로 유지할 저장 상태의 수입니다. 값이 클수록 메모리가 더 많이 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>VRAM을 추가로 사용하지 않도록 되감기용 상태를 만들 때 소프트웨어 렌더러를 사용합니다. 해상도를 높여 렌더링하는 경우 되감기에 필요한 시스템 리소스를 크게 줄일 수 있어 특히 유용합니다.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>%n프레임(%1초) 되감기에 필요한 메모리: RAM %2, VRAM %3.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>%n프레임(%1초) 되감기에 필요한 메모리: RAM %2.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>선행 실행이 활성화되어 되감기를 사용할 수 없습니다. 선행 실행을 사용하면 시스템 요구 사항이 크게 높아집니다.</translation>
+    </message>
+    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>디스플레이가 새로 고쳐질 때까지 기다렸다가 각 프레임을 표시합니다. 화면 위쪽과 아래쪽에 서로 다른 프레임이 표시되는 티어링 현상을 방지합니다. &lt;strong&gt;GSync/FreeSync 디스플레이에서도 이 설정을 켜 두세요. 그렇지 않으면 티어링이 발생할 수 있습니다.&lt;/strong&gt;</translation>
     </message>
@@ -12377,26 +12770,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>주기적으로 상태를 저장하여 플레이 중 실수한 부분을 되돌릴 수 있습니다.</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>되감기 저장 빈도</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>되감기 상태를 생성하는 빈도입니다. 빈도가 높을수록 더 높은 시스템 성능이 필요합니다.</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>되감기 버퍼 크기</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>되감기 상태에 사용할 메모리 예약량입니다. 되감을 수 있는 시간을 결정합니다.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>%1MB 되감기 버퍼에는 상태 %n개가 저장되며, 최대 %2초까지 되감을 수 있습니다.</numerusform>
-        </translation>
+        <translation>%1MB 되감기 버퍼에는 상태를 %n개까지 저장할 수 있으며, 최대 %2초까지 되감을 수 있습니다.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12439,7 +12822,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Used for storing compiled shaders, game list data, and downloaded achievement images.</source>
-        <translation>컴파일된 셰이더, 게임 목록 데이터, 다운로드한 업적 이미지를 저장합니다.</translation>
+        <translation>컴파일된 셰이더, 게임 목록 데이터, 다운로드한 도전 과제 이미지를 저장합니다.</translation>
     </message>
     <message>
         <source>Cheats Directory</source>
@@ -12455,7 +12838,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>게임 격자 및 Big Picture UI에 표시할 커버를 저장합니다.</translation>
+        <translation>게임 격자 및 빅피처 UI에 표시할 커버를 저장합니다.</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -12511,7 +12894,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Files placed here override the bundled resources. Also used for custom themes and Big Picture backgrounds.</source>
-        <translation>여기에 둔 파일은 기본 포함 리소스를 덮어씁니다. 사용자 지정 테마와 Big Picture 배경에도 사용됩니다.</translation>
+        <translation>여기에 둔 파일은 기본 포함 리소스를 덮어씁니다. 사용자 지정 테마와 빅피처 배경에도 사용됩니다.</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -12699,10 +13082,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Enables smooth scrolling of menus in the Big Picture UI.</source>
         <translation>빅피처 UI에서 메뉴를 부드럽게 스크롤할 수 있습니다.</translation>
-    </message>
-    <message>
-        <source>Genre: </source>
-        <translation>장르 : </translation>
     </message>
     <message>
         <source>Achievement Notifications</source>
@@ -12918,7 +13297,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>모든 버튼 할당</translation>
+        <translation>모든 입력 매핑</translation>
     </message>
     <message>
         <source>Border Overlay</source>
@@ -13014,10 +13393,6 @@ You cannot undo this action.</source>
         <translation>메뉴 닫기</translation>
     </message>
     <message>
-        <source>Compatibility: </source>
-        <translation>호환성 : </translation>
-    </message>
-    <message>
         <source>Configuration</source>
         <translation>설정</translation>
     </message>
@@ -13076,6 +13451,10 @@ You cannot undo this action.</source>
     <message>
         <source>Copies the global controller configuration to this game.</source>
         <translation>전역 컨트롤러 구성을 이 게임에 복사합니다.</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>복사</translation>
     </message>
     <message>
         <source>Copy Global Settings</source>
@@ -13608,14 +13987,6 @@ Error was:</source>
         <translation>언어</translation>
     </message>
     <message>
-        <source>Language: </source>
-        <translation>언어 : </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>마지막 플레이 : </translation>
-    </message>
-    <message>
         <source>Launch Options</source>
         <translation>실행 옵션</translation>
     </message>
@@ -13729,6 +14100,14 @@ Please check your username and password, and try again.</source>
         <translation>커서 이동</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>포커스를 잃으면 음소거</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>창을 최소화하거나 다른 애플리케이션으로 전환하면 음소거하고, 돌아오면 음소거를 해제합니다.</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>탐색</translation>
     </message>
@@ -13780,6 +14159,14 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Press To Toggle</source>
         <translation>전환하려면 누르기</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>비활성 상태에서 프레임 속도 낮추기</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>다른 애플리케이션으로 전환하면 절전을 위해 인터페이스의 프레임 속도를 낮춥니다.</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -14042,10 +14429,6 @@ Please check your username and password, and try again.</source>
         <translation>그룹 해제됨</translation>
     </message>
     <message>
-        <source>Unknown File Size</source>
-        <translation>알 수 없는 파일 크기</translation>
-    </message>
-    <message>
         <source>Use Old MDEC Routines</source>
         <translation>기존 MDEC 루틴 사용</translation>
     </message>
@@ -14138,16 +14521,8 @@ Please check your username and password, and try again.</source>
         <translation>%uMB</translation>
     </message>
     <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0} MB 되감기 버퍼에는 상태 {1}개가 저장되며, 최대 {2:.2f}초까지 되감을 수 있습니다.</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>도전 과제 : </translation>
-    </message>
-    <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
-        <translation>현재 게임의 모든 미승격 업적 진행 상황이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</translation>
+        <translation>현재 게임의 모든 미승격 도전 과제 진행 상황이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
         <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
@@ -14662,10 +15037,6 @@ Please check your username and password, and try again.</source>
         <translation>CD 음소거</translation>
     </message>
     <message>
-        <source>No Game Selected</source>
-        <translation>선택한 게임 없음</translation>
-    </message>
-    <message>
         <source>No games found.</source>
         <translation>게임을 찾을 수 없습니다.</translation>
     </message>
@@ -14884,11 +15255,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Record</source>
-        <translation>녹화</translation>
-    </message>
-    <message>
-        <source>Release Date: </source>
-        <translation>공개일 : </translation>
+        <translation>기록</translation>
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
@@ -14916,11 +15283,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Reset Unpromoted Achievement</source>
-        <translation>미승격 업적 초기화</translation>
+        <translation>미승격 도전 과제 달성 기록 초기화</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
-        <translation>미승격 업적 달성 기록 초기화</translation>
+        <translation>미승격 도전 과제 달성 기록 초기화</translation>
     </message>
     <message>
         <source>Resets all settings to the defaults.</source>
@@ -15006,10 +15373,6 @@ Please check your username and password, and try again.</source>
         <translation>게임에 도전 과제가 있거나 마스터했을 때 게임 그리드에 트로피 아이콘을 표시합니다.</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>크기 : </translation>
-    </message>
-    <message>
         <source>Start Download</source>
         <translation>내려받기 시작</translation>
     </message>
@@ -15035,15 +15398,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>The inputs this macro plays, recorded or set up from a single button.</source>
-        <translation>이 매크로가 재생할 입력입니다. 입력을 녹화하거나 버튼 하나로 설정할 수 있습니다.</translation>
+        <translation>이 매크로가 재생할 입력입니다. 입력을 기록하거나 버튼 하나로 설정할 수 있습니다.</translation>
     </message>
     <message>
         <source>Theme</source>
         <translation>테마</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>플레이 시간 : </translation>
     </message>
     <message>
         <source>To use achievements, please log in with your retroachievements.org account.</source>
@@ -15059,11 +15418,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
-        <translation>미승격 업적 해제 상태를 초기화했습니다.</translation>
+        <translation>미승격 도전 과제 달성 기록을 초기화했습니다.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlocks reset.</source>
-        <translation>미승격 업적 해제 상태를 초기화했습니다.</translation>
+        <translation>미승격 도전 과제 달성 기록을 초기화했습니다.</translation>
     </message>
     <message>
         <source>Update Progress</source>
@@ -15664,10 +16023,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>지역 코드</translation>
     </message>
     <message>
-        <source>Region: </source>
-        <translation>지역 코드 :</translation>
-    </message>
-    <message>
         <source>Reload Shaders</source>
         <translation>셰이더 다시 불러오기</translation>
     </message>
@@ -15752,6 +16107,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>플레이 시간 초기화</translation>
     </message>
     <message>
+        <source>%d Frames</source>
+        <translation>%d프레임</translation>
+    </message>
+    <message>
         <source>Apply</source>
         <translation>적용</translation>
     </message>
@@ -15780,12 +16139,52 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>빅피처 UI와 도전 과제 알림에서 재생되는 효과음의 음량을 조절합니다.</translation>
     </message>
     <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>미디어 캡처 설정 복사</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>후처리 설정 복사</translation>
+    </message>
+    <message>
         <source>Depth Bias</source>
         <translation>심도 바이어스</translation>
     </message>
     <message>
         <source>Determines how the game list is displayed.</source>
         <translation>게임 목록을 표시하는 방식을 정합니다.</translation>
+    </message>
+    <message>
+        <source>Genre</source>
+        <translation>장르</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>빙하</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>고대비</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>되감기용으로 유지할 저장 상태의 수입니다. 값이 클수록 메모리가 더 많이 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>후처리 셰이더와 외곽선 오버레이를 포함합니다.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>비디오 및 오디오 캡처 옵션을 포함합니다.</translation>
+    </message>
+    <message>
+        <source>Last Played</source>
+        <translation>마지막 플레이</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>메모리 카드</translation>
     </message>
     <message>
         <source>Menu Volume</source>
@@ -15796,12 +16195,24 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>게임 오디오 음소거</translation>
     </message>
     <message>
+        <source>Newsprint</source>
+        <translation>신문지</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>밤의 정원</translation>
+    </message>
+    <message>
         <source>Normalize Depth Scale</source>
         <translation>심도 배율 정규화</translation>
     </message>
     <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>게임에서 소리가 나지 않도록 합니다.</translation>
+    </message>
+    <message>
+        <source>Release Date</source>
+        <translation>출시일</translation>
     </message>
     <message>
         <source>Reset Settings</source>
@@ -15822,6 +16233,22 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Rewind Save Frequency</source>
         <translation>되감기 저장 빈도</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>되감기 저장 슬롯 수</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>{0}프레임({1:.2f}초) 되감기에 필요한 메모리: RAM {2}, VRAM {3}.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>{0}프레임({1:.2f}초) 되감기에 필요한 메모리: RAM {2}.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>선행 실행이 활성화되어 되감기를 사용할 수 없습니다. 선행 실행을 사용하면 시스템 요구 사항이 크게 높아집니다.</translation>
     </message>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
@@ -16164,6 +16591,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>시스템을 미리 시뮬레이션하고 롤백/재생하여 입력 지연을 줄입니다. 시스템 요구 사항이 매우 높습니다.</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>크기</translation>
+    </message>
+    <message>
         <source>Skip</source>
         <translation>건너뛰기</translation>
     </message>
@@ -16280,6 +16711,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>호스트 새로고침 속도에 동기화</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>신스웨이브</translation>
+    </message>
+    <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
         <translation>모든 향상 기능을 일시적으로 비활성화합니다. 테스트할 때 유용합니다.</translation>
     </message>
@@ -16308,6 +16743,14 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>음향 백엔드는 에뮬레이터에서 생성된 음향 프레임이 호스트에 전송되는 방식을 결정합니다.</translation>
     </message>
     <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>이 게임의 설정을 현재 전역 설정으로 바꿉니다.
+
+기존 설정값은 모두 덮어씁니다.</translation>
+    </message>
+    <message>
         <source>The selected memory card image will be used in shared mode for this slot.</source>
         <translation>선택한 메모리 카드 이미지는 이 슬롯의 공유 모드에서 사용됩니다.</translation>
     </message>
@@ -16318,6 +16761,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Threaded Rendering</source>
         <translation>스레드 렌더링</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>플레이 시간</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16349,7 +16796,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Track Unpromoted Achievements</source>
-        <translation>미승격 업적 추적</translation>
+        <translation>미승격 도전 과제 추적</translation>
     </message>
     <message>
         <source>Track hash copied to clipboard.</source>
@@ -16412,6 +16859,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>게임별 입력 소스 사용</translation>
     </message>
     <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>소프트웨어 렌더러 사용 (VRAM 절약 모드)</translation>
+    </message>
+    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>리드백에 소프트웨어 렌더러 사용</translation>
     </message>
@@ -16446,6 +16897,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
         <translation>텍스처 좌표에 원근 보정 보간을 사용하여 뒤틀린 텍스처를 바로잡습니다.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>VRAM을 추가로 사용하지 않도록 되감기용 상태를 만들 때 소프트웨어 렌더러를 사용합니다. 해상도를 높여 렌더링할 때 특히 유용합니다.</translation>
     </message>
     <message>
         <source>Verify</source>
@@ -16485,7 +16940,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>활성화하면 DuckStation이 미승격 업적을 추적합니다. 해제 기록은 로컬에 저장되며 RetroAchievements로 전송되지 않습니다.</translation>
+        <translation>활성화하면 DuckStation이 미승격 도전 과제를 추적합니다. 달성 기록은 로컬에 저장되며 RetroAchievements로 전송되지 않습니다.</translation>
     </message>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
@@ -17343,6 +17798,10 @@ Are you sure you want to continue?</source>
         <translation>시리얼 불일치: 디스크 {} / 해시 {}</translation>
     </message>
     <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>트랙 수 불일치: 디스크 {}개, 데이터베이스 {}개</translation>
+    </message>
+    <message>
         <source>PGXP vertex cache enabled.</source>
         <translation>PGXP 버텍스 캐시가 활성화되었습니다.</translation>
     </message>
@@ -17786,7 +18245,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>게임 검색 시 건너뛸 파일 및 디렉터리입니다. 예를 들어 게임 목록에 표시하지 않을 이미지가 해당됩니다. 파일 관리자에서 파일과 폴더를 여기로 끌어 놓을 수도 있습니다.</translation>
+        <translation>게임 검색 시 건너뛸 파일과 디렉터리입니다. 예를 들어 게임 목록에 표시하지 않을 디스크 이미지가 해당됩니다. 파일 관리자에서 파일과 폴더를 여기로 끌어 놓을 수도 있습니다.</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -20157,6 +20616,14 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>빅 픽처 모드로 시작</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>포커스를 잃으면 음소거</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>빅피처 모드가 비활성 상태일 때 프레임 속도 낮추기</translation>
+    </message>
+    <message>
         <source>Display System Log In Main Window</source>
         <translation>메인 창에 시스템 로그 표시</translation>
     </message>
@@ -20267,6 +20734,14 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>창을 최소화하거나 다른 앱으로 전환하면 에뮬레이터가 일시 중지되고 다시 전환하면 일시 중지가 해제됩니다.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>창을 최소화하거나 다른 애플리케이션으로 전환하면 음소거하고, 돌아오면 음소거를 해제합니다.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>다른 애플리케이션으로 전환하면 절전을 위해 빅피처 UI와 일시 정지 메뉴의 프레임 속도를 낮춥니다.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20569,6 +21044,10 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>화면 밖으로 발사하기 위해 트리거를 누르고 있는 프레임 수입니다.</translation>
     </message>
     <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>방아쇠를 놓은 뒤 화면 밖 유지 프레임 수</translation>
+    </message>
+    <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
         <translation>화면 밖으로 발사할 때 트리거를 놓은 후 Justifier가 경계 밖을 가리키는 프레임 수입니다.</translation>
     </message>
@@ -20834,7 +21313,7 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     </message>
     <message>
         <source>Scan &amp;For New Games</source>
-        <translation>새 게임 검색(&amp;F)</translation>
+        <translation>새 게임 검색(&amp;W)</translation>
     </message>
     <message>
         <source>Searches for new games added since the last refresh.</source>
@@ -21050,7 +21529,7 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     </message>
     <message>
         <source>&amp;Folders</source>
-        <translation>&amp;폴더</translation>
+        <translation>폴더(&amp;F)</translation>
     </message>
     <message>
         <source>Configures internal options for the application.</source>
@@ -21733,6 +22212,26 @@ The saves will not be recoverable.</source>
         <translation>디스크 선택...</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>게임의 초당 프레임 수</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>비디오의 초당 프레임 수</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
         <source>Small Icons</source>
         <translation>작은 아이콘</translation>
     </message>
@@ -21748,6 +22247,14 @@ The saves will not be recoverable.</source>
         <source>Position</source>
         <oldsource>Position</oldsource>
         <translation>위치</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>이미지 없음</translation>
     </message>
     <message>
         <source>Select Background Image</source>
@@ -21964,6 +22471,30 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>메모리 카드</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>밤의 정원</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>신문지</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>고대비</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>빙하</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>신스웨이브</translation>
     </message>
     <message>
         <source>Checking for updates...</source>
@@ -22796,6 +23327,10 @@ Error: {1}</source>
         <translation>부호 없음</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>결과 표에 값을 표시하는 방식에도 적용됩니다.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>10진수</translation>
     </message>
@@ -22824,6 +23359,10 @@ Error: {1}</source>
         <translation>연산자:</translation>
     </message>
     <message>
+        <source>Any Value (New Search)</source>
+        <translation>모든 값 (신규 검색)</translation>
+    </message>
+    <message>
         <source>Equal to Value</source>
         <translation>값과 같음</translation>
     </message>
@@ -22840,12 +23379,24 @@ Error: {1}</source>
         <translation>값보다 크거나 같음</translation>
     </message>
     <message>
-        <source>Freeze Selected Entries</source>
-        <translation>선택한 항목을 동결</translation>
+        <source>Watch Selected</source>
+        <translation>선택 항목 감시</translation>
     </message>
     <message>
-        <source>Remove Selected Entries</source>
-        <translation>선택한 항목 제거</translation>
+        <source>Description</source>
+        <translation>설명</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>주소 추가</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>값 고정 전환</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>선택 항목 제거</translation>
     </message>
     <message>
         <source>Less Than Value</source>
@@ -22892,10 +23443,6 @@ Error: {1}</source>
         <translation>이전보다 작거나 같음</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>모든 값(&apos;새 검색&apos; 또는 &apos;결과 값 재설정&apos;)</translation>
-    </message>
-    <message>
         <source>Start Address:</source>
         <translation>시작 주소 :</translation>
     </message>
@@ -22920,6 +23467,10 @@ Error: {1}</source>
         <translation>바이오스</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>결과 수 :</translation>
     </message>
@@ -22940,14 +23491,6 @@ Error: {1}</source>
         <translation>검색 결과 지우기</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>선택한 결과를 감시 목록에 추가</translation>
-    </message>
-    <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>간단한 치트 코드나 설명</translation>
-    </message>
-    <message>
         <source>Type</source>
         <translation>유형</translation>
     </message>
@@ -22962,10 +23505,6 @@ Error: {1}</source>
     <message>
         <source>Save Watch</source>
         <translation>감시 목록 저장</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>수동으로 주소 추가</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -22992,8 +23531,52 @@ Error: {1}</source>
         <translation>부호 있는 워드</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>HxD 사용을 위한 램 주소 : 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (초기값: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>호스트 RAM 주소: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>메모리 편집기에서 열기</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>주소 복사</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>코드 복사</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>일치하는 항목이 없습니다. 검색 조건을 조정하고 ‘신규 검색’을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>결과가 없습니다. 검색 조건을 선택하고 ‘신규 검색’을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>위에서 결과를 선택하고 ‘선택 항목 감시’를 클릭하거나 주소를 직접 추가하세요.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>값을 변경하려면 두 번 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1개 (처음 %2개 표시)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>설명을 편집하려면 두 번 클릭하세요.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23006,10 +23589,6 @@ Error: {1}</source>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>지정한 주소에서 메모리 편집기를 열지 못했습니다.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1(처음 %2개만 표시)</translation>
     </message>
 </context>
 <context>
@@ -23285,10 +23864,6 @@ Error: {1}</source>
         <translation>되감기가 활성화되지 않았습니다.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>되감기 상태를 할당할 수 없습니다.</translation>
-    </message>
-    <message>
         <source>CPU clock speed control enabled ({:.3f} MHz).</source>
         <translation>CPU 클럭 속도 제어가 활성화되었습니다({:.3f}MHz).</translation>
     </message>
@@ -23335,6 +23910,10 @@ Error: {1}</source>
     <message>
         <source>Volume: Muted</source>
         <translation>음량 : 음소거</translation>
+    </message>
+    <message>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>선행 실행이 활성화된 동안에는 되감을 수 없습니다.</translation>
     </message>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
@@ -25843,6 +26422,10 @@ You cannot undo this action.</source>
 이 작업을 취소할 수 없습니다.</translation>
     </message>
     <message>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;전역 설정 복사&lt;/strong&gt;&lt;br&gt;이 게임의 설정을 현재 전역 설정으로 바꿉니다. 기존 설정값은 모두 덮어씁니다.</translation>
+    </message>
+    <message>
         <source>Post-Processing</source>
         <translation>후처리</translation>
     </message>
@@ -25891,16 +26474,16 @@ You cannot undo this action.</source>
         <translation>기본값 복원 확인</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>이 게임의 구성은 현재 전역 설정으로 대체됩니다.
-
-현재 설정 값은 모두 덮어쓰여집니다.
-
-계속하시겠습니까?</translation>
+        <source>Copy post-processing settings</source>
+        <translation>후처리 설정 복사</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>미디어 캡처 설정 복사</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>복사</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -26909,6 +27492,14 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
 
 법적인 이유로, 소유한 실제 PS1/PS2 본체에서 BIOS를 얻어야 합니다(본체를 빌리는 것은 해당하지 않습니다).</translation>
     </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>되감기가 비활성화되었습니다.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>되감기와 선행 실행은 동시에 사용할 수 없습니다.</translation>
+    </message>
 </context>
 <context>
     <name>TTYWindow</name>
@@ -26948,6 +27539,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>텍스처 덤핑 모드</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>팔레트를 사용된 색상으로 제한하여 중복을 줄이고 메탈 기어 솔리드 등 일부 게임에서 8비트 텍스처 교체의 안정성을 높입니다.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>팔레트 범위 줄이기</translation>
     </message>
@@ -26956,8 +27551,16 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>텍스처 페이지 덤프</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>주로 동영상과 후처리에 쓰이는 직접 색상 텍스처(16비트)를 덤프합니다. 끄면 불필요한 덤프가 줄지만 일부 게임에서는 이 옵션이 필요합니다.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>C16 텍스처 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>그려진 영역만 처리하는 대신 256×256 크기의 텍스처 페이지 전체를 덤프하고 교체합니다. 페이지 모드에서만 적용됩니다.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26972,6 +27575,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>쓰기 추적 옵션</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>이 크기 이하의 비디오램 쓰기를 왼쪽이나 위의 직전 쓰기와 병합합니다. 텍스처를 한 줄씩 업로드하는 게임에 필요합니다.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>최대 쓰기 통합 크기 :</translation>
     </message>
@@ -26984,12 +27591,24 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>비디오램 쓰기 추적을 중단하기 전에 허용할 부분 덮어쓰기 횟수를 지정합니다. 그란 투리스모 등 일부 게임에 필요합니다.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>최대 쓰기 분할 :</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>추적 중인 쓰기 영역으로의 비디오램 복사를 새 쓰기로 처리합니다. 파이널 판타지 VIII처럼 복사로 애니메이션 텍스처를 만드는 게임에 필요하지만 중복 덤프가 생깁니다.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>복사본을 쓰기로 변환</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>같은 페이지의 텍스처 배율이 서로 다르거나 텍스처가 페이지 전체를 덮지 않을 때 쌍선형 필터링으로 교체용 텍스처의 크기를 조정합니다.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -27004,6 +27623,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>덤프 크기 임계값 :</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 텍스처를 덤프합니다.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>알파 채널 설정</translation>
     </message>
@@ -27014,6 +27637,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
     <message>
         <source>Background Dumping Options</source>
         <translation>배경 덤프 옵션</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 배경을 덤프합니다.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

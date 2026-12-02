@@ -604,10 +604,6 @@ Unread messages: {}</source>
 Pesan belum dibaca: {}</translation>
     </message>
     <message>
-        <source>Achievements Unavailable</source>
-        <translation>Pencapaian Tidak Tersedia</translation>
-    </message>
-    <message>
         <source>Score: {} ({} casual)</source>
         <translation>Skor: {} ({} kasual)</translation>
     </message>
@@ -800,7 +796,7 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     </message>
     <message>
         <source>Reset Unpromoted Unlocks</source>
-        <translation>Atur Ulang Pembukaan Pencapaian yang Belum Dipromosikan</translation>
+        <translation>Atur Ulang Status Pencapaian yang Terbuka dan Belum Dipromosikan</translation>
     </message>
     <message>
         <source>View Details</source>
@@ -1083,7 +1079,7 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
-        <translation>Mengatur kecepatan drive host saat menggunakan cakram fisik. Kecepatan lebih tinggi dapat mengurangi tersendat, tetapi membuat drive lebih bising. Pilih &quot;Jangan Diubah&quot; agar drive tetap pada kecepatannya sendiri. Tidak semua drive mendukungnya.</translation>
+        <translation>Mengatur kecepatan drive host saat menggunakan cakram fisik. Kecepatan yang lebih tinggi dapat mengurangi sendatan, tetapi membuat drive lebih bising. Pilih “Jangan Diubah” agar drive tetap menggunakan kecepatan semula. Tidak semua drive mendukung pengaturan ini.</translation>
     </message>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Won&apos;t work with libcrypt games, but can improve read reliability on some drives.</source>
@@ -1711,11 +1707,6 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Antarmuka</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Video</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>Suara</translation>
@@ -2140,11 +2131,6 @@ Pemetaan Saat Ini: %s</translation>
         <source>Selects the image shown next to each game in the game list.</source>
         <comment>settings_summary_game_list_icons</comment>
         <translation>Memilih gambar yang ditampilkan di samping setiap game dalam daftar game.</translation>
-    </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Pengaturan Video</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -3370,7 +3356,7 @@ Pemetaan Saat Ini: %s</translation>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <comment>settings_idle_fast_forward</comment>
-        <translation>Aktifkan Percepatan Loop Diam Recompiler</translation>
+        <translation>Aktifkan Percepatan Loop Tunggu pada Recompiler</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
@@ -3493,6 +3479,36 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>Kartu Memori</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>Taman Malam</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>Kertas Koran</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>Kontras Tinggi</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>Gletser</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>Tidak Ada (Kecepatan Dua Kali Lipat)</translation>
@@ -3568,6 +3584,11 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Emulasi</translation>
     </message>
     <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>Grafis</translation>
+    </message>
+    <message>
         <source>Start BIOS</source>
         <comment>game_list_start_bios</comment>
         <translation>Jalankan BIOS</translation>
@@ -3601,6 +3622,11 @@ Pemetaan Saat Ini: %s</translation>
         <source>Back</source>
         <comment>dialog_back</comment>
         <translation>Kembali</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Atur Ulang</translation>
     </message>
     <message>
         <source>Controller Settings</source>
@@ -4163,6 +4189,11 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Rendering Lanjutan</translation>
     </message>
     <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>Pengaturan Grafis</translation>
+    </message>
+    <message>
         <source>From Game List</source>
         <comment>emulation_menu_change_media_game_list</comment>
         <translation>Dari Daftar Game</translation>
@@ -4190,27 +4221,27 @@ Pemetaan Saat Ini: %s</translation>
     <message>
         <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
         <comment>emulation_menu_safety_check_message</comment>
-        <translation>PERINGATAN: Gim Anda masih menyimpan ke kartu memori. Melanjutkan sekarang dapat menyebabkan kerusakan data. Kami menyarankan untuk melanjutkan gim Anda dan menunggu 5 detik, lalu mencoba lagi.</translation>
+        <translation>PERINGATAN: Game Anda masih menyimpan data ke kartu memori. Jika dilanjutkan sekarang, data bisa rusak. Sebaiknya lanjutkan permainan, tunggu 5 detik, lalu coba lagi.</translation>
     </message>
     <message>
         <source>Do you want to close the game anyway?</source>
         <comment>emulation_menu_safety_check_close_game</comment>
-        <translation>Tetap tutup gim?</translation>
+        <translation>Tetap tutup game?</translation>
     </message>
     <message>
         <source>Do you want to restart the game anyway?</source>
         <comment>emulation_menu_safety_check_restart_game</comment>
-        <translation>Tetap mulai ulang gim?</translation>
+        <translation>Tetap mulai ulang game?</translation>
     </message>
     <message>
         <source>Do you want to load a state anyway?</source>
         <comment>emulation_menu_safety_check_load_state</comment>
-        <translation>Tetap muat status?</translation>
+        <translation>Tetap muat savestate?</translation>
     </message>
     <message>
         <source>Do you want to save a state anyway?</source>
         <comment>emulation_menu_safety_check_save_state</comment>
-        <translation>Tetap simpan status?</translation>
+        <translation>Tetap simpan savestate?</translation>
     </message>
     <message>
         <source>Do you want to change the disc anyway?</source>
@@ -4471,7 +4502,7 @@ Pemetaan Saat Ini: %s</translation>
     <message>
         <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
         <comment>achievement_reset_unpromoted_message</comment>
-        <translation>Status pembukaan &apos;%1$s&apos; akan dihapus. Tindakan ini tidak dapat dibatalkan.</translation>
+        <translation>Status terbuka untuk pencapaian “%1$s” akan dihapus. Tindakan ini tidak dapat dibatalkan.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
@@ -4506,7 +4537,7 @@ Pemetaan Saat Ini: %s</translation>
     <message>
         <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
         <comment>controller_settings_summary_bind_all</comment>
-        <translation>Meminta setiap tombol dan sumbu secara bergantian agar Anda dapat memetakannya dengan menekannya pada pengontrol.</translation>
+        <translation>Meminta setiap tombol dan sumbu secara bergantian. Anda dapat memetakannya dengan menekan tombol atau menggerakkan sumbu pada kontroler.</translation>
     </message>
     <message>
         <source>%1$s (%2$d of %3$d)</source>
@@ -4676,7 +4707,7 @@ Pemetaan Saat Ini: %s</translation>
     <message>
         <source>State %1$d of %2$d</source>
         <comment>emulation_menu_rewind_position</comment>
-        <translation>Status %1$d dari %2$d</translation>
+        <translation>Titik putar mundur %1$d dari %2$d</translation>
     </message>
     <message>
         <source>-%1$s</source>
@@ -5225,6 +5256,11 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Hash RA</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>Salin pengaturan pascapemrosesan</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>Hanya beberapa langkah penyiapan yang diperlukan sebelum Anda dapat menjalankan game.</translation>
@@ -5469,7 +5505,7 @@ Anda dapat mengubahnya nanti melalui opsi &quot;Mulai dalam Mode Big Picture&quo
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>Tindakan tahap</translation>
+        <translation>Tindakan untuk tahap shader</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -5534,7 +5570,7 @@ Anda dapat mengubahnya nanti melalui opsi &quot;Mulai dalam Mode Big Picture&quo
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>Memadukan gim dengan transparansi gambar lapisan.</translation>
+        <translation>Menyesuaikan kecerahan gambar game berdasarkan transparansi gambar overlay.</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -5640,7 +5676,7 @@ Hamparan bingkai tambahan dapat ditambahkan di
     <message>
         <source>Additional border overlays can be added in %1$s.</source>
         <comment>postfx_additional_overlays_location</comment>
-        <translation>Lapisan bingkai tambahan dapat ditambahkan di %1$s.</translation>
+        <translation>Hamparan bingkai tambahan dapat ditambahkan di %1$s.</translation>
     </message>
     <message>
         <source>Border Overlay</source>
@@ -6582,6 +6618,16 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <translation>Secara otomatis beralih ke cakram berikutnya dalam game saat game menghentikan CD-ROM. Tidak berfungsi untuk semua game.</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>Perender, resolusi, tampilan, dan tangkapan layar</translation>
+    </message>
+    <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Kecepatan Bingkai</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Skala Tampilan Penskalaan Turun</translation>
@@ -6592,6 +6638,201 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <translation>Memilih skala resolusi yang diterapkan pada citra akhir. 1x akan menurunkan sampel ke resolusi konsol asli.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Aktifkan Dump Tekstur</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Memungkinkan tekstur diekspor ke berkas gambar yang dapat diganti. Tidak kompatibel dengan semua gim. Berkas dump dapat memerlukan banyak ruang penyimpanan.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Selalu Lacak Unggahan</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Selalu mengaktifkan pelacakan unggahan tekstur meski tidak diperlukan.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Dump Tekstur yang Sudah Diganti</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Membuat dump tekstur yang penggantinya telah dimuat.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Aktifkan Dump Penulisan VRAM</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Menyimpan latar belakang yang dapat diganti ke folder dump. Berkas dump dapat memerlukan banyak ruang penyimpanan.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Pengaturan Penggantian Tekstur</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Pengaturan ini digunakan untuk menyesuaikan cara kerja sistem penggantian tekstur secara terperinci.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Semua pengaturan penggantian tekstur dalam dialog ini akan dikembalikan ke nilai bawaan. Lanjutkan?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Mode Dump Tekstur</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Dump Halaman Tekstur</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Sistem dump tekstur dapat bekerja dalam mode halaman atau mode pelacakan penulisan. Tekstur pengganti dapat dimuat dari dump yang dibuat dengan salah satu metode tersebut.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Dump Halaman Tekstur Utuh</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Membuat dump dan mengganti seluruh halaman tekstur berukuran 256 × 256, alih-alih hanya wilayah yang digambar. Hanya berlaku dalam mode halaman.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>Dump Tekstur C16</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Membuat dump tekstur warna langsung (16 bit), yang terutama digunakan untuk FMV dan pascapemrosesan. Menonaktifkan opsi ini mengurangi dump yang tidak berguna, tetapi beberapa gim memerlukannya.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Kurangi Rentang Palet</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Membatasi palet pada warna yang benar-benar digunakan. Ini mengurangi duplikasi dan meningkatkan keandalan penggantian tekstur 8 bit di beberapa gim, seperti Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Opsi Pelacakan Penulisan</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Lebar Maksimum Penggabungan Penulisan</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Tinggi Maksimum Penggabungan Penulisan</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Menggabungkan penulisan VRAM hingga ukuran ini dengan penulisan sebelumnya di sebelah kiri atau atas. Diperlukan untuk gim yang mengunggah tekstur baris demi baris.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Jumlah Maksimum Pemisahan Penulisan</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Menentukan berapa kali penulisan VRAM dapat ditimpa sebagian sebelum berhenti dilacak. Diperlukan untuk beberapa gim, seperti Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Ubah Operasi Penyalinan Menjadi Penulisan</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Memperlakukan penyalinan VRAM ke wilayah penulisan yang dilacak sebagai penulisan baru. Diperlukan untuk gim yang membuat tekstur animasi dari salinan, seperti Final Fantasy VIII, tetapi menghasilkan dump duplikat.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Penskalaan Bilinear Tekstur Pengganti</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Menggunakan filter bilinear untuk mengubah ukuran tekstur pengganti jika tekstur dalam halaman yang sama memiliki skala berbeda atau tidak mencakup seluruh halaman.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Opsi Dump Tekstur</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Lebar Minimum untuk Dump</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Menentukan ukuran minimum tekstur yang akan diekspor. Tekstur yang lebih kecil dari nilai ini akan diabaikan.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Tinggi Minimum untuk Dump</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Atur Saluran Alfa</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Membuat dump tekstur dengan semua piksel dibuat opak, tanpa mempertahankan semitransparansi.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Membuat dump latar belakang dengan semua piksel dibuat opak, tanpa mempertahankan semitransparansi.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Opsi Dump Latar Belakang</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Menentukan ukuran minimum penulisan VRAM yang akan disimpan dalam mode dump latar belakang. Unggahan yang lebih kecil dari ukuran ini akan diabaikan.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>Atur Ulang SPU Saat Gim Dimulai</translation>
@@ -6599,7 +6840,167 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
-        <translation>Mengatur ulang SPU saat gim dimulai, menghapus sisa gema reverb BIOS pada gim yang tidak menginisialisasinya. Tidak berpengaruh saat boot cepat.</translation>
+        <translation>Mengatur ulang SPU saat gim dimulai untuk menghilangkan sisa gaung dari BIOS pada gim yang tidak menginisialisasi SPU. Tidak berpengaruh saat boot cepat.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Nonaktifkan Compute Shader</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Mencegah penggunaan compute shader. Berguna untuk menguji driver grafis yang bermasalah.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Nonaktifkan Tekstur Terkompresi</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Mencegah penggunaan tekstur terkompresi. Berguna untuk menguji driver grafis yang bermasalah.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Nonaktifkan Impor Memori</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Mencegah pengimporan memori sistem host. Berguna untuk menguji driver grafis yang bermasalah.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Nonaktifkan Rasterizer Order Views</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Mencegah penggunaan Rasterizer Order Views (ROV). Berguna untuk menguji driver grafis yang bermasalah.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Perenderan Rangka Kawat</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Menampilkan garis rangka kawat di atas gambar segitiga standar atau mengganti gambar tersebut dengan rangka kawat.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Nonaktifkan Tekstur</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Menonaktifkan emulasi tekstur di GPU sehingga semua primitif hanya menampilkan warna verteks.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Nonaktifkan Pencahayaan Verteks</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Menonaktifkan pencahayaan verteks di GPU sehingga semua primitif hanya menampilkan warna tekstur mentah.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Aktifkan Pengecualian Memori Recompiler</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Mengaktifkan pengecualian penyelarasan dan bus. Tidak ada gim yang diketahui memerlukannya.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Uji Kedalaman Poligon Transparan</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Mengaktifkan uji kedalaman untuk poligon semitransparan. Poligon ini biasanya mencakup bayangan dan cenderung menembus permukaan tanah saat uji kedalaman diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Toleransi Geometri</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Menetapkan ambang yang jika dilampaui akan menyebabkan nilai presisi dibuang. Dapat membantu mengatasi gangguan visual di beberapa gim.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Runahead untuk Input Analog</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Mengaktifkan runahead ketika input analog berubah. Hal ini meningkatkan kebutuhan sistem secara signifikan.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Muat Perangkat dari Save State</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Jika opsi ini diaktifkan, kartu memori dan pengontrol akan ditimpa saat save state dimuat.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Nonaktifkan Percepatan Baca saat MDEC</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Mencoba mendeteksi FMV dan menonaktifkan percepatan baca saat memainkan gim yang tidak menggunakan audio streaming XA.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Izinkan Boot Tanpa Berkas SBI</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Mengizinkan proses boot berlanjut walaupun berkas SBI yang diperlukan tidak tersedia. Gim tersebut tidak akan berjalan dengan benar.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>Tampilkan Penggunaan GPU</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Menampilkan penggunaan GPU sistem host di sudut kanan atas layar.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Cap Waktu Berkas Log</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Menyertakan waktu yang berlalu sejak aplikasi dimulai dalam berkas log.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -6724,9 +7125,9 @@ ${filetitle}: Name component of the game&apos;s filename.
 ${serial}: Serial of the game.</source>
         <comment>game_list_download_covers_variables</comment>
         <translation>${title}: Judul game.
-${savetitle}: Judul penyimpanan game, termasuk akhiran wilayah.
+${savetitle}: Judul game untuk penyimpanan, termasuk akhiran wilayah.
 ${localizedtitle}: Judul game yang dilokalkan dalam bahasa aslinya.
-${filetitle}: Bagian nama dari nama berkas game.
+${filetitle}: Nama berkas game tanpa ekstensi.
 ${serial}: Nomor seri game.</translation>
     </message>
     <message>
@@ -6909,11 +7310,6 @@ ${serial}: Nomor seri game.</translation>
         <translation>Kecepatan, latensi, putar mundur, dan save state</translation>
     </message>
     <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>Perender, resolusi, tampilan, dan tangkapan layar</translation>
-    </message>
-    <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
         <translation>Volume dan konfigurasi keluaran suara</translation>
@@ -6971,7 +7367,7 @@ ${serial}: Nomor seri game.</translation>
     <message>
         <source>Controller type and bindings</source>
         <comment>controller_settings_tab_port_summary</comment>
-        <translation>Jenis kontroler dan pemetaan tombol</translation>
+        <translation>Jenis kontroler dan pemetaan input</translation>
     </message>
     <message>
         <source>Shortcuts for emulator actions</source>
@@ -7095,11 +7491,6 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Menentukan algoritme yang digunakan untuk mengubah bingkai terjalin menjadi progresif untuk ditampilkan di sistem Anda.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Paksa Pewaktuan Video</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -8875,7 +9266,7 @@ Anda dapat memperbarui DuckStation secara manual dengan mengunduh ulang rilis te
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
-        <translation>Mengatur ulang SPU saat gim dimulai, menghapus sisa gema reverb BIOS pada gim yang tidak menginisialisasinya. Tidak berpengaruh saat boot cepat.</translation>
+        <translation>Mengatur ulang SPU saat gim dimulai untuk menghilangkan sisa gaung dari BIOS pada gim yang tidak menginisialisasi SPU. Tidak berpengaruh saat boot cepat.</translation>
     </message>
     <message>
         <source>Select BIOS Image</source>
@@ -9678,28 +10069,8 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Beralih secara otomatis ke cakram berikutnya dalam game saat game menghentikan motor CD-ROM. Peralihan tidak akan terjadi jika cakram terakhir game sudah dipilih. &lt;strong&gt;Tidak berfungsi untuk semua game.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>Mengaktifkan overclock CPU akan merusak game, menyebabkan bug, mengurangi performa, dan dapat meningkatkan kebutuhan sistem secara signifikan.
-
-Dengan mengaktifkan opsi ini, Anda setuju untuk tidak membuat laporan bug kecuali telah memastikan bahwa bug tersebut juga terjadi saat overclock dinonaktifkan.
-
-Peringatan ini hanya akan ditampilkan sekali.</translation>
-    </message>
-    <message>
         <source>CPU Overclocking Warning</source>
         <translation>Peringatan Overclocking CPU</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>Ya, saya akan mengonfirmasi bug tanpa overclock sebelum melaporkannya.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>Tidak, bawa saya kembali ke tempat aman.</translation>
     </message>
     <message>
         <source>%1% (%2MHz)</source>
@@ -9723,14 +10094,6 @@ Peringatan ini hanya akan ditampilkan sekali.</translation>
     <message>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Kontroler {} dikunci ke mode digital oleh game.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Kontroler {} beralih ke mode JogCon.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Kontroler {} beralih ke mode Digital.</translation>
     </message>
 </context>
 <context>
@@ -9786,6 +10149,12 @@ Peringatan ini hanya akan ditampilkan sekali.</translation>
     <message>
         <source>Controller %1 %2</source>
         <translation>Kontroler %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>Tidak ada pengontrol yang terhubung ke port pengontrol %1.
+Pilih jenis pengontrol di atas untuk menghubungkannya.</translation>
     </message>
     <message>
         <source>Axes</source>
@@ -9952,6 +10321,10 @@ Peringatan ini hanya akan ditampilkan sekali.</translation>
     <message>
         <source>Select</source>
         <translation>Pilih</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>LED Indikator Mode</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10252,7 +10625,7 @@ Peringatan ini hanya akan ditampilkan sekali.</translation>
     </message>
     <message>
         <source>Mode LED</source>
-        <translation>LED mode</translation>
+        <translation>LED Indikator Mode</translation>
     </message>
     <message>
         <source>R1</source>
@@ -10462,6 +10835,10 @@ Peringatan ini hanya akan ditampilkan sekali.</translation>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>LED Indikator Mode</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -11076,14 +11453,6 @@ Semua pemetaan dan konfigurasi akan hilang. Tindakan ini tidak dapat dibatalkan.
 <context>
     <name>CoreThread</name>
     <message>
-        <source>No Image</source>
-        <translation>Tidak Ada Gambar</translation>
-    </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
         <source>Cannot change GPU dump state without restarting the system.</source>
         <translation>Tidak dapat mengubah status dump GPU tanpa memulai ulang sistem.</translation>
     </message>
@@ -11150,14 +11519,6 @@ Ukuran file ini sekitar 206 KB. Apakah Anda ingin mengunduhnya sekarang?</transl
     <message>
         <source>Failed to save state: %1</source>
         <translation>Gagal menyimpan state: %1</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>Game: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>Video: %1 FPS (%2%)</translation>
     </message>
     <message>
         <source>Error</source>
@@ -11953,7 +12314,7 @@ Berkas ini dapat berukuran beberapa gigabita, jadi perhatikan keausan SSD.</tran
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Aktifkan Percepatan Loop Diam Recompiler</translation>
+        <translation>Aktifkan Percepatan Loop Tunggu pada Recompiler</translation>
     </message>
     <message>
         <source>CD-ROM Mechacon Version</source>
@@ -12208,6 +12569,14 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Putar Mundur</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> bingkai</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Gunakan Perender Perangkat Lunak (Mode Hemat VRAM)</translation>
+    </message>
+    <message>
         <source>Runahead:</source>
         <translation>Runahead:</translation>
     </message>
@@ -12332,26 +12701,16 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Menyimpan save state secara berkala agar Anda dapat memutar mundur untuk memperbaiki kesalahan saat bermain.</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>Frekuensi Penyimpanan Putar Mundur</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Seberapa sering save state putar mundur akan dibuat. Frekuensi yang lebih tinggi membutuhkan lebih banyak sumber daya sistem.</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>Ukuran Buffer Putar Mundur</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Jumlah memori yang akan dicadangkan untuk save state putar mundur. Menentukan seberapa jauh Anda dapat memutar mundur.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>Buffer putar mundur sebesar %1MB menampung %n save state, sehingga Anda dapat memutar mundur hingga %2 detik.</numerusform>
-        </translation>
+        <translation>Buffer putar mundur sebesar %1 MB menampung %n snapshot dan memungkinkan Anda memutar mundur hingga %2 detik.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12388,6 +12747,30 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>Shows every frame the game draws, evenly spaced, for the smoothest motion. Only turn this off if your computer can&apos;t keep the game at full speed. With it off, an occasional slow frame is less likely to cause stuttering or crackling sound, but motion won&apos;t be as even.</source>
         <translation>Menampilkan setiap bingkai yang digambar game dengan interval yang merata agar gerakan paling mulus. Matikan opsi ini hanya jika komputer Anda tidak dapat menjalankan game pada kecepatan penuh. Jika opsi ini dimatikan, bingkai lambat yang sesekali terjadi lebih kecil kemungkinannya menyebabkan gerakan tersendat atau suara berderak, tetapi gerakan tidak akan semerata sebelumnya.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;Aktifkan Putar Mundur:&lt;/b&gt; Menyimpan keadaan emulasi secara berkala agar Anda dapat memutar mundur jika melakukan kesalahan saat bermain.&lt;br&gt; &lt;b&gt;Frekuensi Simpan Putar Mundur:&lt;/b&gt; Menentukan seberapa sering keadaan emulasi disimpan untuk putar mundur. Semakin sering disimpan, semakin tinggi kebutuhan sistem.&lt;br&gt; &lt;b&gt;Ukuran Buffer Putar Mundur:&lt;/b&gt; Menentukan jumlah snapshot yang disimpan untuk putar mundur. Semakin besar nilainya, semakin banyak memori yang diperlukan.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>Menggunakan perender perangkat lunak saat membuat snapshot untuk putar mundur agar tidak memakai VRAM tambahan. Opsi ini terutama berguna saat menaikkan resolusi karena dapat mengurangi kebutuhan sistem untuk putar mundur secara signifikan.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>Memutar mundur %n bingkai (%1 detik) memerlukan RAM sebesar %2 dan VRAM sebesar %3.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>Memutar mundur %n bingkai (%1 detik) memerlukan RAM sebesar %2.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Putar mundur dinonaktifkan karena runahead aktif. Runahead meningkatkan kebutuhan sistem secara signifikan.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -12572,6 +12955,10 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>%.2f Detik</translation>
     </message>
     <message>
+        <source>%d Frames</source>
+        <translation>%d bingkai</translation>
+    </message>
+    <message>
         <source>%d cycles</source>
         <translation>%d siklus</translation>
     </message>
@@ -12698,14 +13085,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>A cover already exists for this game. Are you sure that you want to overwrite it?</source>
         <translation>Sampul untuk permainan ini sudah ada. Apakah Anda yakin ingin menimpanya?</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Buffer putar mundur sebesar {0} MB menampung {1} save state, sehingga Anda dapat memutar mundur hingga {2:.2f} detik.</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>Pencapaian: </translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -12893,7 +13272,7 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>Petakan Semua Tombol</translation>
+        <translation>Petakan Semua Input</translation>
     </message>
     <message>
         <source>Bindings</source>
@@ -13050,6 +13429,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Copies the global controller configuration to this game.</source>
         <translation>Menyalin konfigurasi pengontrol global ke permainan ini.</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Salin</translation>
     </message>
     <message>
         <source>Copy Global Settings</source>
@@ -13333,7 +13716,7 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Aktifkan Percepatan Loop Diam Recompiler</translation>
+        <translation>Aktifkan Percepatan Loop Tunggu pada Recompiler</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -13570,10 +13953,6 @@ Kesalahannya:</translation>
         <translation>Peringkat kompatibilitas game disalin ke papan klip.</translation>
     </message>
     <message>
-        <source>Genre: </source>
-        <translation>Genre: </translation>
-    </message>
-    <message>
         <source>Geometry Tolerance</source>
         <translation>Toleransi Geometri</translation>
     </message>
@@ -13632,14 +14011,6 @@ Kesalahannya:</translation>
     <message>
         <source>Language</source>
         <translation>Bahasa</translation>
-    </message>
-    <message>
-        <source>Language: </source>
-        <translation>Bahasa: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>Terakhir Dimainkan: </translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -13986,10 +14357,6 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Mengurangi ukuran status simpanan dengan mengompresi data sebelum menyimpan.</translation>
     </message>
     <message>
-        <source>Release Date: </source>
-        <translation>Tanggal Rilis: </translation>
-    </message>
-    <message>
         <source>Reload Shaders</source>
         <translation>Muat Ulang Shader</translation>
     </message>
@@ -14334,6 +14701,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Mensimulasikan sistem lebih awal dan melakukan rollback/pemutaran ulang untuk mengurangi jeda input. Kebutuhan sistem sangat tinggi.</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Ukuran</translation>
+    </message>
+    <message>
         <source>Skip</source>
         <translation>Lewati</translation>
     </message>
@@ -14438,6 +14809,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Sinkronkan dengan Kecepatan Penyegaran Host</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
         <translation>Menonaktifkan sementara semua penyempurnaan, berguna saat pengujian.</translation>
     </message>
@@ -14460,6 +14835,14 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>The button to hold or toggle.</source>
         <translation>Tombol yang ditahan atau diaktifkan dan dinonaktifkan bergantian.</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>Konfigurasi game ini akan diganti dengan pengaturan global saat ini.
+
+Semua nilai pengaturan yang ada akan ditimpa.</translation>
     </message>
     <message>
         <source>The inputs this macro plays, recorded or set up from a single button.</source>
@@ -14818,18 +15201,6 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Simpan Savestate</translation>
     </message>
     <message>
-        <source>Region: </source>
-        <translation>Wilayah: </translation>
-    </message>
-    <message>
-        <source>Compatibility: </source>
-        <translation>Kompatibilitas: </translation>
-    </message>
-    <message>
-        <source>No Game Selected</source>
-        <translation>Tidak Ada Game yang Dipilih</translation>
-    </message>
-    <message>
         <source>Search Directories</source>
         <translation>Direktori Pencarian</translation>
     </message>
@@ -14970,10 +15341,6 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Tanpa Grup</translation>
     </message>
     <message>
-        <source>Unknown File Size</source>
-        <translation>Ukuran File Tidak Diketahui</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>Tanpa Batas</translation>
     </message>
@@ -14983,7 +15350,7 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlocks reset.</source>
-        <translation>Pembukaan pencapaian yang belum dipromosikan telah diatur ulang.</translation>
+        <translation>Status pencapaian yang terbuka dan belum dipromosikan telah diatur ulang.</translation>
     </message>
     <message>
         <source>Update Progress</source>
@@ -15020,6 +15387,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Use Single Card For Multi-Disc Games</source>
         <translation>Gunakan Satu Kartu untuk Game Multi-Disc</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Gunakan Perender Perangkat Lunak (Mode Hemat VRAM)</translation>
     </message>
     <message>
         <source>Use Software Renderer For Readbacks</source>
@@ -15076,6 +15447,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>Menggunakan pengaturan game terpisah untuk setiap disc game multi-disc. Hanya dapat diatur pada disc pertama/utama.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>Menggunakan perender perangkat lunak saat membuat snapshot untuk putar mundur agar tidak memakai VRAM tambahan. Opsi ini terutama berguna saat menaikkan resolusi.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -15176,6 +15551,14 @@ Apakah Anda tetap ingin {0}?</translation>
 {}</source>
         <translation>Terjadi kesalahan saat menyimpan setelan game:
 {}</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>Menentukan jumlah snapshot yang disimpan untuk putar mundur. Semakin besar nilainya, semakin banyak memori yang diperlukan.</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>Lama Bermain</translation>
     </message>
     <message>
         <source>Unpin from OSD</source>
@@ -15498,6 +15881,14 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Konfirmasi Penutupan Game</translation>
     </message>
     <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>Salin Pengaturan Pengambilan Media</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>Salin Pengaturan Pascapemrosesan</translation>
+    </message>
+    <message>
         <source>Determines how long action confirmation messages are displayed on screen.</source>
         <translation>Menentukan berapa lama pesan konfirmasi tindakan ditampilkan di layar.</translation>
     </message>
@@ -15638,6 +16029,14 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Jenis Tombol Gamepad</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>Genre</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Gletser</translation>
+    </message>
+    <message>
         <source>Global</source>
         <translation>Global</translation>
     </message>
@@ -15652,6 +16051,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Hash Calculation Failed</source>
         <translation>Perhitungan Hash Gagal</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Kontras Tinggi</translation>
     </message>
     <message>
         <source>Hotkeys</source>
@@ -15686,6 +16089,14 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Menyertakan waktu yang telah berlalu sejak aplikasi dimulai dalam log jendela dan konsol.</translation>
     </message>
     <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>Mencakup shader pascapemrosesan dan overlay bingkai.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>Mencakup opsi perekaman video dan audio.</translation>
+    </message>
+    <message>
         <source>Indicator Location</source>
         <translation>Lokasi Indikator</translation>
     </message>
@@ -15704,6 +16115,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Installed VRAM</source>
         <translation>VRAM Terpasang</translation>
+    </message>
+    <message>
+        <source>Last Played</source>
+        <translation>Terakhir Dimainkan</translation>
     </message>
     <message>
         <source>Leaderboard Trackers</source>
@@ -15766,6 +16181,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Jumlah maksimum memori video untuk menyimpan sampul dan gambar lainnya di cache antarmuka Big Picture.</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>Kartu Memori</translation>
+    </message>
+    <message>
         <source>Menu Volume</source>
         <translation>Volume Menu</translation>
     </message>
@@ -15786,8 +16205,24 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Bisukan Audio Game</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Bisukan saat Fokus Hilang</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Membisukan audio saat jendela diminimalkan atau Anda beralih ke aplikasi lain, lalu mengaktifkan kembali audio saat Anda kembali.</translation>
+    </message>
+    <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Kertas Koran</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Taman Malam</translation>
     </message>
     <message>
         <source>No</source>
@@ -15906,6 +16341,14 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Rekam</translation>
     </message>
     <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Kurangi Kecepatan Bingkai saat Tidak Aktif</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Mengurangi kecepatan bingkai antarmuka saat Anda beralih ke aplikasi lain untuk menghemat daya.</translation>
+    </message>
+    <message>
         <source>Refresh Achievement Database</source>
         <translation>Segarkan Basis Data Pencapaian</translation>
     </message>
@@ -15916,6 +16359,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Refreshes the list of unlocked achievements.</source>
         <translation>Menyegarkan daftar pencapaian yang terbuka.</translation>
+    </message>
+    <message>
+        <source>Release Date</source>
+        <translation>Tanggal Rilis</translation>
     </message>
     <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
@@ -15947,15 +16394,31 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     </message>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
-        <translation>Atur Ulang Pembukaan Pencapaian yang Belum Dipromosikan</translation>
+        <translation>Atur Ulang Status Pencapaian yang Terbuka dan Belum Dipromosikan</translation>
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
-        <translation>Mengatur ulang SPU saat gim dimulai, menghapus sisa gema reverb BIOS pada gim yang tidak menginisialisasinya. Tidak berpengaruh saat boot cepat.</translation>
+        <translation>Mengatur ulang SPU saat gim dimulai untuk menghilangkan sisa gaung dari BIOS pada gim yang tidak menginisialisasi SPU. Tidak berpengaruh saat boot cepat.</translation>
     </message>
     <message>
         <source>Restart Game</source>
         <translation>Mulai Ulang Game</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>Slot Simpan Putar Mundur</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>Memutar mundur {0} bingkai ({1:.2f} detik) memerlukan RAM sebesar {2} dan VRAM sebesar {3}.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>Memutar mundur {0} bingkai ({1:.2f} detik) memerlukan RAM sebesar {2}.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Putar mundur dinonaktifkan karena runahead aktif. Runahead meningkatkan kebutuhan sistem secara signifikan.</translation>
     </message>
     <message>
         <source>Right: </source>
@@ -16114,10 +16577,6 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Menampilkan judul di bawah gambar dalam tampilan kisi game.</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>Ukuran: </translation>
-    </message>
-    <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <translation>Melewati loop tunggu aktif yang digunakan game untuk menunggu vertical blank.</translation>
     </message>
@@ -16168,10 +16627,6 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Threaded Rendering</source>
         <translation>Rendering Berutas</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>Waktu Bermain: </translation>
     </message>
     <message>
         <source>Title (*)</source>
@@ -17369,6 +17824,10 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Ketidakcocokan Serial: Cakram {} dengan Hash {}</translation>
     </message>
     <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>Jumlah trek tidak cocok: disk {} vs basis data {}</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>Pengaturan</translation>
     </message>
@@ -17382,7 +17841,7 @@ Apakah Anda yakin ingin melanjutkan?</translation>
     </message>
     <message>
         <source>PGXP preserve projection precision differs from the game database setting. This may cause rendering errors.</source>
-        <translation>Pengaturan pertahankan presisi proyeksi PGXP berbeda dari pengaturan basis data game. Ini dapat menyebabkan kesalahan perenderan.</translation>
+        <translation>Pengaturan untuk mempertahankan presisi proyeksi PGXP berbeda dari pengaturan basis data game. Ini dapat menyebabkan kesalahan perenderan.</translation>
     </message>
     <message>
         <source>PGXP depth normalization differs from the game database setting. This may cause rendering errors.</source>
@@ -17816,7 +18275,7 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     </message>
     <message>
         <source>Game List Icons</source>
-        <translation>Ikon Daftar Gim</translation>
+        <translation>Ikon Daftar Game</translation>
     </message>
     <message>
         <source>Show Titles</source>
@@ -17848,7 +18307,7 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     </message>
     <message>
         <source>Game List Icons: %1</source>
-        <translation>Ikon Daftar Gim: %1</translation>
+        <translation>Ikon Daftar Game: %1</translation>
     </message>
     <message>
         <source>Cover scale: %1%</source>
@@ -18444,7 +18903,7 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry with the depth buffer in games which shrink the transforms of distant objects, but breaks games which scale models through the transform. Also applying it to texture correction fixes warped textures where differently scaled objects meet. Automatic uses the game database setting, and is otherwise disabled.</source>
-        <translation>Menghilangkan faktor skala transformasi setiap objek dari nilai kedalaman. Memperbaiki geometri yang hilang akibat buffer kedalaman pada game yang memperkecil transformasi objek jauh, tetapi menimbulkan masalah pada game yang mengubah skala model melalui transformasi. Menerapkannya juga pada koreksi tekstur memperbaiki tekstur yang terdistorsi di pertemuan objek dengan skala berbeda. Otomatis menggunakan pengaturan basis data game; jika tidak ada, fitur ini dinonaktifkan.</translation>
+        <translation>Menghilangkan faktor skala transformasi setiap objek dari nilai kedalaman. Memperbaiki geometri yang hilang saat buffer kedalaman digunakan pada game yang memperkecil transformasi objek jauh, tetapi menimbulkan masalah pada game yang mengubah skala model melalui transformasi. Menerapkannya juga pada koreksi tekstur memperbaiki tekstur yang terdistorsi di pertemuan objek dengan skala berbeda. Otomatis menggunakan pengaturan basis data game; jika tidak ada, fitur ini dinonaktifkan.</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement. &lt;strong&gt;The texture cache is currently experimental, and may cause rendering errors in some games.&lt;/strong&gt;</source>
@@ -20121,6 +20580,14 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
         <translation>Mulai dalam Mode Big Picture</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Bisukan saat Fokus Hilang</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Kurangi Kecepatan Bingkai Big Picture saat Tidak Aktif</translation>
+    </message>
+    <message>
         <source>Display System Log In Main Window</source>
         <translation>Tampilkan Log Sistem di Jendela Utama</translation>
     </message>
@@ -20203,6 +20670,14 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Prevents inputs from being processed when another application is active.</source>
         <translation>Mencegah input diproses saat aplikasi lain aktif.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Membisukan audio saat jendela diminimalkan atau Anda beralih ke aplikasi lain, lalu mengaktifkan kembali audio saat Anda kembali.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Mengurangi kecepatan bingkai antarmuka Big Picture dan menu jeda saat Anda beralih ke aplikasi lain untuk menghemat daya.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20521,6 +20996,10 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
         <translation>Jumlah bingkai saat pemicu ditahan untuk tembakan di luar layar.</translation>
     </message>
     <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Jumlah Bingkai Setelah Pelatuk Dilepas pada Tembakan di Luar Layar</translation>
+    </message>
+    <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
         <translation>Jumlah bingkai saat Justifier diarahkan ke luar batas setelah pemicu dilepas, untuk tembakan di luar layar.</translation>
     </message>
@@ -20766,7 +21245,7 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     </message>
     <message>
         <source>Game List &amp;Icons</source>
-        <translation>&amp;Ikon Daftar Gim</translation>
+        <translation>&amp;Ikon Daftar Game</translation>
     </message>
     <message>
         <source>Media Capt&amp;ure</source>
@@ -21693,6 +22172,26 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
         <translation>Pilih Image Disk</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>Bingkai game per detik</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>Bingkai video per detik</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
         <source>&amp;Ascending</source>
         <translation>&amp;Menaik</translation>
     </message>
@@ -21715,6 +22214,14 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Position</source>
         <translation>Posisi</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>Tidak ada gambar</translation>
     </message>
     <message>
         <source>Destination File</source>
@@ -21983,6 +22490,30 @@ Save State tidak akan dapat dipulihkan.</translation>
     <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Kartu Memori</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Taman Malam</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Kertas Koran</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Kontras Tinggi</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Gletser</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
     </message>
     <message>
         <source>QDarkStyle</source>
@@ -22739,6 +23270,10 @@ Kesalahan: {1}</translation>
         <translation>Tak Bertanda</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Juga menentukan cara nilai ditampilkan dalam tabel hasil.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Desimal</translation>
     </message>
@@ -22767,8 +23302,8 @@ Kesalahan: {1}</translation>
         <translation>Operator:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Nilai Apa Pun (&apos;Pencarian Baru&apos; atau &apos;Atur Ulang Nilai Hasil&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>Nilai Apa Saja (Pencarian Baru)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22855,6 +23390,10 @@ Kesalahan: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Jumlah Hasil:</translation>
     </message>
@@ -22875,12 +23414,24 @@ Kesalahan: {1}</translation>
         <translation>Bersihkan Hasil</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Tambahkan Hasil Terpilih ke Daftar Pantauan</translation>
+        <source>Watch Selected</source>
+        <translation>Pantau Pilihan</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Kode Cheat Sederhana atau Deskripsi</translation>
+        <source>Description</source>
+        <translation>Deskripsi</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Tambahkan Alamat</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Alihkan Penguncian Nilai</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Hapus Item Terpilih</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22897,18 +23448,6 @@ Kesalahan: {1}</translation>
     <message>
         <source>Save Watch</source>
         <translation>Simpan Pantauan</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Tambah Alamat Manual</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Bekukan Entri Terpilih</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Hapus Entri Terpilih</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -22935,8 +23474,52 @@ Kesalahan: {1}</translation>
         <translation>Word Bertanda</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>Alamat RAM untuk Penggunaan HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (nilai awal: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Alamat RAM host: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Buka di Editor Memori</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Salin Alamat</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Salin Kode</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Hapus</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Tidak ditemukan kecocokan. Sesuaikan parameter pencarian lalu klik Pencarian Baru.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Tidak ada hasil. Pilih parameter pencarian lalu klik Pencarian Baru.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Pilih hasil di atas lalu klik Pantau Pilihan, atau tambahkan alamat secara manual.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Klik dua kali untuk mengubah nilai.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (menampilkan %2 hasil pertama)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Klik dua kali untuk menyunting deskripsi.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -22949,10 +23532,6 @@ Kesalahan: {1}</translation>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Gagal membuka editor memori pada alamat yang ditentukan.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (hanya menampilkan %2 pertama)</translation>
     </message>
 </context>
 <context>
@@ -23226,8 +23805,8 @@ Kesalahan: {1}</translation>
         <translation>Putar mundur dinonaktifkan saat mode aman diaktifkan.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Memori untuk save state putar mundur tidak dapat dialokasikan.</translation>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>Putar mundur dinonaktifkan selama runahead aktif.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -23827,7 +24406,7 @@ Kesalahan: {1}</translation>
     </message>
     <message>
         <source> Frames</source>
-        <translation> Bingkai</translation>
+        <translation> bingkai</translation>
     </message>
     <message>
         <source>Subframes</source>
@@ -23938,7 +24517,7 @@ Kesalahan: {1}</translation>
     </message>
     <message>
         <source>Stores additional border overlay presets. Use Refresh Overlay List to find presets after changing this directory.</source>
-        <translation>Menyimpan preset overlay bingkai tambahan. Gunakan Segarkan Daftar Hamparan untuk menemukan preset setelah mengubah direktori ini.</translation>
+        <translation>Menyimpan preset hamparan bingkai tambahan. Gunakan “Segarkan Daftar Hamparan” untuk menemukan preset setelah mengubah direktori ini.</translation>
     </message>
     <message>
         <source>Unspecified</source>
@@ -25811,18 +26390,20 @@ You cannot undo this action.</source>
 Tindakan ini tidak dapat dibatalkan.</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>Konfigurasi untuk game ini akan digantikan oleh pengaturan global saat ini.
-
-
-Semua nilai pengaturan saat ini akan ditimpa.
-
-
-Apakah Anda ingin melanjutkan?</translation>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;Salin Pengaturan Global&lt;/strong&gt;&lt;br&gt;Konfigurasi game ini akan diganti dengan pengaturan global saat ini. Semua nilai pengaturan yang ada akan ditimpa.</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Salin pengaturan pascapemrosesan</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Salin pengaturan pengambilan media</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Salin</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -26833,6 +27414,14 @@ DuckStation memerlukan BIOS PS1 atau PS2 agar dapat berjalan.
 
 Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda miliki (meminjam tidak dianggap sebagai kepemilikan).</translation>
     </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>Putar mundur telah dinonaktifkan.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>Putar mundur dan runahead tidak dapat digunakan secara bersamaan.</translation>
+    </message>
 </context>
 <context>
     <name>TTYWindow</name>
@@ -26872,6 +27461,10 @@ Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda
         <translation>Mode Dump Tekstur</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Membatasi palet pada warna yang benar-benar digunakan. Ini mengurangi duplikasi dan meningkatkan keandalan penggantian tekstur 8 bit di beberapa gim, seperti Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Kurangi Rentang Palet</translation>
     </message>
@@ -26880,8 +27473,16 @@ Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda
         <translation>Dump Halaman Tekstur</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Membuat dump tekstur warna langsung (16 bit), yang terutama digunakan untuk FMV dan pascapemrosesan. Menonaktifkan opsi ini mengurangi dump yang tidak berguna, tetapi beberapa gim memerlukannya.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>Dump Tekstur C16</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Membuat dump dan mengganti seluruh halaman tekstur berukuran 256 × 256, alih-alih hanya wilayah yang digambar. Hanya berlaku dalam mode halaman.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26896,6 +27497,10 @@ Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda
         <translation>Opsi Pelacakan Penulisan</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Menggabungkan penulisan VRAM hingga ukuran ini dengan penulisan sebelumnya di sebelah kiri atau atas. Diperlukan untuk gim yang mengunggah tekstur baris demi baris.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Ukuran Penggabungan Penulisan Maksimum:</translation>
     </message>
@@ -26908,12 +27513,24 @@ Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Menentukan berapa kali penulisan VRAM dapat ditimpa sebagian sebelum berhenti dilacak. Diperlukan untuk beberapa gim, seperti Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Pemisahan Penulisan Maksimum:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Memperlakukan penyalinan VRAM ke wilayah penulisan yang dilacak sebagai penulisan baru. Diperlukan untuk gim yang membuat tekstur animasi dari salinan, seperti Final Fantasy VIII, tetapi menghasilkan dump duplikat.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Konversi Salinan Menjadi Penulisan</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Menggunakan filter bilinear untuk mengubah ukuran tekstur pengganti jika tekstur dalam halaman yang sama memiliki skala berbeda atau tidak mencakup seluruh halaman.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26928,6 +27545,10 @@ Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda
         <translation>Ambang Ukuran Dump:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Membuat dump tekstur dengan semua piksel dibuat opak, tanpa mempertahankan semitransparansi.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Atur Saluran Alfa</translation>
     </message>
@@ -26938,6 +27559,10 @@ Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda
     <message>
         <source>Background Dumping Options</source>
         <translation>Opsi Dump Latar Belakang</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Membuat dump latar belakang dengan semua piksel dibuat opak, tanpa mempertahankan semitransparansi.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

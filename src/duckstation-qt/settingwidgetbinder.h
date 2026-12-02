@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "percentselector.h"
 #include "qthost.h"
 #include "qtutils.h"
 
@@ -517,6 +518,9 @@ struct SettingAccessor<QSpinBox>
   template<typename F>
   static void connectValueChanged(QSpinBox* widget, F func)
   {
+    // Don't save/apply intermediate values while the user is typing.
+    widget->setKeyboardTracking(false);
+
     if (!isNullable(widget))
     {
       widget->connect(widget, &QSpinBox::valueChanged, func);
@@ -653,6 +657,9 @@ struct SettingAccessor<QDoubleSpinBox>
   template<typename F>
   static void connectValueChanged(QDoubleSpinBox* widget, F func)
   {
+    // Don't save/apply intermediate values while the user is typing.
+    widget->setKeyboardTracking(false);
+
     if (!isNullable(widget))
     {
       widget->connect(widget, &QDoubleSpinBox::valueChanged, func);
@@ -687,6 +694,27 @@ struct SettingAccessor<QDoubleSpinBox>
     QObject::disconnect(widget, &QDoubleSpinBox::valueChanged, nullptr, nullptr);
     if (isNullable(widget))
       QObject::disconnect(widget, &QDoubleSpinBox::customContextMenuRequested, nullptr, nullptr);
+  }
+};
+
+template<>
+struct SettingAccessor<PercentSelector>
+{
+  static int getIntValue(const PercentSelector* widget) { return widget->effectiveValue(); }
+  static void setIntValue(PercentSelector* widget, int value) { widget->setValue(value); }
+  static void makeNullableInt(PercentSelector* widget, int globalValue) { widget->setGlobalValue(globalValue); }
+  static std::optional<int> getNullableIntValue(const PercentSelector* widget) { return widget->value(); }
+  static void setNullableIntValue(PercentSelector* widget, std::optional<int> value) { widget->setValue(value); }
+
+  template<typename F>
+  static void connectValueChanged(PercentSelector* widget, F func)
+  {
+    widget->connect(widget, &PercentSelector::valueChanged, func);
+  }
+
+  static void disconnect(PercentSelector* widget)
+  {
+    QObject::disconnect(widget, &PercentSelector::valueChanged, nullptr, nullptr);
   }
 };
 
@@ -868,6 +896,28 @@ inline void BindWidgetToIntSetting(SettingsInterface* sif, WidgetType* widget, s
       g_core_thread->applySettings();
     });
   }
+}
+
+template<typename WidgetType, typename SpanT>
+inline void BindWidgetToIntSetting(SettingsInterface* sif, WidgetType* widget, std::string section, std::string key,
+                                   int default_value, std::span<const SpanT> values,
+                                   const char* (*to_display_name_function)(SpanT value),
+                                   QIcon (*item_icon_function)(SpanT value) = nullptr)
+{
+  using Accessor = SettingAccessor<WidgetType>;
+
+  if (item_icon_function)
+  {
+    for (const SpanT value : values)
+      Accessor::addOption(widget, to_display_name_function(value), item_icon_function(value));
+  }
+  else
+  {
+    for (const SpanT value : values)
+      Accessor::addOption(widget, to_display_name_function(value));
+  }
+
+  BindWidgetToIntSetting(sif, widget, std::move(section), std::move(key), default_value, values);
 }
 
 template<typename WidgetType>

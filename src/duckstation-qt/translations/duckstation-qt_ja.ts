@@ -409,7 +409,7 @@ Token generated %2</source>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>有効にすると、DuckStation は未昇格の実績を記録します。解除した実績はローカルに保存され、RetroAchievements には送信されません。</translation>
+        <translation>有効にすると、DuckStation は未昇格の実績を記録します。実績の解除状態はローカルに保存され、RetroAchievements には送信されません。</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -883,10 +883,6 @@ Unread messages: {}</source>
         <extracomment>Summary for login notification.</extracomment>
         <translation>スコア: {}（{} カジュアル）
 未読メッセージ: {}</translation>
-    </message>
-    <message>
-        <source>Achievements Unavailable</source>
-        <translation>実績を利用できません</translation>
     </message>
     <message>
         <source>Score: {} ({} casual)</source>
@@ -1711,11 +1707,6 @@ This session will start in offline mode.</source>
         <translation>インターフェース</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>映像</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>オーディオ</translation>
@@ -2142,11 +2133,6 @@ Current Binding: %s</source>
         <translation>ゲームリストの各ゲームの横に表示する画像を選択します。</translation>
     </message>
     <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>映像設定</translation>
-    </message>
-    <message>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>通知</translation>
@@ -2209,7 +2195,7 @@ Current Binding: %s</source>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
         <comment>settings_summary_track_unpromoted_achievements</comment>
-        <translation>有効にすると、DuckStation は未昇格の実績を記録します。解除した実績はローカルに保存され、RetroAchievements には送信されません。</translation>
+        <translation>有効にすると、DuckStation は未昇格の実績を記録します。実績の解除状態はローカルに保存され、RetroAchievements には送信されません。</translation>
     </message>
     <message>
         <source>Not Logged In.</source>
@@ -3493,6 +3479,36 @@ Current Binding: %s</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>メモリーカード</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>夜の庭</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>新聞紙</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>ハイコントラスト</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>氷河</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>シンセウェーブ</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>なし (実機通り、倍速)</translation>
@@ -3568,6 +3584,11 @@ Current Binding: %s</source>
         <translation>エミュレーション</translation>
     </message>
     <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>グラフィック</translation>
+    </message>
+    <message>
         <source>Start BIOS</source>
         <comment>game_list_start_bios</comment>
         <translation>BIOSを起動</translation>
@@ -3601,6 +3622,11 @@ Current Binding: %s</source>
         <source>Back</source>
         <comment>dialog_back</comment>
         <translation>戻る</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>リセット</translation>
     </message>
     <message>
         <source>Controller Settings</source>
@@ -4163,6 +4189,11 @@ Current Binding: %s</source>
         <translation>高度なレンダリング</translation>
     </message>
     <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>グラフィック設定</translation>
+    </message>
+    <message>
         <source>From Game List</source>
         <comment>emulation_menu_change_media_game_list</comment>
         <translation>ゲームリストから</translation>
@@ -4190,7 +4221,7 @@ Current Binding: %s</source>
     <message>
         <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
         <comment>emulation_menu_safety_check_message</comment>
-        <translation>警告: ゲームはまだメモリーカードに保存しています。今続行するとデータが破損する可能性があります。ゲームを再開して5秒待ってから、もう一度お試しください。</translation>
+        <translation>警告: ゲームはまだメモリーカードに保存中です。このまま続行するとデータが破損する可能性があります。ゲームを再開し、5 秒待ってからもう一度お試しください。</translation>
     </message>
     <message>
         <source>Do you want to close the game anyway?</source>
@@ -4506,7 +4537,7 @@ Current Binding: %s</source>
     <message>
         <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
         <comment>controller_settings_summary_bind_all</comment>
-        <translation>ボタンと軸を順番に指定します。コントローラーでそれぞれを操作して割り当てることができます。</translation>
+        <translation>ボタンと軸の割り当てを順に求められます。表示されたボタンや軸をコントローラーで操作して割り当てます。</translation>
     </message>
     <message>
         <source>%1$s (%2$d of %3$d)</source>
@@ -4591,7 +4622,7 @@ Current Binding: %s</source>
     <message>
         <source>Outside Big Picture</source>
         <comment>touchscreen_controller_show_outside_big_picture</comment>
-        <translation>Big Picture 以外</translation>
+        <translation>ビッグピクチャー以外</translation>
     </message>
     <message>
         <source>Always</source>
@@ -5225,6 +5256,11 @@ Current Binding: %s</source>
         <translation>RA ハッシュ</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>ポストプロセス設定をコピー</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>ゲームを実行する前に、いくつかの設定が必要です。</translation>
@@ -5534,7 +5570,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>オーバーレイ画像の透明度を使ってゲームを合成します。</translation>
+        <translation>オーバーレイ画像の透明度に応じてゲーム画面の明るさを調整します。</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -6582,6 +6618,16 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <translation>ゲームが CD-ROM を停止したときに、自動的にゲームの次のディスクに切り替えます。すべてのゲームで動作するわけではありません。</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>レンダラー、解像度、表示、スクリーンショット</translation>
+    </message>
+    <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>フレームレート</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>ダウンサンプリング表示スケール</translation>
@@ -6592,6 +6638,201 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <translation>最終画像に適用される解像度のスケールを選択します。1xは元のコンソールの解像度にダウンサンプリングします。</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>テクスチャダンプを有効化</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>テクスチャを画像ファイルにダンプし、差し替えられるようにします。対応していないゲームもあります。ダンプには大量のストレージ容量が必要になる場合があります。</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>アップロードを常に追跡</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>必要かどうかにかかわらず、テクスチャアップロードの追跡を強制的に有効にします。</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>置換済みテクスチャをダンプ</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>置換用テクスチャがすでに読み込まれている元のテクスチャをダンプします。</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>VRAM書き込みダンプを有効にする</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>置換可能な背景をダンプ先のフォルダーに書き出します。ダンプには大量のストレージ容量が必要になる場合があります。</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>テクスチャ置換設定</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>テクスチャ置換の動作を細かく調整します。</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>このダイアログのテクスチャ置換設定をすべて既定値に戻します。続行しますか？</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>テクスチャダンプモード</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>テクスチャページをダンプ</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>テクスチャはページモードまたは書き込み追跡モードでダンプできます。どちらの方式でダンプしたテクスチャにも、置換用テクスチャを読み込めます。</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>テクスチャページ全体をダンプ</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>描画された領域単位ではなく、256×256 のテクスチャページ全体をダンプして置換します。ページモードでのみ有効です。</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>C16 テクスチャをダンプ</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>主に FMV やポストプロセスで使われる直接色のテクスチャ（16 ビット）をダンプします。無効にすると不要なダンプが減りますが、一部のゲームでは必要です。</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>パレット範囲を縮小</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>パレットを使用されている色だけに絞ります。重複が減り、メタルギア ソリッドなど一部のゲームで 8 ビットテクスチャをより確実に置換できます。</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>書き込み追跡オプション</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>書き込みを結合する最大幅</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>書き込みを結合する最大高さ</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>このサイズ以下の VRAM 書き込みを、左または上にある直前の書き込みと結合します。テクスチャを 1 行ずつアップロードするゲームで必要です。</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>部分上書きの最大回数</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>VRAM 書き込みの追跡を打ち切るまでに許容する部分上書きの回数を指定します。グランツーリスモなど一部のゲームで必要です。</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>コピーを書き込みに変換</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>追跡中の書き込み領域への VRAM コピーを新しい書き込みとして扱います。ファイナルファンタジー VIII など、コピーでアニメーションテクスチャを作成するゲームで必要ですが、ダンプが重複します。</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>置換テクスチャをバイリニアスケーリング</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>同じページ内でテクスチャの倍率が異なる場合やテクスチャがページ全体を覆っていない場合に、バイリニアフィルタリングで置換テクスチャのサイズを調整します。</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>テクスチャダンプオプション</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>ダンプする最小幅</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>ダンプするテクスチャの最小サイズを指定します。この値より小さいテクスチャは無視されます。</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>ダンプする最小高さ</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>アルファチャンネルを設定する</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>半透明を無視して全ピクセルを不透明にし、テクスチャをダンプします。</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>半透明を無視して全ピクセルを不透明にし、背景をダンプします。</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>背景ダンプオプション</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>背景ダンプモードでダンプする VRAM 書き込みの最小サイズを指定します。このサイズより小さいアップロードは無視されます。</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>ゲーム開始時にSPUをリセット</translation>
@@ -6600,6 +6841,166 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>ゲーム開始時にSPUをリセットし、SPUを初期化しないゲームで残るBIOSの残響を除去します。高速起動時には効果がありません。</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>コンピュートシェーダーを無効化</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>コンピュートシェーダーの使用を禁止します。不具合のあるグラフィックスドライバーの検証に役立ちます。</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>圧縮テクスチャを無効化</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>圧縮テクスチャの使用を禁止します。不具合のあるグラフィックスドライバーの検証に役立ちます。</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>メモリインポートを無効化</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>ホストメモリのインポートを禁止します。不具合のあるグラフィックスドライバーの検証に役立ちます。</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>ラスタライザー順序ビューを無効化</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>ラスタライザー順序ビューの使用を禁止します。不具合のあるグラフィックスドライバーの検証に役立ちます。</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>ワイヤーフレームレンダリング</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>通常の三角形描画にワイヤーフレームを重ねるか、通常の描画をワイヤーフレームに置き換えます。</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>テクスチャを無効化</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>GPU のテクスチャエミュレーションを無効にし、すべてのプリミティブを頂点色だけで描画します。</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>頂点ライティングを無効化</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>GPU の頂点ライティングを無効にし、すべてのプリミティブを元のテクスチャ色だけで描画します。</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>リコンパイラのメモリ例外を有効にする</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>アライメント例外とバス例外を有効にします。現在知られているゲームでは必要ありません。</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>半透明ポリゴンの深度テスト</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>半透明ポリゴンの深度テストを有効にします。通常これらには影が含まれ、深度テストを有効にすると地面にめり込みやすくなります。</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>ジオメトリの許容範囲</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>このしきい値を超えると、高精度の値を破棄します。一部のゲームの不具合を軽減できる場合があります。</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>アナログ入力の先行実行</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>アナログ入力が変化したときに先行実行を有効にします。システム要件が大幅に高くなります。</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>セーブステートからデバイスを読み込む</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>有効にすると、セーブステートの読み込み時にメモリーカードとコントローラーの状態を上書きします。</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>MDEC 使用時に読み込み高速化を無効にする</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>XA ストリーミング音声を使わないゲームで FMV の検出を試み、読み込み高速化を無効にします。</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>SBI ファイルなしでの起動を許可する</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>必要な SBI ファイルがなくても起動を続行できるようにします。これらのゲームは正常に動作しません。</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>GPU 使用率を表示</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>画面右上にホストの GPU 使用率を表示します。</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>ログファイルのタイムスタンプ</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>ファイルログにアプリケーション起動からの経過時間を記録します。</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -6726,7 +7127,7 @@ ${serial}: Serial of the game.</source>
         <translation>${title}: ゲームのタイトル。
 ${savetitle}: 地域の接尾辞を含む、ゲームの保存用タイトル。
 ${localizedtitle}: ゲームの原語でのローカライズされたタイトル。
-${filetitle}: ゲームのファイル名の名前部分。
+${filetitle}: ゲームのファイル名（拡張子を除く）。
 ${serial}: ゲームのシリアル番号。</translation>
     </message>
     <message>
@@ -6907,11 +7308,6 @@ ${serial}: ゲームのシリアル番号。</translation>
         <source>Speed, latency, rewind and save states</source>
         <comment>settings_tab_emulation_summary</comment>
         <translation>速度、遅延、巻き戻しとステートセーブ</translation>
-    </message>
-    <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>レンダラー、解像度、表示とスクリーンショット</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7095,11 +7491,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>インターレースフレームをプログレッシブに変換して表示するアルゴリズムを設定します。</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>映像タイミングを強制</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9666,26 +10057,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>ゲームが CD-ROM モーターを停止したとき、自動的に次のディスクへ切り替えます。最後のディスクが選択済みの場合は切り替えません。&lt;strong&gt;すべてのゲームで動作するわけではありません。&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>CPU オーバークロックを有効にすると、ゲームが正常に動作しなくなったり、バグが発生したり、パフォーマンスが低下したりするほか、システム要件が大幅に高くなる可能性があります。
-
-このオプションを有効にすると、オーバークロックを無効にした状態でもバグが発生することを確認しない限り、バグレポートを作成しないことに同意したものとみなされます。
-
-この警告は一度だけ表示されます。</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>はい、バグ報告前にオーバークロックなしでも起きることを確認します。</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>いいえ、安全に戻してください。</translation>
-    </message>
-    <message>
         <source>CPU Overclocking Warning</source>
         <translation>CPU オーバークロック警告</translation>
     </message>
@@ -9723,14 +10094,6 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>コントローラー {} は、ゲームによってデジタルモードにロックされています。</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>コントローラー {} を JogCon モードに切り替えました。</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>コントローラー {} をデジタルモードに切り替えました。</translation>
     </message>
 </context>
 <context>
@@ -9802,6 +10165,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller %1 %2</source>
         <translation>コントローラー %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>コントローラーポート %1 にコントローラーが接続されていません。
+接続するには、上の一覧からコントローラーの種類を選択してください。</translation>
     </message>
 </context>
 <context>
@@ -9952,6 +10321,10 @@ This warning will only be shown once.</source>
     <message>
         <source>Select</source>
         <translation>セレクト</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>モードランプ</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10462,6 +10835,10 @@ This warning will only be shown once.</source>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>モードランプ</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -11147,22 +11524,6 @@ This file is approximately 206KB, do you want to download it now?</source>
     <message>
         <source>Failed to save state: %1</source>
         <translation>ステートを保存できませんでした: %1</translation>
-    </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>イメージなし</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>ゲーム: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>表示: %1 FPS (%2%)</translation>
     </message>
 </context>
 <context>
@@ -12217,6 +12578,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>巻き戻し</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> フレーム</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>ソフトウェアレンダラーを使用（VRAM 節約モード）</translation>
+    </message>
+    <message>
         <source>Runahead:</source>
         <translation>先行実行(Runahead):</translation>
     </message>
@@ -12333,6 +12702,30 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>ゲームが描画するすべてのフレームを等間隔で表示し、最も滑らかな動きにします。コンピューターがゲームをフルスピードで実行できない場合に限り、この設定を無効にしてください。無効にすると、一時的なフレームの遅延によるカクつきや音のノイズが発生しにくくなりますが、動きの滑らかさは低下します。</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;巻き戻しを有効化:&lt;/b&gt; エミュレーションの状態を定期的に保存し、プレイ中にミスをしたときに巻き戻せるようにします。&lt;br&gt; &lt;b&gt;巻き戻し保存頻度:&lt;/b&gt; 巻き戻し用のステートを保存する頻度です。頻度が高いほど、システムへの負荷が増えます。&lt;br&gt; &lt;b&gt;巻き戻しバッファサイズ:&lt;/b&gt; 巻き戻し用に保持するステートの数です。値が大きいほど、より多くのメモリーを必要とします。</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>VRAM の使用量が増えないよう、巻き戻し用のステートを作成するときにソフトウェアレンダラーを使用します。解像度を上げている場合は特に効果的で、巻き戻しに必要なシステムリソースを大幅に削減できます。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>%n フレーム（%1 秒）巻き戻すには、RAM が %2、VRAM が %3 必要です。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>%n フレーム（%1 秒）巻き戻すには、RAM が %2 必要です。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>先行実行が有効なため、巻き戻しは無効です。先行実行はシステムへの負荷を大幅に増やします。</translation>
+    </message>
+    <message>
         <source>Checked</source>
         <translation>オン</translation>
     </message>
@@ -12365,26 +12758,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>定期的にステートセーブすることで、プレー中のミスを巻き戻すことができます。</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>巻き戻しの保存頻度</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>巻き戻しステートを作成する頻度を設定します。頻度が高いほどシステム要件が高くなります。</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>巻き戻しバッファーのサイズ</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>巻き戻しステート用に予約するメモリ量です。どこまで巻き戻せるかを決定します。</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>%1MB の巻き戻しバッファーには %n 個のステートを保持でき、最大 %2 秒間巻き戻せます。</numerusform>
-        </translation>
+        <translation>%1 MB の巻き戻しバッファには %n 個のステートを保持でき、最大 %2 秒間巻き戻せます。</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12436,7 +12819,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>ゲームグリッドと Big Picture UI で使用するカバー画像を保存します。</translation>
+        <translation>ゲームグリッドとビッグピクチャー UI で使用するカバー画像を保存します。</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -12492,7 +12875,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Files placed here override the bundled resources. Also used for custom themes and Big Picture backgrounds.</source>
-        <translation>ここに配置したファイルは同梱リソースを上書きします。カスタムテーマや Big Picture の背景にも使用されます。</translation>
+        <translation>ここに配置したファイルは同梱リソースを上書きします。カスタムテーマやビッグピクチャーの背景にも使用されます。</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -12652,10 +13035,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>9x (for 4K)</source>
         <translation>9x (4K 用)</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0} MB の巻き戻しバッファーには {1} 個のステートを保持でき、最大 {2:.2f} 秒間巻き戻せます。</translation>
     </message>
     <message>
         <source>Achievement Notifications</source>
@@ -12986,10 +13365,6 @@ You cannot undo this action.</source>
         <translation>メニューを閉じる</translation>
     </message>
     <message>
-        <source>Compatibility: </source>
-        <translation>互換性:</translation>
-    </message>
-    <message>
         <source>Configuration</source>
         <translation>設定</translation>
     </message>
@@ -13040,6 +13415,10 @@ You cannot undo this action.</source>
     <message>
         <source>Copies the global controller configuration to this game.</source>
         <translation>グローバルのコントローラー設定をこのゲームにコピーします。</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
     </message>
     <message>
         <source>Copy Global Settings</source>
@@ -13536,8 +13915,16 @@ Error was:</source>
         <translation>ゲームの種類をクリップボードにコピーしました。</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>ジャンル</translation>
+    </message>
+    <message>
         <source>GitHub Repository</source>
         <translation>GitHubリポジトリ</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>氷河</translation>
     </message>
     <message>
         <source>Global Slot {0} - {1}##global_slot_{0}</source>
@@ -13560,6 +13947,14 @@ Error was:</source>
         <translation>エミュレータがフルスクリーンモードの場合、マウスポインタ/カーソルを非表示にします。</translation>
     </message>
     <message>
+        <source>High Contrast</source>
+        <translation>ハイコントラスト</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>巻き戻し用に保持するステートの数です。値が大きいほど、より多くのメモリーを必要とします。</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>巻き戻しステートを作成する頻度を設定します。頻度が高いほどシステム要件が高くなります。</translation>
     </message>
@@ -13570,6 +13965,14 @@ Error was:</source>
     <message>
         <source>If not enabled, the current post processing chain will be ignored.</source>
         <translation>有効でない場合、現在のポストプロセスチェーンは無視されます。</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>ポストプロセス用のシェーダーとボーダーオーバーレイが含まれます。</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>映像と音声のキャプチャー設定が含まれます。</translation>
     </message>
     <message>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
@@ -13598,6 +14001,10 @@ Error was:</source>
     <message>
         <source>Interface Settings</source>
         <translation>インターフェース設定</translation>
+    </message>
+    <message>
+        <source>Last Played</source>
+        <translation>最後にプレイした日</translation>
     </message>
     <message>
         <source>Launch a game by selecting a file/disc image.</source>
@@ -13732,6 +14139,10 @@ Please check your username and password, and try again.</source>
         <translation>最大値: {}</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>メモリーカード</translation>
+    </message>
+    <message>
         <source>Memory Card Directory</source>
         <translation>メモリーカードディレクトリ</translation>
     </message>
@@ -13810,10 +14221,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
         <translation>実績解除未確認</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>実績: </translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -14220,6 +14627,14 @@ You cannot undo this action.</source>
         <translation>ゲーム音声をミュート</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>フォーカスを失ったときにミュート</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>ウィンドウを最小化するか別のアプリに切り替えると消音し、元に戻ると音声を再開します。</translation>
+    </message>
+    <message>
         <source>No</source>
         <translation>いいえ</translation>
     </message>
@@ -14284,8 +14699,12 @@ You cannot undo this action.</source>
         <translation>記録</translation>
     </message>
     <message>
-        <source>Release Date: </source>
-        <translation>発売日: </translation>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>非アクティブ時にフレームレートを下げる</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>別のアプリに切り替えたときに、消費電力を抑えるためインターフェースのフレームレートを下げます。</translation>
     </message>
     <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
@@ -14476,6 +14895,10 @@ You cannot undo this action.</source>
         <translation>ゲームに実績があるか、マスター済みの場合に、ゲームグリッドにトロフィーアイコンを表示します。</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>サイズ</translation>
+    </message>
+    <message>
         <source>Smooth Scrolling</source>
         <translation>スムーズスクロール</translation>
     </message>
@@ -14496,12 +14919,24 @@ You cannot undo this action.</source>
         <translation>サブフレーム</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>シンセウェーブ</translation>
+    </message>
+    <message>
         <source>Texture Cache Size</source>
         <translation>テクスチャキャッシュのサイズ</translation>
     </message>
     <message>
         <source>The button to hold or toggle.</source>
         <translation>押し続けるか、オンとオフを切り替えるボタンです。</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>このゲームの設定を現在のグローバル設定で置き換えます。
+
+既存の設定値はすべて上書きされます。</translation>
     </message>
     <message>
         <source>The inputs this macro plays, recorded or set up from a single button.</source>
@@ -14518,10 +14953,6 @@ You cannot undo this action.</source>
     <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>このゲームは DuckStation でスキャンされていません。一部の機能は使用できません。</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>プレイ時間: </translation>
     </message>
     <message>
         <source>Toggles the macro when the button is pressed, instead of held.</source>
@@ -14904,10 +15335,6 @@ Do you want to {1} anyway?</source>
         <translation>ゲームパッドのボタンタイプ</translation>
     </message>
     <message>
-        <source>Genre: </source>
-        <translation>ジャンル: </translation>
-    </message>
-    <message>
         <source>Geometry Tolerance</source>
         <translation>ジオメトリの許容範囲</translation>
     </message>
@@ -15002,14 +15429,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Language</source>
         <translation>言語</translation>
-    </message>
-    <message>
-        <source>Language: </source>
-        <translation>言語: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>最終プレイ: </translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -15134,10 +15553,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Navigate</source>
         <translation>移動</translation>
-    </message>
-    <message>
-        <source>No Game Selected</source>
-        <translation>ゲームが選択されていません</translation>
     </message>
     <message>
         <source>No resume save state found.</source>
@@ -15500,10 +15915,6 @@ Do you want to {1} anyway?</source>
         <translation>リージョン</translation>
     </message>
     <message>
-        <source>Region: </source>
-        <translation>リージョン: </translation>
-    </message>
-    <message>
         <source>Reload Shaders</source>
         <translation>シェーダーを再読み込み</translation>
     </message>
@@ -15612,6 +16023,10 @@ Do you want to {1} anyway?</source>
         <translation>ゲームを続ける</translation>
     </message>
     <message>
+        <source>%d Frames</source>
+        <translation>%d フレーム</translation>
+    </message>
+    <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>投影後の PGXP データの精度をさらに高めます。一部のゲームで映像が改善される場合があります。「自動」ではゲームデータベースの設定を使用します。</translation>
     </message>
@@ -15621,7 +16036,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>すべてのボタンを割り当て</translation>
+        <translation>すべての入力を割り当て</translation>
     </message>
     <message>
         <source>Button</source>
@@ -15632,6 +16047,14 @@ Do you want to {1} anyway?</source>
         <translation>クリア</translation>
     </message>
     <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>メディアキャプチャー設定をコピー</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>ポストプロセス設定をコピー</translation>
+    </message>
+    <message>
         <source>Installed RAM</source>
         <translation>搭載 RAM</translation>
     </message>
@@ -15640,8 +16063,20 @@ Do you want to {1} anyway?</source>
         <translation>カーソルを移動</translation>
     </message>
     <message>
+        <source>Newsprint</source>
+        <translation>新聞紙</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>夜の庭</translation>
+    </message>
+    <message>
         <source>Presents extra frames for effects such as black frame insertion.</source>
         <translation>黒フレーム挿入などの効果のために追加フレームを表示します。</translation>
+    </message>
+    <message>
+        <source>Release Date</source>
+        <translation>発売日</translation>
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
@@ -15678,6 +16113,22 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Rewind Save Frequency</source>
         <translation>巻き戻しの保存頻度</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>巻き戻し保存枠数</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>{0} フレーム（{1:.2f} 秒）巻き戻すには、RAM が {2}、VRAM が {3} 必要です。</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>{0} フレーム（{1:.2f} 秒）巻き戻すには、RAM が {2} 必要です。</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>先行実行が有効なため、巻き戻しは無効です。先行実行はシステムへの負荷を大幅に増やします。</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -16073,10 +16524,6 @@ Do you want to {1} anyway?</source>
         <translation>事前にシステムをシミュレートし、ロールバック/リプレイして入力ラグを低減します。非常に高いシステム要件が必要。</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>サイズ: </translation>
-    </message>
-    <message>
         <source>Skip</source>
         <translation>スキップ</translation>
     </message>
@@ -16269,6 +16716,10 @@ Do you want to {1} anyway?</source>
         <translation>スレッド化レンダリング</translation>
     </message>
     <message>
+        <source>Time Played</source>
+        <translation>プレイ時間</translation>
+    </message>
+    <message>
         <source>Title</source>
         <translation>ゲーム名</translation>
     </message>
@@ -16329,10 +16780,6 @@ Do you want to {1} anyway?</source>
         <translation>不明</translation>
     </message>
     <message>
-        <source>Unknown File Size</source>
-        <translation>不明なファイルサイズ</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>無制限</translation>
     </message>
@@ -16381,6 +16828,10 @@ Do you want to {1} anyway?</source>
         <translation>マルチディスクゲームに対して一つのカードを使用する</translation>
     </message>
     <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>ソフトウェアレンダラーを使用（VRAM 節約モード）</translation>
+    </message>
+    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>リードバックにソフトウェアレンダラーを使用</translation>
     </message>
@@ -16411,6 +16862,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>複数ディスクゲームの各ディスクに個別のゲーム設定を使用します。最初/メインのディスクでのみ設定できます。</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>VRAM の使用量が増えないよう、巻き戻し用のステートを作成するときにソフトウェアレンダラーを使用します。解像度を上げている場合は特に効果的です。</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -16474,7 +16929,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>有効にすると、DuckStation は未昇格の実績を記録します。解除した実績はローカルに保存され、RetroAchievements には送信されません。</translation>
+        <translation>有効にすると、DuckStation は未昇格の実績を記録します。実績の解除状態はローカルに保存され、RetroAchievements には送信されません。</translation>
     </message>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
@@ -17486,6 +17941,10 @@ Are you sure you want to continue?</source>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
         <translation>シリアル不一致: ディスク {} / ハッシュ {}</translation>
+    </message>
+    <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>トラック数が一致しません: ディスクは {}、データベースは {}</translation>
     </message>
     <message>
         <source>GPU Line Detect Mode</source>
@@ -18959,7 +19418,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry with the depth buffer in games which shrink the transforms of distant objects, but breaks games which scale models through the transform. Also applying it to texture correction fixes warped textures where differently scaled objects meet. Automatic uses the game database setting, and is otherwise disabled.</source>
-        <translation>各オブジェクトの変換に含まれる拡大縮小の影響を深度値から取り除きます。遠くのオブジェクトの変換を縮小するゲームでは、深度バッファーによるジオメトリの欠落を修正しますが、変換によってモデルを拡大縮小するゲームでは不具合が生じます。テクスチャ補正にも適用すると、異なる倍率のオブジェクトが接する部分でのテクスチャの歪みを修正します。「自動」ではゲームデータベースの設定を使用し、設定がない場合は無効になります。</translation>
+        <translation>各オブジェクトの変換に含まれる拡大縮小の影響を深度値から取り除きます。遠くのオブジェクトの変換を縮小するゲームでは、深度バッファー使用時に欠落するジオメトリを修正しますが、変換によってモデルを拡大縮小するゲームでは不具合が生じます。テクスチャ補正にも適用すると、異なる倍率のオブジェクトが接する部分でのテクスチャの歪みを修正します。「自動」ではゲームデータベースの設定を使用し、設定がない場合は無効になります。</translation>
     </message>
     <message>
         <source>Wireframe Mode</source>
@@ -20084,6 +20543,14 @@ Shift+クリックで複数のバインドを設定します。</translation>
         <translation>ビッグピクチャーモードで起動する</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>フォーカスを失ったときにミュート</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>非アクティブ時にビッグピクチャーのフレームレートを下げる</translation>
+    </message>
+    <message>
         <source>Game Display</source>
         <translation>ゲーム表示</translation>
     </message>
@@ -20222,6 +20689,14 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>ウィンドウを最小化するか、別のアプリケーションに切り替えるとエミュレーターを一時停止し、元に戻すと一時停止を解除します。</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>ウィンドウを最小化するか別のアプリに切り替えると消音し、元に戻ると音声を再開します。</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>別のアプリに切り替えたときに、消費電力を抑えるためビッグピクチャーの画面と一時停止メニューのフレームレートを下げます。</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20524,6 +20999,10 @@ Shift+クリックで複数のバインドを設定します。</translation>
         <translation>画面外射撃でトリガーを押し続けるフレーム数です。</translation>
     </message>
     <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>画面外射撃で引き金を離した後のフレーム数</translation>
+    </message>
+    <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
         <translation>画面外射撃でトリガーを離した後、Justifier を範囲外へ向けておくフレーム数です。</translation>
     </message>
@@ -20817,7 +21296,7 @@ Shift+クリックで複数のバインドを設定します。</translation>
     </message>
     <message>
         <source>Scan &amp;For New Games</source>
-        <translation>新しいゲームをスキャン(&amp;F)</translation>
+        <translation>新しいゲームをスキャン(&amp;W)</translation>
     </message>
     <message>
         <source>Searches for new games added since the last refresh.</source>
@@ -21776,6 +22255,34 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>プレイ時間をリセット</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>ゲームの毎秒フレーム数</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>映像の毎秒フレーム数</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>映像なし</translation>
+    </message>
+    <message>
         <source>Select Background Image</source>
         <translation>背景画像を選択</translation>
     </message>
@@ -21974,6 +22481,30 @@ This action cannot be undone.</source>
     <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>メモリーカード</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>夜の庭</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>新聞紙</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>ハイコントラスト</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>氷河</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>シンセウェーブ</translation>
     </message>
     <message>
         <source>QDarkStyle</source>
@@ -22743,6 +23274,10 @@ Error: {1}</source>
         <translation>符号なし (Unsigned)</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>結果一覧での値の表示形式も指定します。</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>10進数 (Decimal)</translation>
     </message>
@@ -22771,8 +23306,8 @@ Error: {1}</source>
         <translation>演算子:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>任意の値（「新規検索」または「結果値をリセット」）</translation>
+        <source>Any Value (New Search)</source>
+        <translation>任意の値（新規検索）</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22859,6 +23394,10 @@ Error: {1}</source>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>結果数:</translation>
     </message>
@@ -22879,12 +23418,24 @@ Error: {1}</source>
         <translation>検索結果のクリア</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>選択した結果をウォッチリストに追加</translation>
+        <source>Watch Selected</source>
+        <translation>選択した項目を監視</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>簡単なチートコードまたは説明</translation>
+        <source>Description</source>
+        <translation>説明</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>アドレスを追加</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>値の固定を切り替え</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>選択した項目を削除</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22901,18 +23452,6 @@ Error: {1}</source>
     <message>
         <source>Save Watch</source>
         <translation>ウォッチを保存</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>手動でアドレスを追加</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>選択した項目を固定</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>選択した項目を削除</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -22939,8 +23478,52 @@ Error: {1}</source>
         <translation>符号付きワード</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>HxD で使用する RAM アドレス: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1（初期値：%2）</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>ホスト RAM アドレス：0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>メモリエディターで開く</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>アドレスをコピー</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>コードをコピー</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>一致する項目がありません。検索条件を調整し、「新規検索」をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>結果がありません。検索条件を選択し、「新規検索」をクリックしてください。</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>上の結果を選んで「選択した項目を監視」をクリックするか、アドレスを手動で追加してください。</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>ダブルクリックで値を変更します。</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 件（先頭の %2 件を表示）</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>ダブルクリックで説明を編集します。</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -22953,10 +23536,6 @@ Error: {1}</source>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>指定したアドレスでメモリエディターを開けませんでした。</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (先頭の %2 件のみ表示)</translation>
     </message>
 </context>
 <context>
@@ -23272,6 +23851,10 @@ Error: {1}</source>
         <translation>巻き戻しが有効化されていません。</translation>
     </message>
     <message>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>先行実行が有効な間は、巻き戻しは無効です。</translation>
+    </message>
+    <message>
         <source>PGXP CPU mode is now enabled.</source>
         <translation>PGXP CPU モードが有効になりました。</translation>
     </message>
@@ -23286,10 +23869,6 @@ Error: {1}</source>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
         <translation>セーフモードが有効な間は巻き戻しを使用できません。</translation>
-    </message>
-    <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>巻き戻し用ステートを割り当てられませんでした。</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -23823,7 +24402,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Subframes (post-processing frames per game frame):</source>
-        <translation>サブフレーム (ゲームの1フレームあたりの後処理フレーム数):</translation>
+        <translation>サブフレーム (ゲームの 1 フレームあたりのポストプロセスフレーム数):</translation>
     </message>
     <message>
         <source>Automatic</source>
@@ -23942,7 +24521,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Stores additional border overlay presets. Use Refresh Overlay List to find presets after changing this directory.</source>
-        <translation>追加の枠線オーバーレイプリセットを保存します。このディレクトリを変更した後、「オーバーレイリストを更新」を使ってプリセットを検索してください。</translation>
+        <translation>追加のボーダーオーバーレイプリセットを保存します。このディレクトリを変更した後、「オーバーレイリストを更新」を使ってプリセットを検索してください。</translation>
     </message>
     <message>
         <source>Unspecified</source>
@@ -25815,16 +26394,20 @@ You cannot undo this action.</source>
 この操作は元に戻せません。</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>このゲームの設定は、現在のグローバル設定に置き換えられます。
-
-現在の設定値はすべて上書きされます。
-
-続けますか？</translation>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;グローバル設定をコピー&lt;/strong&gt;&lt;br&gt;このゲームの設定を現在のグローバル設定で置き換えます。既存の設定値はすべて上書きされます。</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>ポストプロセス設定をコピー</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>メディアキャプチャ設定をコピー</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -26833,6 +27416,14 @@ DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
 
 法的な理由により、所有している実機のPS1/PS2からBIOSを取得する必要があります（借りたものは使用できません）。</translation>
     </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>巻き戻しが無効になりました。</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>巻き戻しと先行実行は同時に使用できません。</translation>
+    </message>
 </context>
 <context>
     <name>TTYWindow</name>
@@ -26872,6 +27463,10 @@ DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
         <translation>テクスチャダンプモード</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>パレットを使用されている色だけに絞ります。重複が減り、メタルギア ソリッドなど一部のゲームで 8 ビットテクスチャをより確実に置換できます。</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>パレット範囲を縮小</translation>
     </message>
@@ -26880,8 +27475,16 @@ DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
         <translation>テクスチャページをダンプ</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>主に FMV やポストプロセスで使われる直接色のテクスチャ（16 ビット）をダンプします。無効にすると不要なダンプが減りますが、一部のゲームでは必要です。</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>C16 テクスチャをダンプ</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>描画された領域単位ではなく、256×256 のテクスチャページ全体をダンプして置換します。ページモードでのみ有効です。</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26896,6 +27499,10 @@ DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
         <translation>書き込み追跡オプション</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>このサイズ以下の VRAM 書き込みを、左または上にある直前の書き込みと結合します。テクスチャを 1 行ずつアップロードするゲームで必要です。</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>書き込み結合の最大サイズ:</translation>
     </message>
@@ -26908,12 +27515,24 @@ DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>VRAM 書き込みの追跡を打ち切るまでに許容する部分上書きの回数を指定します。グランツーリスモなど一部のゲームで必要です。</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>書き込み分割の最大数:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>追跡中の書き込み領域への VRAM コピーを新しい書き込みとして扱います。ファイナルファンタジー VIII など、コピーでアニメーションテクスチャを作成するゲームで必要ですが、ダンプが重複します。</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>コピーを書き込みに変換</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>同じページ内でテクスチャの倍率が異なる場合やテクスチャがページ全体を覆っていない場合に、バイリニアフィルタリングで置換テクスチャのサイズを調整します。</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26928,6 +27547,10 @@ DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
         <translation>ダンプサイズしきい値:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>半透明を無視して全ピクセルを不透明にし、テクスチャをダンプします。</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>アルファチャンネルを設定する</translation>
     </message>
@@ -26938,6 +27561,10 @@ DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
     <message>
         <source>Background Dumping Options</source>
         <translation>バックグラウンドダンプオプション</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>半透明を無視して全ピクセルを不透明にし、背景をダンプします。</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

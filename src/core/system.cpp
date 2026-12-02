@@ -239,7 +239,6 @@ namespace {
 struct StateVars
 {
   TickCount ticks_per_second = 0;
-  TickCount max_slice_ticks = 0;
 
   u32 frame_number = 0;
   u32 internal_frame_number = 0;
@@ -512,17 +511,26 @@ TickCount System::GetTicksPerSecond()
   return s_state.ticks_per_second;
 }
 
-TickCount System::GetMaxSliceTicks()
+void System::UpdateOverclock(u32 old_numerator, u32 old_denominator, bool old_active)
 {
-  return s_state.max_slice_ticks;
-}
+  // g_settings already holds the new clock speed. Swap the old one back in while everything that accumulates CPU ticks
+  // is brought up to date, so the time since each last update is converted at the speed it actually passed at.
+  const u32 new_numerator = g_settings.cpu_overclock_numerator;
+  const u32 new_denominator = g_settings.cpu_overclock_denominator;
+  const bool new_active = g_settings.cpu_overclock_active;
+  g_settings.cpu_overclock_numerator = old_numerator;
+  g_settings.cpu_overclock_denominator = old_denominator;
+  g_settings.cpu_overclock_active = old_active;
+  Timers::SynchronizeSysClk();
+  SPU::GeneratePendingSamples();
+  GPU::SynchronizeCRTC();
+  g_settings.cpu_overclock_numerator = new_numerator;
+  g_settings.cpu_overclock_denominator = new_denominator;
+  g_settings.cpu_overclock_active = new_active;
 
-void System::UpdateOverclock()
-{
   s_state.ticks_per_second = ScaleTicksToOverclock(MASTER_CLOCK);
-  s_state.max_slice_ticks = ScaleTicksToOverclock(MASTER_CLOCK / 10);
   SPU::CPUClockChanged();
-  CDROM::CPUClockChanged();
+  CDROM::CPUClockChanged(old_numerator, old_denominator, old_active);
   GPU::CPUClockChanged();
   Timers::CPUClocksChanged();
   UpdateThrottlePeriod();
@@ -2055,7 +2063,6 @@ bool System::Initialize(std::unique_ptr<CDImage> disc, DiscRegion disc_region, b
   }
 
   s_state.ticks_per_second = ScaleTicksToOverclock(MASTER_CLOCK);
-  s_state.max_slice_ticks = ScaleTicksToOverclock(MASTER_CLOCK / 10);
   s_state.frame_number = 1;
   s_state.internal_frame_number = 0;
 
@@ -2825,7 +2832,7 @@ bool System::DoState(StateWrapper& sw, bool update_display)
           Settings::CPUOverclockFractionToPercent(cpu_overclock_numerator, cpu_overclock_denominator) :
           100u,
         g_settings.cpu_overclock_enable ? g_settings.GetCPUOverclockPercent() : 100u));
-    UpdateOverclock();
+    UpdateOverclock(cpu_overclock_numerator, cpu_overclock_denominator, cpu_overclock_active);
   }
 
   if (!sw.DoMarkerEx("Cheevos", 56) || !Achievements::DoState(sw))
@@ -4990,7 +4997,8 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
          (g_settings.cpu_overclock_numerator != old_settings.cpu_overclock_numerator ||
           g_settings.cpu_overclock_denominator != old_settings.cpu_overclock_denominator)))
     {
-      UpdateOverclock();
+      UpdateOverclock(old_settings.cpu_overclock_numerator, old_settings.cpu_overclock_denominator,
+                      old_settings.cpu_overclock_active);
     }
 
     if (g_settings.audio_backend != old_settings.audio_backend ||

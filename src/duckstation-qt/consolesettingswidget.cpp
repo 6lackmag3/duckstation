@@ -16,7 +16,8 @@
 
 #include "moc_consolesettingswidget.cpp"
 
-static constexpr const u8 CDROM_SPEEDUP_VALUES[] = {1, 2, 3, 4, 5, 6, 0};
+static constexpr const u16 CPU_CLOCK_SPEED_PRESETS[] = {50, 100, 200, 300, 400, 500, 1000};
+static constexpr int CPU_CLOCK_SPEED_STEP = 10;
 
 ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* parent)
   : QWidget(parent), m_dialog(dialog)
@@ -73,10 +74,21 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
   connect(m_ui.fastBoot, &QCheckBox::checkStateChanged, this, &ConsoleSettingsWidget::onFastBootChanged);
   onFastBootChanged();
 
-  SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.cpuExecutionMode, Settings::CPU_SECTION_NAME, "ExecutionMode",
-                                               &Settings::ParseCPUExecutionMode, &Settings::GetCPUExecutionModeName,
-                                               &Settings::GetCPUExecutionModeDisplayName,
-                                               Settings::DEFAULT_CPU_EXECUTION_MODE, CPUExecutionMode::Count);
+  SettingWidgetBinder::BindWidgetToEnumSetting(
+    sif, m_ui.cpuExecutionMode, Settings::CPU_SECTION_NAME, "ExecutionMode", &Settings::ParseCPUExecutionMode,
+    &Settings::GetCPUExecutionModeName, &Settings::GetCPUExecutionModeDisplayName, Settings::DEFAULT_CPU_EXECUTION_MODE,
+    CPUExecutionMode::Count, +[](CPUExecutionMode mode) {
+      switch (mode)
+      {
+        case CPUExecutionMode::Interpreter:
+          return QIcon(QStringLiteral(":/icons/monochrome/svg/walk-line.svg"));
+        case CPUExecutionMode::CachedInterpreter:
+          return QIcon(QStringLiteral(":/icons/monochrome/svg/run-line.svg"));
+        case CPUExecutionMode::Recompiler:
+        default:
+          return QIcon(QStringLiteral(":/icons/monochrome/svg/rocket-line.svg"));
+      }
+    });
   connect(m_ui.cpuExecutionMode, &QComboBox::currentIndexChanged, this, &ConsoleSettingsWidget::onExecutionModeChanged);
   onExecutionModeChanged();
 
@@ -103,10 +115,17 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
     m_ui.cdromLoadImagePatches = nullptr;
   }
 
+  static constexpr auto cdrom_speedup_icon = +[](u8 speedup) {
+    return QIcon((speedup == 1) ? QStringLiteral(":/icons/monochrome/svg/disc-line.svg") :
+                                  ((speedup == 0) ? QStringLiteral(":/icons/monochrome/svg/speed-up-line.svg") :
+                                                    QStringLiteral(":/icons/monochrome/svg/speed-line.svg")));
+  };
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromSeekSpeedup, Settings::CDROM_SECTION_NAME, "SeekSpeedup",
-                                              1, std::span<const u8>(CDROM_SPEEDUP_VALUES));
+                                              1, Settings::GetCDROMSpeedupValues(),
+                                              &Settings::GetCDROMSeekSpeedupDisplayName, cdrom_speedup_icon);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromReadSpeedup, Settings::CDROM_SECTION_NAME, "ReadSpeedup",
-                                              1, std::span<const u8>(CDROM_SPEEDUP_VALUES));
+                                              1, Settings::GetCDROMSpeedupValues(),
+                                              &Settings::GetCDROMReadSpeedupDisplayName, cdrom_speedup_icon);
 
   dialog->registerWidgetHelp(m_ui.region, tr("Region"),
                              QString::fromUtf8(Settings::GetConsoleRegionDisplayName(Settings::DEFAULT_CONSOLE_REGION)),
@@ -144,11 +163,13 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
     m_ui.cpuExecutionMode, tr("Execution Mode"),
     QString::fromUtf8(Settings::GetCPUExecutionModeDisplayName(Settings::DEFAULT_CPU_EXECUTION_MODE)),
     tr("Determines how the emulated CPU executes instructions."));
-  dialog->registerWidgetHelp(m_ui.enableCPUClockSpeedControl,
-                             tr("Enable Clock Speed Control (Overclocking/Underclocking)"), tr("Unchecked"),
-                             tr("When this option is chosen, the clock speed set below will be used."));
+  dialog->registerWidgetHelp(
+    m_ui.enableCPUClockSpeedControl, tr("Enable Overclock"), tr("Unchecked"),
+    tr("When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below "
+       "100% underclock the console."));
   dialog->registerWidgetHelp(m_ui.cpuClockSpeed, tr("Overclocking Percentage"), tr("100%"),
-                             tr("Selects the percentage of the normal clock speed the emulated hardware will run at."));
+                             tr("Selects the percentage of the normal clock speed the emulated hardware will run at. "
+                                "Choose a preset or type any value from 10% to 1000%."));
   dialog->registerWidgetHelp(m_ui.recompilerICache, tr("Enable Recompiler ICache"), tr("Unchecked"),
                              tr("Simulates stalls in the recompilers when the emulated CPU would have to fetch "
                                 "instructions into its cache. Makes games run closer to their console framerate, at a "
@@ -178,11 +199,31 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
     tr("Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur "
        "if the last disc in the game is already selected. <strong>Does not work for all games.</strong>"));
 
-  m_ui.cpuClockSpeed->setEnabled(m_dialog->getEffectiveBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false));
+  m_ui.cpuClockSpeedIcon->setPixmap(QIcon(QStringLiteral(":/icons/monochrome/svg/dashboard-3-line.svg")).pixmap(16));
+  m_ui.cpuClockSpeed->setRange(static_cast<int>(Settings::MIN_CPU_OVERCLOCK_PERCENT),
+                               static_cast<int>(Settings::MAX_CPU_OVERCLOCK_PERCENT));
+  m_ui.cpuClockSpeed->setStep(CPU_CLOCK_SPEED_STEP);
+  for (const u16 percent : CPU_CLOCK_SPEED_PRESETS)
+    m_ui.cpuClockSpeed->addPreset(percent);
+  if (dialog->isPerGameSettings())
+  {
+    m_ui.cpuClockSpeed->setGlobalValue(static_cast<int>(Settings::CPUOverclockFractionToPercent(
+      static_cast<u32>(Core::GetBaseIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", 1)),
+      static_cast<u32>(Core::GetBaseIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)))));
+  }
+  if (!dialog->isPerGameSettings() ||
+      m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator") ||
+      m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator"))
+  {
+    m_ui.cpuClockSpeed->setValue(static_cast<int>(Settings::CPUOverclockFractionToPercent(
+      static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", 1)),
+      static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)))));
+  }
 
   connect(m_ui.enableCPUClockSpeedControl, &QCheckBox::checkStateChanged, this,
           &ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked);
-  connect(m_ui.cpuClockSpeed, &QSlider::valueChanged, this, &ConsoleSettingsWidget::onCPUClockSpeedValueChanged);
+  connect(m_ui.cpuClockSpeed, &PercentSelector::valueChanged, this,
+          &ConsoleSettingsWidget::onCPUClockSpeedValueChanged);
 
   SettingWidgetBinder::SetAvailability(m_ui.fastBoot, !m_dialog->hasGameTrait(GameDatabase::Trait::ForceFullBoot));
   SettingWidgetBinder::SetAvailability(m_ui.fastForwardBoot,
@@ -202,7 +243,7 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
   SettingWidgetBinder::SetForceEnabled(m_ui.recompilerICache,
                                        m_dialog->hasGameTrait(GameDatabase::Trait::ForceRecompilerICache));
 
-  calculateCPUClockValue();
+  updateCPUClockSpeedControls();
 }
 
 ConsoleSettingsWidget::~ConsoleSettingsWidget() = default;
@@ -231,17 +272,14 @@ void ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked(int state)
        !Core::GetBaseBoolSettingValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false)) &&
       !Core::GetBaseBoolSettingValue(Settings::UI_SECTION_NAME, "CPUOverclockingWarningShown", false))
   {
-    const QString message =
-      tr("Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase "
-         "system requirements.\n\nBy enabling this option you are agreeing to not create any bug reports unless you "
-         "have confirmed the bug also occurs with overclocking disabled.\n\nThis warning will only be shown once.");
-
-    QMessageBox* const mb = QtUtils::NewMessageBox(this, QMessageBox::Warning, tr("CPU Overclocking Warning"), message,
-                                                   QMessageBox::NoButton, QMessageBox::NoButton);
-    const QPushButton* const yes_button =
-      mb->addButton(tr("Yes, I will confirm bugs without overclocking before reporting."), QMessageBox::YesRole);
-    const QPushButton* const no_button = mb->addButton(tr("No, take me back to safety."), QMessageBox::NoRole);
-    connect(no_button, &QPushButton::clicked, this, [this]() {
+    QMessageBox* const mb = QtUtils::NewMessageBox(
+      this, QMessageBox::Warning, tr("CPU Overclocking Warning"),
+      "Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase "
+      "system requirements.\n\nBy enabling this option you are agreeing to not create any bug reports unless you have "
+      "confirmed the bug also occurs with overclocking disabled.\n\nThis warning will only be shown once.\n\nAre you "
+      "sure you want to continue?",
+      QMessageBox::Yes | QMessageBox::No);
+    connect(mb, &QMessageBox::rejected, this, [this]() {
       QSignalBlocker sb(m_ui.enableCPUClockSpeedControl);
       if (m_dialog->isPerGameSettings())
       {
@@ -254,46 +292,43 @@ void ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked(int state)
         m_dialog->setBoolSettingValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false);
       }
 
-      m_ui.cpuClockSpeed->setEnabled(
-        m_dialog->getEffectiveBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false));
-      updateCPUClockSpeedLabel();
+      updateCPUClockSpeedControls();
     });
-    connect(yes_button, &QPushButton::clicked, this, []() {
+    connect(mb, &QMessageBox::accepted, this, []() {
       Core::SetBaseBoolSettingValue(Settings::UI_SECTION_NAME, "CPUOverclockingWarningShown", true);
       Host::CommitBaseSettingChanges();
     });
     mb->open();
   }
 
-  m_ui.cpuClockSpeed->setEnabled(m_dialog->getEffectiveBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false));
-  updateCPUClockSpeedLabel();
+  updateCPUClockSpeedControls();
 }
 
-void ConsoleSettingsWidget::onCPUClockSpeedValueChanged(int value)
+void ConsoleSettingsWidget::onCPUClockSpeedValueChanged(std::optional<int> value)
 {
-  const u32 percent = static_cast<u32>(m_ui.cpuClockSpeed->value());
-  u32 numerator, denominator;
-  Settings::CPUOverclockPercentToFraction(percent, &numerator, &denominator);
-  m_dialog->setIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", static_cast<int>(numerator));
-  m_dialog->setIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", static_cast<int>(denominator));
-  updateCPUClockSpeedLabel();
+  if (value.has_value())
+  {
+    u32 numerator, denominator;
+    Settings::CPUOverclockPercentToFraction(static_cast<u32>(value.value()), &numerator, &denominator);
+    m_dialog->setIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", static_cast<int>(numerator));
+    m_dialog->setIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", static_cast<int>(denominator));
+  }
+  else
+  {
+    m_dialog->removeSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator");
+    m_dialog->removeSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator");
+  }
+
+  updateCPUClockSpeedControls();
 }
 
-void ConsoleSettingsWidget::updateCPUClockSpeedLabel()
+void ConsoleSettingsWidget::updateCPUClockSpeedControls()
 {
-  const int percent = m_ui.enableCPUClockSpeedControl->isChecked() ? m_ui.cpuClockSpeed->value() : 100;
+  const bool enabled = m_dialog->getEffectiveBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false);
+  m_ui.cpuClockSpeed->setEnabled(enabled);
+  m_ui.cpuClockSpeedFrame->setEnabled(enabled);
+
+  const int percent = enabled ? m_ui.cpuClockSpeed->effectiveValue() : 100;
   const double frequency = (static_cast<double>(System::MASTER_CLOCK) * static_cast<double>(percent)) / 100.0;
-  m_ui.cpuClockSpeedLabel->setText(tr("%1% (%2MHz)").arg(percent).arg(frequency / 1000000.0, 0, 'f', 2));
-}
-
-void ConsoleSettingsWidget::calculateCPUClockValue()
-{
-  const u32 numerator =
-    static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", 1));
-  const u32 denominator =
-    static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", 1));
-  const u32 percent = Settings::CPUOverclockFractionToPercent(numerator, denominator);
-  QSignalBlocker sb(m_ui.cpuClockSpeed);
-  m_ui.cpuClockSpeed->setValue(static_cast<int>(percent));
-  updateCPUClockSpeedLabel();
+  m_ui.cpuClockSpeedLabel->setText(tr("%1 MHz").arg(frequency / 1000000.0, 0, 'f', 2));
 }

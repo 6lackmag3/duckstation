@@ -632,10 +632,6 @@ We will keep trying to submit this request.</source>
         <translation>Оновлення прогресу досягнень...</translation>
     </message>
     <message>
-        <source>Achievements Unavailable</source>
-        <translation>Досягнення недоступні</translation>
-    </message>
-    <message>
         <source>Offline Mode</source>
         <translation>Автономний режим</translation>
     </message>
@@ -1075,7 +1071,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Readahead Sectors:</source>
-        <translation>Сектори попереднього читання:</translation>
+        <translation>Кількість секторів для попереднього читання:</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1187,7 +1183,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Readahead Sectors</source>
-        <translation>Сектори попереднього читання</translation>
+        <translation>Кількість секторів для попереднього читання</translation>
     </message>
     <message numerus="yes">
         <source>%n sectors</source>
@@ -1739,11 +1735,6 @@ This session will start in offline mode.</source>
         <translation>Інтерфейс</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Відео</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>Аудіо</translation>
@@ -2168,11 +2159,6 @@ Current Binding: %s</source>
         <source>Selects the image shown next to each game in the game list.</source>
         <comment>settings_summary_game_list_icons</comment>
         <translation>Вибирає зображення, що відображається поруч із кожною грою у списку ігор.</translation>
-    </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Налаштування відео</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -3406,7 +3392,7 @@ Current Binding: %s</source>
     <message>
         <source>Scale Idle Timeout</source>
         <comment>settings_idle_timeout_scale</comment>
-        <translation>Масштабувати тайм-аут бездіяльності</translation>
+        <translation>Масштабувати час очікування вертикального гасіння</translation>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
@@ -3539,6 +3525,36 @@ Current Binding: %s</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>Картка пам’яті</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>Нічний сад</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>Газетний папір</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>Висока контрастність</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>Льодовик</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>Синтвейв</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>Вимкнено (подвійна швидкість)</translation>
@@ -3614,6 +3630,11 @@ Current Binding: %s</source>
         <translation>Емуляція</translation>
     </message>
     <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>Графіка</translation>
+    </message>
+    <message>
         <source>Start BIOS</source>
         <comment>game_list_start_bios</comment>
         <translation>Запустити BIOS</translation>
@@ -3647,6 +3668,11 @@ Current Binding: %s</source>
         <source>Back</source>
         <comment>dialog_back</comment>
         <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Скинути</translation>
     </message>
     <message>
         <source>Controller Settings</source>
@@ -4209,6 +4235,11 @@ Current Binding: %s</source>
         <translation>Додаткові налаштування рендерингу</translation>
     </message>
     <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>Налаштування графіки</translation>
+    </message>
+    <message>
         <source>From Game List</source>
         <comment>emulation_menu_change_media_game_list</comment>
         <translation>Зі списку ігор</translation>
@@ -4556,7 +4587,7 @@ Current Binding: %s</source>
     <message>
         <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
         <comment>controller_settings_summary_bind_all</comment>
-        <translation>По черзі запитує кожну кнопку й вісь, щоб ви могли призначити їх, натискаючи відповідні кнопки та рухаючи осі на контролері.</translation>
+        <translation>Пропонує по черзі призначити кожну кнопку та вісь. Натискайте відповідні кнопки й рухайте стіки або інші осі на контролері.</translation>
     </message>
     <message>
         <source>%1$s (%2$d of %3$d)</source>
@@ -4616,7 +4647,7 @@ Current Binding: %s</source>
     <message>
         <source>Multitap: %1$s</source>
         <comment>settings_multitap_mode_format</comment>
-        <translation>Мультитап: %1$s</translation>
+        <translation>Multitap: %1$s</translation>
     </message>
     <message>
         <source>Show Touchscreen Controller</source>
@@ -4816,7 +4847,7 @@ Current Binding: %s</source>
     <message>
         <source>How far an analog trigger must be pressed before the macro activates.</source>
         <comment>edit_macro_deadzone_summary</comment>
-        <translation>Визначає, наскільки потрібно натиснути аналоговий курок, щоб активувати макрос.</translation>
+        <translation>Визначає, наскільки потрібно натиснути аналоговий тригер, щоб активувати макрос.</translation>
     </message>
     <message>
         <source>Sequence</source>
@@ -5279,6 +5310,11 @@ Current Binding: %s</source>
         <translation>Хеш RA</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>Копіювати налаштування постобробки</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>Перш ніж запускати ігри, потрібно виконати лише кілька кроків налаштування.</translation>
@@ -5525,7 +5561,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>Дії з етапом</translation>
+        <translation>Дії для етапу шейдера</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -5590,7 +5626,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>Змішує зображення гри з урахуванням прозорості зображення накладання.</translation>
+        <translation>Регулює яскравість зображення гри залежно від прозорості накладеного зображення.</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -5696,7 +5732,7 @@ Additional border overlays can be added in
     <message>
         <source>Additional border overlays can be added in %1$s.</source>
         <comment>postfx_additional_overlays_location</comment>
-        <translation>Додаткові рамки накладання можна додати до %1$s.</translation>
+        <translation>Додаткові накладення рамок можна додати до %1$s.</translation>
     </message>
     <message>
         <source>Border Overlay</source>
@@ -6644,6 +6680,16 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Автоматично перемикає гру на наступний диск, коли гра зупиняє CD-ROM. Працює не в усіх іграх.</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>Рендерер, роздільна здатність, виведення зображення та знімки екрана</translation>
+    </message>
+    <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Частота кадрів</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Масштаб відображення зі зниженням роздільної здатності</translation>
@@ -6654,6 +6700,201 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Вибір масштабу роздільної здатності, який буде застосовано до кінцевого зображення. Значення 1x знизить роздільну здатність до початкової роздільної здатності консолі.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Увімкнути дамп текстур</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Дає змогу зберігати текстури у файли зображень, щоб їх можна було замінити. Працює не в усіх іграх. Дампи можуть займати багато місця у сховищі.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Завжди відстежувати завантаження текстур у VRAM</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Примусово вмикає відстеження завантаження текстур у VRAM, навіть коли воно не потрібне.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Дамп замінених текстур</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Створює дампи текстур, для яких уже завантажено заміни.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Увімкнути дамп операцій запису до VRAM</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Зберігає фонові зображення, які можна замінити, до теки дампів. Дампи можуть займати багато місця у сховищі.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Налаштування заміни текстур</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Ці параметри дають змогу точніше налаштувати роботу системи заміни текстур.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Усі параметри заміни текстур у цьому вікні буде скинуто до типових значень. Продовжити?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Режим дампу текстур</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Дамп сторінок текстур</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Дампи текстур можна створювати в режимі сторінок або в режимі відстеження операцій запису. Заміни можна завантажувати незалежно від способу створення дампів.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Дамп цілих сторінок текстур</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Створює дампи та замінює цілі сторінки текстур розміром 256x256, а не лише ділянки, що відмальовуються. Діє лише в режимі сторінок.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>Дамп текстур C16</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Створює дампи текстур із прямим кодуванням кольору (16 біт), які використовуються переважно для відеороликів (FMV) і постобробки. Якщо вимкнути цей параметр, зайвих дампів буде менше, але деякі ігри потребують його.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Зменшити діапазон палітри</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Залишає в палітрах лише використані кольори. Це зменшує кількість дублікатів і підвищує надійність заміни 8-бітових текстур у деяких іграх, наприклад Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Параметри відстеження операцій запису</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Максимальна ширина для об’єднання записів</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Максимальна висота для об’єднання записів</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Об’єднує записи до VRAM розміром до цього значення з попереднім записом ліворуч або вище. Потрібно для ігор, які завантажують текстури по одному рядку.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Максимальна кількість часткових перезаписів</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Визначає, скільки разів запис до VRAM можна частково перезаписати, перш ніж його відстеження припиниться. Потрібно для деяких ігор, наприклад Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Перетворення копій на записи</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Вважає копіювання у VRAM до відстежуваної ділянки новим записом. Потрібно для ігор, які створюють анімовані текстури з копій, наприклад Final Fantasy VIII, але призводить до появи дублікатів дампів.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Білінійне масштабування текстур-замін</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Використовує білінійну фільтрацію для зміни розміру текстур-замін, якщо текстури на одній сторінці мають різний масштаб або не займають усю сторінку.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Параметри дампу текстур</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Мінімальна ширина для створення дампу</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Визначає мінімальний розмір текстури, для якої створюється дамп. Менші текстури ігноруються.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Мінімальна висота для створення дампу</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Встановити альфа-канал</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Зберігає всі пікселі текстур у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Зберігає всі пікселі фонових зображень у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Параметри дампу фонових зображень</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Визначає мінімальний розмір запису до VRAM, для якого створюється дамп у режимі дампу фонових зображень. Менші завантаження ігноруються.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>Скидати SPU під час запуску гри</translation>
@@ -6661,7 +6902,167 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
-        <translation>Скидає SPU під час запуску гри, усуваючи залишкове відлуння реверберації BIOS в іграх, які не ініціалізують SPU. Не діє під час швидкого завантаження.</translation>
+        <translation>Скидає SPU під час запуску гри, усуваючи залишкову реверберацію BIOS в іграх, які не ініціалізують SPU. Не діє під час швидкого запуску.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Вимкнути обчислювальні шейдери</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Забороняє використання обчислювальних шейдерів. Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Вимкнути стиснені текстури</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Забороняє використання стиснених текстур. Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Вимкнути імпорт пам&apos;яті</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Забороняє імпорт пам’яті пристрою, на якому працює емулятор. Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Вимкнути подання з порядком растеризації (ROV)</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Забороняє використання подань із порядком растеризації (ROV). Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Каркасний рендеринг</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Накладає каркасний або лінійний режим на звичайний рендеринг трикутників чи повністю замінює його.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Вимкнути текстури</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Вимикає емуляцію текстур у графічному процесорі, тож усі примітиви відображаються лише з кольорами вершин.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Вимкнути освітлення вершин</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Вимикає освітлення вершин у графічному процесорі, тож усі примітиви відображаються лише з необробленими кольорами текстур.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Увімкнути винятки доступу до пам’яті в рекомпіляторі</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Вмикає винятки через порушення вирівнювання та помилки шини. Не потрібно для жодної відомої гри.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Увімкнути перевірку глибини для напівпрозорих полігонів</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Вмикає перевірку глибини для напівпрозорих полігонів. До них часто належать тіні. Після ввімкнення перевірки глибини такі полігони можуть частково зникати під поверхнею землі.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Допуск геометрії</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Задає поріг, після перевищення якого точні значення відкидаються. Може допомогти усунути графічні дефекти в деяких іграх.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Випередження для аналогового введення</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Активує випередження в разі зміни аналогового введення, що значно підвищує системні вимоги.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Завантажувати пристрої зі збережених станів</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Якщо цей параметр увімкнено, завантаження збереженого стану перезаписує дані карток пам’яті та стан контролерів.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Вимкнути прискорення читання під час роботи MDEC</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Намагається виявити відеоролики (FMV) і вимкнути прискорене читання в іграх, які не використовують потокове аудіо XA.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Дозволити запуск без файлу SBI</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Дає змогу продовжити запуск навіть за відсутності потрібного файлу SBI. Такі ігри не працюватимуть належним чином.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>Показати використання ГП</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Показує використання графічного процесора пристрою у верхньому правому куті екрана.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Часові мітки у файлі журналу</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Додає до записів у файлі журналу час, що минув від запуску програми.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -6788,7 +7189,7 @@ ${serial}: Serial of the game.</source>
         <translation>${title}: Назва гри.
 ${savetitle}: Назва гри для збереження, включно із суфіксом регіону.
 ${localizedtitle}: Локалізована назва гри її рідною мовою.
-${filetitle}: Іменна частина назви файлу гри.
+${filetitle}: Назва файлу гри без розширення.
 ${serial}: Серійний номер гри.</translation>
     </message>
     <message>
@@ -6971,11 +7372,6 @@ ${serial}: Серійний номер гри.</translation>
         <translation>Швидкість, затримка, перемотування та збереження стану</translation>
     </message>
     <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>Рендерер, роздільна здатність, виведення зображення та знімки екрана</translation>
-    </message>
-    <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
         <translation>Гучність і налаштування виведення звуку</translation>
@@ -7033,7 +7429,7 @@ ${serial}: Серійний номер гри.</translation>
     <message>
         <source>Controller type and bindings</source>
         <comment>controller_settings_tab_port_summary</comment>
-        <translation>Тип контролера та призначення кнопок</translation>
+        <translation>Тип контролера та призначення елементів керування</translation>
     </message>
     <message>
         <source>Shortcuts for emulator actions</source>
@@ -7157,11 +7553,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Визначає, який алгоритм використовується для перетворення черезрядкових кадрів на прогресивні для відображення у вашій системі.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Примусова частота відео</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -8939,7 +9330,7 @@ DuckStation можна оновити вручну, повторно заван�
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
-        <translation>Скидає SPU під час запуску гри, усуваючи залишкове відлуння реверберації BIOS в іграх, які не ініціалізують SPU. Не діє під час швидкого завантаження.</translation>
+        <translation>Скидає SPU під час запуску гри, усуваючи залишкову реверберацію BIOS в іграх, які не ініціалізують SPU. Не діє під час швидкого запуску.</translation>
     </message>
     <message>
         <source>Select BIOS Image</source>
@@ -9525,7 +9916,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Scale Idle Timeout</source>
-        <translation>Масштабувати тайм-аут бездіяльності</translation>
+        <translation>Масштабувати час очікування вертикального гасіння</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -9736,26 +10127,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Автоматично перемикає на наступний диск, коли гра зупиняє двигун приводу CD-ROM. Перемикання не відбудеться, якщо вже вибрано останній диск гри. &lt;strong&gt;Працює не з усіма іграми.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>Увімкнення розгону процесора порушить роботу ігор, спричинить помилки, знизить продуктивність і може суттєво підвищити системні вимоги.
-
-Увімкненням цієї опції ви підтверджуєте, що не створюватимете звітів про помилки, доки не перевірите, що проблема відтворюється і без розгону процесора.
-
-Це попередження відображається лише один раз.</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>Так, я перевірятиму помилки без розгону перед надсиланням звіту.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>Ні, повернутися до безпечних налаштувань.</translation>
-    </message>
-    <message>
         <source>CPU Overclocking Warning</source>
         <translation>Попередження про розгін процесора</translation>
     </message>
@@ -9797,14 +10168,6 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Контролер {} заблоковано грою в цифровому режимі.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Контролер {} переведено в режим JogCon.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Контролер {} перемкнуто в цифровий режим.</translation>
     </message>
 </context>
 <context>
@@ -9860,6 +10223,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller %1 %2</source>
         <translation>Контролер %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>До порту контролера %1 не під’єднано жодного контролера.
+Щоб під’єднати контролер, виберіть його тип вище.</translation>
     </message>
     <message>
         <source>Axes</source>
@@ -10026,6 +10395,10 @@ This warning will only be shown once.</source>
     <message>
         <source>Select</source>
         <translation>SELECT</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Індикатор режиму</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10536,6 +10909,10 @@ This warning will only be shown once.</source>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Індикатор режиму</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -11227,22 +11604,6 @@ This file is approximately 206KB, do you want to download it now?</source>
         <source>Failed to save state: %1</source>
         <translation>Не вдалося зберегти стан: %1</translation>
     </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>Немає зображення</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>Гра: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>Відео: %1 FPS (%2%)</translation>
-    </message>
 </context>
 <context>
     <name>CoverDownloadWindow</name>
@@ -11879,7 +12240,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Copy &amp;Frame Address</source>
-        <translation>Копіювати адресу &amp;кадру стека</translation>
+        <translation>Копіювати адресу кад&amp;ру стека</translation>
     </message>
     <message>
         <source>&amp;Copy</source>
@@ -12306,6 +12667,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Перемотування назад</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> кадр.</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Використовувати програмний рендерер (режим економії відеопам’яті)</translation>
+    </message>
+    <message>
         <source>Runahead:</source>
         <translation>Випередження (Runahead):</translation>
     </message>
@@ -12402,6 +12771,34 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Позначено</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;Увімкнути перемотування назад:&lt;/b&gt; Періодично зберігає стан, щоб у разі помилки під час гри можна було повернутися назад.&lt;br&gt; &lt;b&gt;Частота створення точок перемотування:&lt;/b&gt; Визначає, як часто створюються стани для перемотування назад. Частіше збереження підвищує вимоги до системи.&lt;br&gt; &lt;b&gt;Розмір буфера перемотування:&lt;/b&gt; Кількість станів, які зберігатимуться для перемотування назад. Більші значення потребують більше пам’яті.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>Під час створення станів для перемотування використовує програмний рендерер, щоб не витрачати додаткову відеопам’ять. Це особливо корисно за підвищеної роздільної здатності рендерингу, оскільки значно знижує вимоги до системи під час перемотування.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>Для перемотування на %n кадр (тривалість: %1 с) потрібно %2 оперативної пам’яті та %3 відеопам’яті.</numerusform>
+            <numerusform>Для перемотування на %n кадри (тривалість: %1 с) потрібно %2 оперативної пам’яті та %3 відеопам’яті.</numerusform>
+            <numerusform>Для перемотування на %n кадрів (тривалість: %1 с) потрібно %2 оперативної пам’яті та %3 відеопам’яті.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>Для перемотування на %n кадр (тривалість: %1 с) потрібно %2 оперативної пам’яті.</numerusform>
+            <numerusform>Для перемотування на %n кадри (тривалість: %1 с) потрібно %2 оперативної пам’яті.</numerusform>
+            <numerusform>Для перемотування на %n кадрів (тривалість: %1 с) потрібно %2 оперативної пам’яті.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Перемотування назад вимкнено, оскільки ввімкнено випередження. Випередження значно підвищує вимоги до системи.</translation>
+    </message>
+    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>Очікує оновлення дисплея перед показом кожного кадру. Це запобігає розривам зображення, коли верхня та нижня частини екрана показують різні кадри. &lt;strong&gt;Залиште цей параметр увімкненим, якщо у вас дисплей із GSync/FreeSync, інакше розриви зображення все ще можуть виникати.&lt;/strong&gt;</translation>
     </message>
@@ -12442,28 +12839,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Періодично зберігає стан, щоб ви могли перемотати назад і виправити помилки під час гри.</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>Частота збереження для перемотування</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Як часто створюватиметься стан перемотування назад. Вищі частоти висувають більші вимоги до системи.</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>Розмір буфера перемотування</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Обсяг пам&apos;яті, зарезервований для станів перемотування назад. Визначає, наскільки далеко можна перемотати назад.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>Буфер перемотування обсягом %1МБ вміщує %n стан і дозволяє перемотувати назад на час до %2 с.</numerusform>
-            <numerusform>Буфер перемотування обсягом %1МБ вміщує %n стани й дозволяє перемотувати назад на час до %2 с.</numerusform>
-            <numerusform>Буфер перемотування обсягом %1МБ вміщує %n станів і дозволяє перемотувати назад на час до %2 с.</numerusform>
-        </translation>
+        <translation>Буфер перемотування обсягом %1 МБ вміщує стани в кількості %n і дає змогу перемотати назад до %2 с.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12810,10 +13195,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Game title updated.</source>
         <translation>Назву гри оновлено.</translation>
-    </message>
-    <message>
-        <source>Genre: </source>
-        <translation>Жанр:</translation>
     </message>
     <message>
         <source>Global</source>
@@ -13178,10 +13559,6 @@ You cannot undo this action.</source>
     <message>
         <source>Close Menu</source>
         <translation>Закрити меню</translation>
-    </message>
-    <message>
-        <source>Compatibility: </source>
-        <translation>Сумісність:</translation>
     </message>
     <message>
         <source>Configuration</source>
@@ -13890,14 +14267,6 @@ Error was:</source>
         <translation>Мова</translation>
     </message>
     <message>
-        <source>Language: </source>
-        <translation>Мова:</translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>Востаннє грали: </translation>
-    </message>
-    <message>
         <source>Launch Options</source>
         <translation>Параметри запуску</translation>
     </message>
@@ -14094,10 +14463,6 @@ Please check your username and password, and try again.</source>
         <translation>Записати</translation>
     </message>
     <message>
-        <source>Release Date: </source>
-        <translation>Дата випуску:</translation>
-    </message>
-    <message>
         <source>Removes all bindings for this controller port.</source>
         <translation>Видаляє всі прив&apos;язки для цього порту контролера.</translation>
     </message>
@@ -14131,7 +14496,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
-        <translation>Скидає SPU під час запуску гри, усуваючи залишкове відлуння реверберації BIOS в іграх, які не ініціалізують SPU. Не діє під час швидкого завантаження.</translation>
+        <translation>Скидає SPU під час запуску гри, усуваючи залишкову реверберацію BIOS в іграх, які не ініціалізують SPU. Не діє під час швидкого запуску.</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -14346,10 +14711,6 @@ Please check your username and password, and try again.</source>
         <translation>Відображає значки трофеїв у сітці ігор, якщо в іграх є досягнення або вони були пройдені на всі 100%.</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>Розмір:</translation>
-    </message>
-    <message>
         <source>Smooth Scrolling</source>
         <translation>Плавне прокручування</translation>
     </message>
@@ -14416,10 +14777,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>The unlock state for &apos;{}&apos; will be removed. This cannot be undone.</source>
         <translation>Стан розблокування для &apos;{}&apos; буде видалено. Це неможливо скасувати.</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>Час гри:</translation>
     </message>
     <message>
         <source>To use achievements, please log in with your retroachievements.org account.</source>
@@ -14502,10 +14859,6 @@ Do you want to {1} anyway?</source>
         <translation>{} з {}</translation>
     </message>
     <message>
-        <source>Unknown File Size</source>
-        <translation>Невідомий розмір файлу</translation>
-    </message>
-    <message>
         <source>Use Old MDEC Routines</source>
         <translation>Використовувати старі процедури MDEC</translation>
     </message>
@@ -14554,6 +14907,10 @@ Do you want to {1} anyway?</source>
         <translation>%.2f секунд</translation>
     </message>
     <message>
+        <source>%d Frames</source>
+        <translation>Кадрів: %d</translation>
+    </message>
+    <message>
         <source>%d cycles</source>
         <translation>%d циклів</translation>
     </message>
@@ -14586,10 +14943,6 @@ Do you want to delete the save state and boot the game anyway?</source>
 Бажаєте видалити цей збережений стан та все одно запустити гру?</translation>
     </message>
     <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Буфер перемотування обсягом {0} МБ: кількість станів — {1}, час перемотування назад — до {2:.2f} с.</translation>
-    </message>
-    <message>
         <source>AMOLED</source>
         <translation>AMOLED</translation>
     </message>
@@ -14598,12 +14951,8 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Розблокування досягнень не підтверджено</translation>
     </message>
     <message>
-        <source>Achievements: </source>
-        <translation>Досягнення:</translation>
-    </message>
-    <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
-        <translation>Підвищує точність даних PGXP після проєктування. Може покращити зображення в деяких іграх. Варіант «Автоматично» використовує налаштування з бази даних ігор.</translation>
+        <translation>Підвищує точність даних PGXP після проєкції. Може покращити зображення в деяких іграх. Варіант «Автоматично» використовує налаштування з бази даних ігор.</translation>
     </message>
     <message>
         <source>Advanced Display Options</source>
@@ -14671,7 +15020,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>Прив’язати всі кнопки</translation>
+        <translation>Призначити всі елементи керування</translation>
     </message>
     <message>
         <source>Bindings</source>
@@ -14740,6 +15089,14 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Contributor List</source>
         <translation>Список учасників</translation>
+    </message>
+    <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>Копіювати налаштування запису мультимедіа</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>Копіювати налаштування постобробки</translation>
     </message>
     <message>
         <source>Could not find any CD/DVD-ROM devices. Please ensure you have a drive connected and sufficient permissions to access it.</source>
@@ -15282,10 +15639,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Ні</translation>
     </message>
     <message>
-        <source>No Game Selected</source>
-        <translation>Гра не обрана</translation>
-    </message>
-    <message>
         <source>No games found.</source>
         <translation>Ігор не знайдено.</translation>
     </message>
@@ -15622,10 +15975,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Регіон</translation>
     </message>
     <message>
-        <source>Region: </source>
-        <translation>Регіон:</translation>
-    </message>
-    <message>
         <source>Reload Shaders</source>
         <translation>Перезавантажити шейдери</translation>
     </message>
@@ -15826,6 +16175,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Керує гучністю звукових ефектів інтерфейсу Big Picture та сповіщень про досягнення.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
         <source>Depth Bias</source>
         <translation>Зсув глибини</translation>
     </message>
@@ -15842,8 +16195,40 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Прискорює гру, коли вона припиняє оновлювати екран під час читання з диска. Не діє на анімовані екрани завантаження.</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>Жанр</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Льодовик</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Висока контрастність</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>Кількість станів, які зберігатимуться для перемотування назад. Більші значення потребують більше пам’яті.</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>Включає шейдери постобробки та накладення рамки.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>Включає параметри запису відео та звуку.</translation>
+    </message>
+    <message>
         <source>Installed VRAM</source>
         <translation>Встановлена VRAM</translation>
+    </message>
+    <message>
+        <source>Last Played</source>
+        <translation>Востаннє грали</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Картка пам’яті</translation>
     </message>
     <message>
         <source>Menu Volume</source>
@@ -15858,12 +16243,40 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Вимкнути звук гри</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Вимикати звук у разі втрати фокусу</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Вимикає звук, коли ви згортаєте вікно або перемикаєтеся на іншу програму, і вмикає його знову, коли ви повертаєтеся.</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Газетний папір</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Нічний сад</translation>
+    </message>
+    <message>
         <source>Normalize Depth Scale</source>
         <translation>Нормалізувати масштаб глибини</translation>
     </message>
     <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Повністю вимикає звук гри.</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Зменшувати частоту кадрів за неактивності</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Зменшує частоту кадрів інтерфейсу для економії енергії, коли ви перемикаєтеся на іншу програму.</translation>
+    </message>
+    <message>
+        <source>Release Date</source>
+        <translation>Дата випуску</translation>
     </message>
     <message>
         <source>Reset Settings</source>
@@ -15888,6 +16301,22 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Rewind Save Frequency</source>
         <translation>Частота збереження перемотування назад</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>Кількість станів для перемотування</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>Для перемотування (кадрів: {0}, тривалість: {1:.2f} с) потрібно {2} оперативної пам’яті та {3} відеопам’яті.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>Для перемотування (кадрів: {0}, тривалість: {1:.2f} с) потрібно {2} оперативної пам’яті.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Перемотування назад вимкнено, оскільки ввімкнено випередження. Випередження значно підвищує вимоги до системи.</translation>
     </message>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
@@ -15947,7 +16376,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
-        <translation>Масштабувати тайм-аут бездіяльності</translation>
+        <translation>Масштабувати час очікування вертикального гасіння</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -16206,6 +16635,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Симулює роботу системи з випередженням часу та виконує відкат/відтворення для зменшення затримки введення. Дуже високі системні вимоги.</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Розмір</translation>
+    </message>
+    <message>
         <source>Skip</source>
         <translation>Пропустити</translation>
     </message>
@@ -16322,6 +16755,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Синхронізація з частотою оновлення хоста</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>Синтвейв</translation>
+    </message>
+    <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
         <translation>Тимчасово відключає всі покращення, що корисно під час тестування.</translation>
     </message>
@@ -16354,6 +16791,14 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Кнопка, яку слід утримувати або поперемінно натискати й відпускати.</translation>
     </message>
     <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>Поточні глобальні налаштування замінять конфігурацію цієї гри.
+
+Усі наявні значення налаштувань буде перезаписано.</translation>
+    </message>
+    <message>
         <source>The inputs this macro plays, recorded or set up from a single button.</source>
         <translation>Введення, яке відтворює макрос. Його можна записати або налаштувати за допомогою однієї кнопки.</translation>
     </message>
@@ -16368,6 +16813,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Threaded Rendering</source>
         <translation>Потокове відображення</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>Час у грі</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16466,6 +16915,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Використовувати окремі налаштування диска</translation>
     </message>
     <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Використовувати програмний рендерер (режим економії відеопам’яті)</translation>
+    </message>
+    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>Використовувати програмний рендерер для зворотного зчитування</translation>
     </message>
@@ -16504,6 +16957,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>Використання окремих налаштувань гри в багатодискових іграх для кожного диска. Можна встановити лише на перший/основний диск.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>Під час створення станів для перемотування використовує програмний рендерер, щоб не витрачати додаткову відеопам’ять. Особливо корисно за підвищеної роздільної здатності рендерингу.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -17455,6 +17912,10 @@ Are you sure you want to continue?</source>
         <translation>Невідповідність серійного номера: диск {} проти хешу {}</translation>
     </message>
     <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>Кількість доріжок не збігається: на диску — {}, у базі даних — {}</translation>
+    </message>
+    <message>
         <source>Fast boot disabled.</source>
         <translation>Швидке завантаження вимкнено.</translation>
     </message>
@@ -17843,7 +18304,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>Файли й каталоги, які пропускатимуться під час пошуку ігор, наприклад зображення, які не потрібно показувати у списку ігор. Можна також перетягнути сюди файли й папки з файлового менеджера.</translation>
+        <translation>Файли й каталоги, які пропускатимуться під час пошуку ігор, наприклад образи дисків, які не потрібно показувати у списку ігор. Можна також перетягнути сюди файли й папки з файлового менеджера.</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -18834,7 +19295,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
-        <translation>Підвищує точність даних PGXP після проєктування. Може покращити зображення в деяких іграх. Варіант «Автоматично» використовує налаштування з бази даних ігор; якщо його немає, функцію вимкнено.</translation>
+        <translation>Підвищує точність даних PGXP після проєкції. Може покращити зображення в деяких іграх. Варіант «Автоматично» використовує налаштування з бази даних ігор. Якщо його немає, функцію вимкнено.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Required for PGXP to correct wobble in some games, but has a high performance cost. Automatic enables it only for games that require it according to the game database.</source>
@@ -20241,6 +20702,14 @@ Shift-click to set multiple bindings.</source>
         <translation>Приховувати курсор у повноекранному режимі</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Вимикати звук у разі втрати фокусу</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Зменшувати частоту кадрів у Big Picture за неактивності</translation>
+    </message>
+    <message>
         <source>Automatically Resize Window</source>
         <translation>Автоматично змінювати розмір вікна</translation>
     </message>
@@ -20339,6 +20808,14 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Призупиняє емулятор, коли ви згортаєте вікно або перемикаєтеся на інший застосунок, і відновлює роботу після повернення.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Вимикає звук, коли ви згортаєте вікно або перемикаєтеся на іншу програму, і вмикає його знову, коли ви повертаєтеся.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Зменшує частоту кадрів інтерфейсу Big Picture та меню паузи для економії енергії, коли ви перемикаєтеся на іншу програму.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20647,6 +21124,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Кількість кадрів, протягом яких утримується курок для пострілу за кадром.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Кадри після відпускання спускового гачка під час пострілу поза екраном</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -21783,6 +22264,26 @@ The saves will not be recoverable.</source>
         <translation>Вибрати диск...</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>Кількість кадрів гри за секунду</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>Кількість відеокадрів за секунду</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
         <source>&amp;Ascending</source>
         <translation>&amp;Висхідний</translation>
     </message>
@@ -21805,6 +22306,14 @@ The saves will not be recoverable.</source>
     <message>
         <source>Position</source>
         <translation>Позиція</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>Немає зображення</translation>
     </message>
     <message>
         <source>Select Background Image</source>
@@ -22073,6 +22582,30 @@ This action cannot be undone.</source>
     <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Картка пам’яті</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Нічний сад</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Газетний папір</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Висока контрастність</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Льодовик</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Синтвейв</translation>
     </message>
     <message>
         <source>QDarkStyle</source>
@@ -22864,6 +23397,10 @@ Error: {1}</source>
         <translation>Без знака</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Також визначає, як значення відображаються в таблиці результатів.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Десятковий</translation>
     </message>
@@ -22892,6 +23429,10 @@ Error: {1}</source>
         <translation>Оператор:</translation>
     </message>
     <message>
+        <source>Any Value (New Search)</source>
+        <translation>Будь-яке значення (новий пошук)</translation>
+    </message>
+    <message>
         <source>Equal to Value</source>
         <translation>Дорівнює значенню</translation>
     </message>
@@ -22906,6 +23447,26 @@ Error: {1}</source>
     <message>
         <source>Greater or Equal to Value</source>
         <translation>Більше або дорівнює значенню</translation>
+    </message>
+    <message>
+        <source>Watch Selected</source>
+        <translation>Стежити за вибраними</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Опис</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Додати адресу</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Зафіксувати значення або зняти фіксацію</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Видалити вибрані</translation>
     </message>
     <message>
         <source>Less Than Value</source>
@@ -22948,10 +23509,6 @@ Error: {1}</source>
         <translation>Менше або дорівнює попередньому результату</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Будь-яке значення («Новий пошук» або «Скинути значення результату»)</translation>
-    </message>
-    <message>
         <source>First Value</source>
         <translation>Перше знач.</translation>
     </message>
@@ -22984,6 +23541,10 @@ Error: {1}</source>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Власний</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Кількість результатів:</translation>
     </message>
@@ -23004,14 +23565,6 @@ Error: {1}</source>
         <translation>Очистити результати</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Додати вибрані результати до списку спостереження</translation>
-    </message>
-    <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Простий чит-код або опис</translation>
-    </message>
-    <message>
         <source>Type</source>
         <translation>Тип</translation>
     </message>
@@ -23026,18 +23579,6 @@ Error: {1}</source>
     <message>
         <source>Save Watch</source>
         <translation>Зберегти список спостереження</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Додати адресу вручну</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Заморозити вибрані записи</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Видалити вибрані записи</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23064,8 +23605,52 @@ Error: {1}</source>
         <translation>Знакове слово (4 байти)</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>Адреса ОЗП для використання HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (початкове значення: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Адреса в оперативній пам’яті пристрою: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Відкрити в редакторі пам’яті</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Копіювати адресу</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Копіювати код</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Видалити</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Збігів не знайдено. Змініть параметри й натисніть «Новий пошук».</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Результатів немає. Виберіть параметри й натисніть «Новий пошук».</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Виберіть результати вище й натисніть «Стежити за вибраними» або додайте адресу вручну.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Двічі клацніть, щоб змінити значення.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (показано перші %2)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Двічі клацніть, щоб відредагувати опис.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23078,10 +23663,6 @@ Error: {1}</source>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Не вдалося відкрити редактор пам&apos;яті за вказаною адресою.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (показуються лише перші %2)</translation>
     </message>
 </context>
 <context>
@@ -23365,10 +23946,6 @@ Error: {1}</source>
         <translation>Перемотування назад не увімкнено.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Не вдалося виділити пам&apos;ять для станів перемотування.</translation>
-    </message>
-    <message>
         <source>CPU clock speed control enabled ({:.3f} MHz).</source>
         <translation>Увімкнено керування тактовою частотою процесора ({:.3f} МГц).</translation>
     </message>
@@ -23415,6 +23992,10 @@ Error: {1}</source>
     <message>
         <source>Volume: Muted</source>
         <translation>Гучність: без звуку</translation>
+    </message>
+    <message>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>Перемотування назад вимкнено, поки ввімкнено випередження.</translation>
     </message>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
@@ -23948,7 +24529,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Subframes (post-processing frames per game frame):</source>
-        <translation>Підкадри (кадрів післяобробки на кадр гри):</translation>
+        <translation>Підкадри (кадрів постобробки на кадр гри):</translation>
     </message>
     <message>
         <source>Automatic</source>
@@ -23956,7 +24537,7 @@ Error: {1}</source>
     </message>
     <message>
         <source> Frames</source>
-        <translation> кадрів</translation>
+        <translation> кадр.</translation>
     </message>
     <message>
         <source>Subframes</source>
@@ -23964,7 +24545,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
-        <translation>Виводить додаткові кадри між кадрами, які відтворює консоль. Шейдери післяобробки можуть використовувати їх для таких ефектів, як вставлення чорних кадрів. Автоматичний режим виводить стільки підкадрів, скільки дозволяє частота оновлення екрана, але лише коли активний шейдер, що їх використовує. Установіть 0, щоб вимкнути підкадри, якщо вони спричиняють проблеми з шейдером.</translation>
+        <translation>Виводить додаткові кадри між кадрами, які рендерить консоль. Шейдери постобробки можуть використовувати їх для таких ефектів, як вставлення чорних кадрів. Автоматичний режим виводить стільки підкадрів, скільки дозволяє частота оновлення екрана, але лише коли активний шейдер, що їх використовує. Установіть 0, щоб вимкнути підкадри, якщо вони спричиняють проблеми з шейдером.</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -24712,7 +25293,7 @@ Would you like to update the shortcut to point to the current location?</source>
     </message>
     <message>
         <source>Save States</source>
-        <translation>Збереження станів</translation>
+        <translation>Збережені стани</translation>
     </message>
     <message>
         <source>{} of {} slots in use</source>
@@ -25892,6 +26473,10 @@ You cannot undo this action.</source>
 Скасувати цю дію неможливо.</translation>
     </message>
     <message>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;Копіювати глобальні налаштування&lt;/strong&gt;&lt;br&gt;Поточні глобальні налаштування замінять конфігурацію цієї гри. Усі наявні значення налаштувань буде перезаписано.</translation>
+    </message>
+    <message>
         <source>Post-Processing</source>
         <translation>Постобробка</translation>
     </message>
@@ -25940,16 +26525,16 @@ You cannot undo this action.</source>
         <translation>Підтвердьте відновлення стандартних налаштувань</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>Конфігурацію цієї гри буде замінено поточними глобальними налаштуваннями.
-
-Будь-які поточні параметри будуть перезаписані.
-
-Ви хочете продовжити?</translation>
+        <source>Copy post-processing settings</source>
+        <translation>Копіювати налаштування постобробки</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Копіювати налаштування запису мультимедіа</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копіювати</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -26962,6 +27547,14 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 
 З юридичних причин ви маєте отримати BIOS із фактичного пристрою PS1/PS2, яким володієте (позичений не підходить).</translation>
     </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>Перемотування назад вимкнено.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>Перемотування назад і випередження не можна використовувати одночасно.</translation>
+    </message>
 </context>
 <context>
     <name>TTYWindow</name>
@@ -27001,6 +27594,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Режим дампу текстур</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Залишає в палітрах лише використані кольори. Це зменшує кількість дублікатів і підвищує надійність заміни 8-бітових текстур у деяких іграх, наприклад Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Зменшити діапазон палітри</translation>
     </message>
@@ -27009,8 +27606,16 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Дамп сторінок текстур</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Створює дампи текстур із прямим кодуванням кольору (16 біт), які використовуються переважно для відеороликів (FMV) і постобробки. Якщо вимкнути цей параметр, зайвих дампів буде менше, але деякі ігри потребують його.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>Дамп текстур C16</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Створює дампи та замінює цілі сторінки текстур розміром 256x256, а не лише ділянки, що відмальовуються. Діє лише в режимі сторінок.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -27025,6 +27630,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Параметри відстеження запису</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Об’єднує записи до VRAM розміром до цього значення з попереднім записом ліворуч або вище. Потрібно для ігор, які завантажують текстури по одному рядку.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Максимальний розмір об&apos;єднання записів:</translation>
     </message>
@@ -27037,12 +27646,24 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Визначає, скільки разів запис до VRAM можна частково перезаписати, перш ніж його відстеження припиниться. Потрібно для деяких ігор, наприклад Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Максимальна кількість розділень запису:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Вважає копіювання у VRAM до відстежуваної ділянки новим записом. Потрібно для ігор, які створюють анімовані текстури з копій, наприклад Final Fantasy VIII, але призводить до появи дублікатів дампів.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Перетворення копій на записи</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Використовує білінійну фільтрацію для зміни розміру текстур-замін, якщо текстури на одній сторінці мають різний масштаб або не займають усю сторінку.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -27057,6 +27678,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Поріг розміру дампу:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Зберігає всі пікселі текстур у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Встановити альфа-канал</translation>
     </message>
@@ -27067,6 +27692,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     <message>
         <source>Background Dumping Options</source>
         <translation>Параметри дампу фонових зображень</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Зберігає всі пікселі фонових зображень у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

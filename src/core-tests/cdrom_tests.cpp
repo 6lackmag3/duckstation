@@ -235,7 +235,8 @@ protected:
   static void SetUpTestSuite()
   {
     TimingEvents::Initialize();
-    System::UpdateOverclock();
+    System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                            g_settings.cpu_overclock_active);
     DeactivateAllEvents();
   }
 
@@ -377,6 +378,35 @@ protected:
 };
 
 } // namespace
+
+// The held position is worked out from the time since it last moved, which can be longer than 2^32 ticks.
+TEST_F(CDROMControllerTest, HoldPositionAdvancesAfterLongPause)
+{
+  static constexpr GlobalTicks SECTOR_TICKS = System::MASTER_CLOCK / 75;
+  static constexpr u32 SECTORS_PER_TRACK = 9; // minutes 1-4
+
+  const auto get_position = [this]() {
+    const Response response = Command(0x11); // GetlocP
+    EXPECT_EQ(response.bytes.size(), 8u);
+    if (response.bytes.size() != 8)
+      return 0u;
+    const auto bcd = [](u8 value) { return static_cast<u32>((value >> 4) * 10 + (value & 0x0F)); };
+    return (bcd(response.bytes[5]) * 60 + bcd(response.bytes[6])) * 75 + bcd(response.bytes[7]);
+  };
+
+  ReadSectors({0x02, 0x00, 0x00}, 2);
+  ASSERT_EQ(Command(0x09).cause, INT_ACK); // Pause
+  const std::optional<Response> paused = WaitForInterrupt(Seconds(1.0));
+  ASSERT_TRUE(paused.has_value());
+  ASSERT_EQ(paused->cause, INT_COMPLETE);
+
+  // 2^32 ticks is 9510.7 sectors, so with the command delays this moves 9515 or 9516 sectors around the 9 sector loop.
+  // If the elapsed time wraps, it only moves 4 or 5.
+  const u32 start = get_position();
+  Run((GlobalTicks{1} << 32) + (SECTOR_TICKS * 9) / 2);
+  const u32 moved = (get_position() + SECTORS_PER_TRACK - start) % SECTORS_PER_TRACK;
+  EXPECT_TRUE(moved == 2 || moved == 3) << moved;
+}
 
 TEST_F(CDROMControllerTest, StopCompletes)
 {
@@ -753,6 +783,95 @@ TEST_F(CDROMControllerTest, SingleSpeedWhileStoppedAddsChange)
   const std::optional<Response> changed = WaitForInterrupt(Seconds(5.0));
   ASSERT_TRUE(changed.has_value());
   EXPECT_GT(ToMilliseconds(changed->time) - ToMilliseconds(reference->time), 700.0);
+}
+
+// At 5000%, two speed changes during a read saturate the next sector's delay. With the time since the last sector,
+// that's beyond a TickCount, and disabling read speedup mustn't take it as a short sector and bring the next one
+// forward.
+TEST_F(CDROMControllerTest, DisableReadSpeedupKeepsSaturatedSpeedChange)
+{
+  static constexpr u32 PERCENT = Settings::MAX_CPU_OVERCLOCK_PERCENT;
+  g_settings.cpu_overclock_enable = true;
+  g_settings.SetCPUOverclockPercent(PERCENT);
+  g_settings.UpdateOverclockActive();
+  CDROM::CPUClockChanged(1, 1, false);
+
+  ASSERT_EQ(Command(0x0E, {0x80}).cause, INT_ACK);
+  Run(Seconds(2.0) * PERCENT / 100);
+  ASSERT_EQ(Command(0x02, {0x00, 0x02, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x06).cause, INT_ACK);
+  const std::optional<Response> sector = WaitForInterrupt(Seconds(3.0) * PERCENT / 100);
+  ASSERT_TRUE(sector.has_value());
+  ASSERT_EQ(sector->cause, INT_DATA_READY);
+
+  ASSERT_EQ(Command(0x0E, {0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x0E, {0x80}).cause, INT_ACK);
+  Run(1000);
+
+  const TimingEvent* drive_event = *TimingEvents::GetHeadEventPtr();
+  while (drive_event && std::strcmp(drive_event->GetName(), "CDROM Drive Event") != 0)
+    drive_event = drive_event->next;
+  ASSERT_NE(drive_event, nullptr);
+  ASSERT_GT(static_cast<s64>(drive_event->GetTicksSinceLastExecution()) + drive_event->GetTicksUntilNextExecution(),
+            static_cast<s64>(std::numeric_limits<TickCount>::max()));
+
+  const TickCount until_next_sector = drive_event->GetTicksUntilNextExecution();
+  CDROM::DisableReadSpeedup();
+  EXPECT_EQ(drive_event->GetTicksUntilNextExecution(), until_next_sector);
+}
+
+// Changing the clock speed during a seek doesn't change how long it takes in real time.
+TEST_F(CDROMControllerTest, ClockChangeDuringSeekKeepsItsDuration)
+{
+  const auto seek_from_start = [this](GlobalTicks change_after, bool check_position) {
+    ASSERT_EQ(Command(0x02, {0x00, 0x02, 0x00}).cause, INT_ACK);
+    ASSERT_EQ(Command(0x15).cause, INT_ACK);
+    ASSERT_TRUE(WaitForInterrupt(Seconds(3.0)).has_value());
+
+    ASSERT_EQ(Command(0x02, {0x60, 0x00, 0x00}).cause, INT_ACK);
+    ASSERT_EQ(Command(0x15).cause, INT_ACK);
+    const GlobalTicks seek_time = m_command_time;
+    GlobalTicks change_time = 0;
+    if (change_after != 0)
+    {
+      Run(change_after - (Now() - seek_time));
+      const u8 minute_before = check_position ? Command(0x11).bytes.at(5) : 0; // GetlocP absolute minute, BCD
+      change_time = Now();
+      g_settings.cpu_overclock_enable = true;
+      g_settings.SetCPUOverclockPercent(400);
+      g_settings.UpdateOverclockActive();
+      CDROM::CPUClockChanged(1, 1, false);
+
+      // The head shouldn't jump back to the start of the seek. Commands during a seek suppress its INT2, so stop here.
+      if (check_position)
+      {
+        const u8 minute_after = Command(0x11).bytes.at(5);
+        EXPECT_GE(minute_before, 0x20);
+        EXPECT_TRUE(minute_after == minute_before || minute_after == minute_before + 1)
+          << std::hex << +minute_before << " " << +minute_after;
+        return;
+      }
+    }
+
+    const std::optional<Response> complete = WaitForInterrupt(Seconds(10.0));
+    ASSERT_TRUE(complete.has_value());
+    EXPECT_EQ(complete->cause, INT_COMPLETE);
+    m_last_duration =
+      (change_after != 0) ? ((change_time - seek_time) + (Now() - change_time) / 4) : (Now() - seek_time);
+  };
+
+  seek_from_start(0, false);
+  const GlobalTicks reference = m_last_duration;
+  ASSERT_GT(ToMilliseconds(reference), 200.0);
+  seek_from_start(reference / 2, false);
+
+  // Seek times vary by a few ms with the disc's rotation when they start, the same as without a clock change.
+  EXPECT_NEAR(ToMilliseconds(m_last_duration), ToMilliseconds(reference), 15.0);
+
+  g_settings.cpu_overclock_enable = false;
+  g_settings.UpdateOverclockActive();
+  CDROM::CPUClockChanged(4, 1, true);
+  seek_from_start(reference / 2, true);
 }
 
 // Hardware: a short seek written straight after an idle speed change finishes with the change, at ~550ms for single to

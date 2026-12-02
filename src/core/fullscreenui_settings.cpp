@@ -186,6 +186,7 @@ static bool IsEditingGameSettings(SettingsInterface* bsi);
 static SettingsInterface* GetEditingSettingsInterface();
 static SettingsInterface* GetEditingSettingsInterface(bool game_settings);
 static void SetSettingsChanged(SettingsInterface* bsi);
+static void SetPostProcessingSettingsChanged(SettingsInterface* bsi);
 static bool GetEffectiveBoolSetting(SettingsInterface* bsi, const char* section, const char* key, bool default_value);
 static s32 GetEffectiveIntSetting(SettingsInterface* bsi, const char* section, const char* key, s32 default_value);
 static u32 GetEffectiveUIntSetting(SettingsInterface* bsi, const char* section, const char* key, u32 default_value);
@@ -213,10 +214,8 @@ static void DrawIntListSetting(SettingsInterface* bsi, std::string_view title, s
                                int option_offset = 0, bool enabled = true,
                                std::string_view tr_context = FSUI_TR_CONTEXT);
 static void DrawIntListSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
-                               const char* section, const char* key, int default_value,
-                               std::span<const char* const> options, bool translate_options,
-                               std::span<const int> values, bool enabled = true,
-                               std::string_view tr_context = FSUI_TR_CONTEXT);
+                               const char* section, const char* key, int default_value, std::span<const u8> values,
+                               const char* (*to_display_name_function)(u8 value), bool enabled = true);
 static void DrawIntRangeSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                 const char* section, const char* key, int default_value, int min_value, int max_value,
                                 const char* format = "%d", bool enabled = true);
@@ -304,6 +303,7 @@ struct SettingsLocals
   s8 selected_controller_port = -1;
   bool settings_changed = false;
   bool game_settings_changed = false;
+  bool postprocessing_changed = false;
   bool cover_downloader_urls_loaded = false;
   bool cover_downloader_use_serial_names = false;
   GPURenderer graphics_adapter_list_cache_renderer = GPURenderer::Count;
@@ -348,6 +348,13 @@ void FullscreenUI::SetSettingsChanged(SettingsInterface* bsi)
     s_settings_locals.game_settings_changed = true;
   else
     s_settings_locals.settings_changed = true;
+}
+
+void FullscreenUI::SetPostProcessingSettingsChanged(SettingsInterface* bsi)
+{
+  // Reloaded once the settings are saved at the end of the frame.
+  SetSettingsChanged(bsi);
+  s_settings_locals.postprocessing_changed = true;
 }
 
 bool FullscreenUI::GetEffectiveBoolSetting(SettingsInterface* bsi, const char* section, const char* key,
@@ -1356,11 +1363,10 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
 
 void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                       const char* section, const char* key, int default_value,
-                                      std::span<const char* const> options, bool translate_options,
-                                      std::span<const int> values, bool enabled /* = true */,
-                                      std::string_view tr_context /* = TR_CONTEXT */)
+                                      std::span<const u8> values, const char* (*to_display_name_function)(u8 value),
+                                      bool enabled /* = true */)
 {
-  static constexpr auto value_to_index = [](s32 value, const std::span<const int> values) {
+  static constexpr auto value_to_index = [](s32 value, const std::span<const u8> values) {
     for (size_t i = 0; i < values.size(); i++)
     {
       if (values[i] == value)
@@ -1370,8 +1376,6 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
     return -1;
   };
 
-  DebugAssert(options.size() == values.size());
-
   const bool game_settings = IsEditingGameSettings(bsi);
 
   const std::optional<int> value =
@@ -1379,23 +1383,17 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
   const int index = value.has_value() ? value_to_index(value.value(), values) : -1;
   const std::string_view value_text =
     (value.has_value()) ?
-      ((index < 0 || static_cast<size_t>(index) >= options.size()) ?
-         FSUI_VSTR("Unknown") :
-         (translate_options ? Host::TranslateToStringView(tr_context, options[index]) : options[index])) :
+      ((index < 0) ? FSUI_VSTR("Unknown") : std::string_view(to_display_name_function(values[index]))) :
       FSUI_VSTR("Use Global Setting");
 
   if (MenuActionButton(title, summary, value_text, false, enabled))
   {
     ChoiceDialogOptions cd_options;
-    cd_options.reserve(options.size() + 1);
+    cd_options.reserve(values.size() + 1);
     if (game_settings)
       cd_options.emplace_back(FSUI_STR("Use Global Setting"), !value.has_value());
-    for (size_t i = 0; i < options.size(); i++)
-    {
-      cd_options.emplace_back(translate_options ? Host::TranslateToString(tr_context, options[i]) :
-                                                  std::string(options[i]),
-                              (i == static_cast<size_t>(index)));
-    }
+    for (size_t i = 0; i < values.size(); i++)
+      cd_options.emplace_back(to_display_name_function(values[i]), (i == static_cast<size_t>(index)));
     OpenChoiceDialog(title, false, std::move(cd_options),
                      [game_settings, section = TinyString(section), key = TinyString(key),
                       values](s32 index, const std::string& title, bool checked) {
@@ -2487,14 +2485,59 @@ void FullscreenUI::DoCopyGameSettings()
   if (!s_settings_locals.game_settings_interface)
     return;
 
-  Settings temp_settings;
-  temp_settings.Load(*GetEditingSettingsInterface(false), *GetEditingSettingsInterface(false));
-  temp_settings.Save(*s_settings_locals.game_settings_interface, true);
-  SetSettingsChanged(s_settings_locals.game_settings_interface.get());
+  OpenCustomDialog(
+    FSUI_ICONSTR(ICON_FA_COPY, "Copy Global Settings"), LAYOUT_SMALL_POPUP_PADDING, LAYOUT_SMALL_POPUP_PADDING,
+    ImVec2(750.0f, 0.0f), ImVec2(), [copy_post_processing = false, copy_media_capture = false]() mutable {
+      ImGui::PushFont(nullptr, LayoutScale(52.0f), 0.0f);
+      ImGui::TextUnformatted(ICON_EMOJI_WARNING);
+      ImGui::PopFont();
+      ImGui::SameLine();
+      ImGui::SetCursorPosX(ImGui::GetCursorPosX() + LayoutScale(10.0f));
+      ImGui::TextWrapped("%s", FSUI_CSTR("The configuration for this game will be replaced by the current global "
+                                         "settings.\n\nAny current setting values will be overwritten."));
 
-  ShowToast(OSDMessageType::Info, {},
-            fmt::format(FSUI_FSTR("Game settings initialized with global settings for '{}'."),
-                        Path::GetFileTitle(s_settings_locals.game_settings_interface->GetPath())));
+      ImGui::Dummy(LayoutScale(0.0f, 10.0f));
+
+      BeginMenuButtons();
+      ResetFocusHere();
+      ToggleButton(FSUI_ICONVSTR(ICON_FA_WAND_MAGIC_SPARKLES, "Copy Post-Processing Settings"),
+                   FSUI_VSTR("Includes the post-processing shaders and border overlay."), &copy_post_processing);
+      ToggleButton(FSUI_ICONVSTR(ICON_FA_VIDEO, "Copy Media Capture Settings"),
+                   FSUI_VSTR("Includes the video and audio capture options."), &copy_media_capture);
+      EndMenuButtons();
+
+      ImGui::Dummy(LayoutScale(0.0f, 10.0f));
+
+      BeginHorizontalMenuButtons(2, 200.0f);
+      const bool copy = HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_COPY, "Copy"));
+      const bool cancel = HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_XMARK, "Cancel"));
+      EndHorizontalMenuButtons();
+
+      SetStandardSelectionFooterText(false);
+
+      if (copy || cancel)
+        CloseCurrentDialog();
+      if (!copy)
+        return;
+
+      const auto lock = Core::GetSettingsLock();
+      if (!s_settings_locals.game_settings_interface)
+        return;
+
+      Core::CopyGlobalSettings(*s_settings_locals.game_settings_interface, *GetEditingSettingsInterface(false),
+                               copy_post_processing, copy_media_capture);
+      SetSettingsChanged(s_settings_locals.game_settings_interface.get());
+      if (copy_post_processing)
+      {
+        PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
+                                    PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
+        SetPostProcessingSettingsChanged(s_settings_locals.game_settings_interface.get());
+      }
+
+      ShowToast(OSDMessageType::Info, {},
+                fmt::format(FSUI_FSTR("Game settings initialized with global settings for '{}'."),
+                            Path::GetFileTitle(s_settings_locals.game_settings_interface->GetPath())));
+    });
 }
 
 void FullscreenUI::DoClearGameSettings()
@@ -2528,9 +2571,9 @@ void FullscreenUI::DrawSettingsWindow()
   const bool blur_background = CanBlurBackground() && s_settings_locals.settings_page != SettingsPage::PostProcessing;
 
   // light themes draw directly over the menu background, rather than washing it out
-  const ImVec4 page_background = (UIStyle.IsDarkTheme || VideoThread::HasGPUBackend()) ?
-                                   ModAlpha(UIStyle.BackgroundColor, bg_alpha) :
-                                   GetTransparentBackgroundColor();
+  const u32 page_background = (UIStyle.IsDarkTheme || VideoThread::HasGPUBackend()) ?
+                                ModAlpha(UIStyle.BackgroundColor, bg_alpha) :
+                                GetTransparentBackgroundColor();
 
   static constexpr const SettingsPage global_pages[] = {
     SettingsPage::Interface, SettingsPage::GameList,     SettingsPage::BIOS,       SettingsPage::Console,
@@ -2756,7 +2799,11 @@ void FullscreenUI::DrawSettingsWindow()
   {
     s_settings_locals.settings_changed = false;
     Host::CommitBaseSettingChanges();
-    Host::RunOnCoreThread([]() { System::ApplySettings(false); });
+    Host::RunOnCoreThread([reload_post_processing = std::exchange(s_settings_locals.postprocessing_changed, false)]() {
+      System::ApplySettings(false);
+      if (reload_post_processing && System::IsValid())
+        VideoPresenter::ReloadPostProcessingSettings(true, true, false);
+    });
   }
   if (s_settings_locals.game_settings_changed)
   {
@@ -2793,7 +2840,8 @@ void FullscreenUI::DrawSettingsWindow()
         }
       }
 
-      System::ReloadSettingsForPath(s_settings_locals.game_settings_interface->GetPath());
+      System::ReloadSettingsForPath(s_settings_locals.game_settings_interface->GetPath(),
+                                    std::exchange(s_settings_locals.postprocessing_changed, false));
     }
   }
 }
@@ -3357,12 +3405,20 @@ void FullscreenUI::DrawInterfaceSettingsPage()
                     FSUI_VSTR("Pauses the emulator when you minimize the window or switch to another "
                               "application, and unpauses when you switch back."),
                     Settings::INTERFACE_SECTION_NAME, "PauseOnFocusLoss", false);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_VOLUME_XMARK, "Mute On Focus Loss"),
+                    FSUI_VSTR("Mutes the audio when you minimize the window or switch to another application, and "
+                              "unmutes when you switch back."),
+                    Settings::INTERFACE_SECTION_NAME, "MuteOnFocusLoss", false);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_GAMEPAD, "Pause On Controller Disconnection"),
                     FSUI_VSTR("Pauses the emulator when a controller with bindings is disconnected."),
                     Settings::INTERFACE_SECTION_NAME, "PauseOnControllerDisconnection", false);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_TV, "Start In Big Picture Mode"),
                     FSUI_VSTR("Starts the application in Big Picture Mode instead of the desktop interface."),
                     Settings::INTERFACE_SECTION_NAME, "StartFullscreenUI", false);
+  DrawToggleSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_BATTERY_HALF, "Reduce Idle Frame Rate"),
+    FSUI_VSTR("Reduces the frame rate of the interface when you switch to another application, to save power."),
+    Settings::INTERFACE_SECTION_NAME, "ReduceIdleFrameRate", true);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_CIRCLE_USER, "Enable Discord Presence"),
                     FSUI_VSTR("Shows the game you are currently playing as part of your profile in Discord."),
                     Settings::INTERFACE_SECTION_NAME, "EnableDiscordPresence", false);
@@ -3933,24 +3989,6 @@ void FullscreenUI::InstallBIOS(std::string source_path, bool replace)
 
 void FullscreenUI::DrawConsoleSettingsPage()
 {
-  static constexpr const std::array cdrom_read_speeds = {
-    FSUI_NSTR("None (Double Speed)"), FSUI_NSTR("2x (Quad Speed)"), FSUI_NSTR("3x (6x Speed)"),
-    FSUI_NSTR("4x (8x Speed)"),       FSUI_NSTR("5x (10x Speed)"),  FSUI_NSTR("6x (12x Speed)"),
-    FSUI_NSTR("Maximum (Safer)"),
-  };
-
-  static constexpr const std::array cdrom_seek_speeds = {
-    FSUI_NSTR("None (Normal Speed)"),
-    FSUI_NSTR("2x"),
-    FSUI_NSTR("3x"),
-    FSUI_NSTR("4x"),
-    FSUI_NSTR("5x"),
-    FSUI_NSTR("6x"),
-    FSUI_NSTR("Maximum (Safer)"),
-  };
-
-  static constexpr std::array cdrom_read_seek_speed_values = {1, 2, 3, 4, 5, 6, 0};
-
   SettingsInterface* const bsi = GetEditingSettingsInterface();
   const bool game_settings = IsEditingGameSettings(bsi);
 
@@ -4033,12 +4071,14 @@ void FullscreenUI::DrawConsoleSettingsPage()
     bsi, FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Read Speedup"),
     FSUI_VSTR(
       "Speeds up CD-ROM reads by the specified factor. May improve loading speeds in some games, and break others."),
-    Settings::CDROM_SECTION_NAME, "ReadSpeedup", 1, cdrom_read_speeds, true, cdrom_read_seek_speed_values);
+    Settings::CDROM_SECTION_NAME, "ReadSpeedup", 1, Settings::GetCDROMSpeedupValues(),
+    &Settings::GetCDROMReadSpeedupDisplayName);
   DrawIntListSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_MAGNIFYING_GLASS, "Seek Speedup"),
     FSUI_VSTR(
       "Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others."),
-    Settings::CDROM_SECTION_NAME, "SeekSpeedup", 1, cdrom_seek_speeds, true, cdrom_read_seek_speed_values);
+    Settings::CDROM_SECTION_NAME, "SeekSpeedup", 1, Settings::GetCDROMSpeedupValues(),
+    &Settings::GetCDROMSeekSpeedupDisplayName);
 
   DrawToggleSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_DOWNLOAD, "Preload Images to RAM"),
@@ -4212,17 +4252,15 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
                                            bool enabled /* = true */)
 {
   // I hate having a function for this, but thankfully it'll disappear with the FullscreenUI rewrite.
-  static constexpr int MIN_VALUE = 10;
-  static constexpr int MAX_VALUE = 1000;
-  static constexpr int STEP_VALUE = 1;
+  static constexpr int STEP_VALUE = 10;
   static constexpr int DEFAULT_VALUE = 100;
 
   const bool game_settings = IsEditingGameSettings(bsi);
   const bool has_value = !game_settings || bsi->ContainsValue(Settings::CPU_SECTION_NAME, "OverclockNumerator") ||
                          bsi->ContainsValue(Settings::CPU_SECTION_NAME, "OverclockDenominator");
-  const int effective_value = static_cast<int>(Settings::CPUOverclockFractionToPercent(
+  const u32 effective_value = Settings::CPUOverclockFractionToPercent(
     GetEffectiveUIntSetting(bsi, Settings::CPU_SECTION_NAME, "OverclockNumerator", 1),
-    GetEffectiveUIntSetting(bsi, Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)));
+    GetEffectiveUIntSetting(bsi, Settings::CPU_SECTION_NAME, "OverclockDenominator", 1));
 
   TinyString sstr;
   if (has_value)
@@ -4256,7 +4294,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
   ImGui::Text("%s: ", FSUI_CSTR("Value Range"));
   ImGui::PopFont();
   ImGui::SameLine();
-  ImGui::Text("%d%% - %d%%", MIN_VALUE, MAX_VALUE);
+  ImGui::Text("%u%% - %u%%", Settings::MIN_CPU_OVERCLOCK_PERCENT, Settings::MAX_CPU_OVERCLOCK_PERCENT);
   ImGui::PushFont(UIStyle.Font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight);
   ImGui::Text("%s: ", FSUI_CSTR("Default Value"));
   ImGui::PopFont();
@@ -4267,7 +4305,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
 
   ResetFocusHere();
 
-  int dlg_value = effective_value;
+  u32 dlg_value = effective_value;
   bool dlg_value_changed = false;
 
   char str_value[32];
@@ -4286,7 +4324,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
                               (std::exchange(activate_manual_input, false) ? ImGuiInputTextFlags_AlwaysActivate :
                                                                              ImGuiInputTextFlags_None)))
     {
-      dlg_value = StringUtil::FromChars<int>(str_value).value_or(dlg_value);
+      dlg_value = StringUtil::FromChars<u32>(str_value).value_or(dlg_value);
       dlg_value_changed = true;
     }
     HandleOnScreenKeyboard(OnScreenKeyboardMode::Numeric, false, false);
@@ -4331,7 +4369,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
 
   if (dlg_value_changed)
   {
-    dlg_value = std::clamp(dlg_value, MIN_VALUE, MAX_VALUE);
+    dlg_value = std::clamp(dlg_value, Settings::MIN_CPU_OVERCLOCK_PERCENT, Settings::MAX_CPU_OVERCLOCK_PERCENT);
     if (game_settings && dlg_value == DEFAULT_VALUE)
     {
       bsi->DeleteValue(Settings::CPU_SECTION_NAME, "OverclockNumerator");
@@ -4340,7 +4378,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
     else
     {
       u32 new_numerator, new_denominator;
-      Settings::CPUOverclockPercentToFraction(static_cast<u32>(dlg_value), &new_numerator, &new_denominator);
+      Settings::CPUOverclockPercentToFraction(dlg_value, &new_numerator, &new_denominator);
       bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", new_numerator);
       bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", new_denominator);
     }
@@ -5795,16 +5833,6 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
 {
   static const char* const section = PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME;
 
-  static constexpr auto queue_reload = []() {
-    if (VideoThread::HasGPUBackend())
-    {
-      Host::RunOnCoreThread([]() {
-        if (System::IsValid())
-          VideoPresenter::ReloadPostProcessingSettings(true, false, false);
-      });
-    }
-  };
-
   SettingsInterface* bsi = GetEditingSettingsInterface();
   bool reload_pending = false;
 
@@ -5828,7 +5856,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                            ((value == 0) ? SmallString(FSUI_VSTR("Disabled")) :
                                            TRANSLATE_PLURAL_SSTR("FullscreenUI", "%n Frames", "Subframe count", value));
     },
-    nullptr, true, queue_reload);
+    nullptr, true, []() { SetPostProcessingSettingsChanged(GetEditingSettingsInterface()); });
 
   if (MenuButton(FSUI_ICONVSTR(ICON_FA_ARROWS_ROTATE, "Reload Shaders"),
                  FSUI_VSTR("Reloads the shaders from disk, applying any changes."),
@@ -5869,8 +5897,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                                    fmt::format(FSUI_FSTR("Shader {} added as stage {}."), title,
                                                PostProcessing::Config::GetStageCount(*bsi, section)));
                          PopulatePostProcessingChain(*bsi, section);
-                         SetSettingsChanged(bsi);
-                         queue_reload();
+                         SetPostProcessingSettingsChanged(bsi);
                        }
                        else
                        {
@@ -5891,11 +5918,10 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
           return;
 
         SettingsInterface* bsi = GetEditingSettingsInterface();
-        PostProcessing::Config::ClearStages(*bsi, section);
+        PostProcessing::Config::RemoveStages(*bsi, section);
         PopulatePostProcessingChain(*bsi, section);
-        SetSettingsChanged(bsi);
+        SetPostProcessingSettingsChanged(bsi);
         ShowToast(OSDMessageType::Quick, {}, FSUI_STR("Post-processing chain cleared."));
-        queue_reload();
       });
   }
 
@@ -5919,8 +5945,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                      FSUI_VSTR("If disabled, the shader in this stage will not be applied."), &si.enabled))
     {
       PostProcessing::Config::SetStageEnabled(*bsi, section, stage_index, si.enabled);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
 
     if (MenuButton(FSUI_ICONVSTR(ICON_PF_REMOVE, "Remove From Chain"),
@@ -5973,8 +5998,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
           {
             opt.value[0].int_value = (value != 0);
             PostProcessing::Config::SetStageOption(*bsi, section, stage_index, opt);
-            SetSettingsChanged(bsi);
-            reload_pending = true;
+            SetPostProcessingSettingsChanged(bsi);
           }
         }
         break;
@@ -6037,8 +6061,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
             if (changed)
             {
               PostProcessing::Config::SetStageOption(*bsi, section, stage_index, opt);
-              SetSettingsChanged(bsi);
-              reload_pending = true;
+              SetPostProcessingSettingsChanged(bsi);
             }
 
             ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
@@ -6108,8 +6131,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
             if (changed)
             {
               PostProcessing::Config::SetStageOption(*bsi, section, stage_index, opt);
-              SetSettingsChanged(bsi);
-              reload_pending = true;
+              SetPostProcessingSettingsChanged(bsi);
             }
 
             ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
@@ -6141,24 +6163,21 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                 fmt::format(FSUI_FSTR("Removed stage {} ({})."), postprocessing_action_index + 1, si.name));
       PostProcessing::Config::RemoveStage(*bsi, section, postprocessing_action_index);
       PopulatePostProcessingChain(*bsi, section);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
     break;
     case POSTPROCESSING_ACTION_MOVE_UP:
     {
       PostProcessing::Config::MoveStageUp(*bsi, section, postprocessing_action_index);
       PopulatePostProcessingChain(*bsi, section);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
     break;
     case POSTPROCESSING_ACTION_MOVE_DOWN:
     {
       PostProcessing::Config::MoveStageDown(*bsi, section, postprocessing_action_index);
       PopulatePostProcessingChain(*bsi, section);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
     break;
     default:
@@ -6213,8 +6232,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                              (index == (offset + 0)) ? "" : ((index == (offset + 1)) ? "Custom" : title.c_str());
                            bsi->SetStringValue(Settings::BORDER_OVERLAY_SECTION_NAME, "PresetName", new_value);
                          }
-                         SetSettingsChanged(bsi);
-                         queue_reload();
+                         SetPostProcessingSettingsChanged(bsi);
                        });
     }
 
@@ -6230,8 +6248,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
 
                            SettingsInterface* const bsi = GetEditingSettingsInterface(game_settings);
                            bsi->SetStringValue(Settings::BORDER_OVERLAY_SECTION_NAME, "ImagePath", path.c_str());
-                           SetSettingsChanged(bsi);
-                           queue_reload();
+                           SetPostProcessingSettingsChanged(bsi);
                          });
       }
 
@@ -6256,7 +6273,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
   EndMenuButtons();
 
   if (reload_pending)
-    queue_reload();
+    SetPostProcessingSettingsChanged(bsi);
 }
 
 void FullscreenUI::DrawAudioSettingsPage()
@@ -6862,7 +6879,7 @@ void FullscreenUI::DrawAdvancedSettingsPage()
                   Settings::LOGGING_SECTION_NAME, "LogLevel", Log::DEFAULT_LOG_LEVEL, &Settings::ParseLogLevelName,
                   &Settings::GetLogLevelName, &Settings::GetLogLevelDisplayName, Log::Level::MaxCount);
   DrawToggleSetting(bsi, FSUI_VSTR("Log To System Console"), FSUI_VSTR("Logs messages to the console window."),
-                    Settings::LOGGING_SECTION_NAME, "LogToConsole", false);
+                    Settings::LOGGING_SECTION_NAME, "LogToConsole", Log::IsConsoleOutputEnabledByDefault());
   DrawToggleSetting(bsi, FSUI_VSTR("Log To Debug Console"),
                     FSUI_VSTR("Logs messages to the debug console where supported."), Settings::LOGGING_SECTION_NAME,
                     "LogToDebug", false);

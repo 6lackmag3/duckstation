@@ -95,6 +95,7 @@
 		<file>icons/monochrome/svg/controllers-line.svg</file>
 		<file>icons/monochrome/svg/cpu-line.svg</file>
 		<file>icons/monochrome/svg/crop-line.svg</file>
+		<file>icons/monochrome/svg/dashboard-3-line.svg</file>
 		<file>icons/monochrome/svg/debug-step-into-line.svg</file>
 		<file>icons/monochrome/svg/debug-step-out-line.svg</file>
 		<file>icons/monochrome/svg/debug-step-over-line.svg</file>
@@ -189,6 +190,8 @@
 		<file>icons/monochrome/svg/refresh-line.svg</file>
 		<file>icons/monochrome/svg/reset-left-line.svg</file>
 		<file>icons/monochrome/svg/restart-line.svg</file>
+		<file>icons/monochrome/svg/rocket-line.svg</file>
+		<file>icons/monochrome/svg/run-line.svg</file>
 		<file>icons/monochrome/svg/ruler-line.svg</file>
 		<file>icons/monochrome/svg/save-3-line.svg</file>
 		<file>icons/monochrome/svg/screenshot-2-line.svg</file>
@@ -205,8 +208,11 @@
 		<file>icons/monochrome/svg/sort-desc.svg</file>
 		<file>icons/monochrome/svg/sparkle-fill.svg</file>
 		<file>icons/monochrome/svg/sparkling-line.svg</file>
+		<file>icons/monochrome/svg/speed-line.svg</file>
+		<file>icons/monochrome/svg/speed-up-line.svg</file>
 		<file>icons/monochrome/svg/stack-line.svg</file>
 		<file>icons/monochrome/svg/stop-circle-line.svg</file>
+		<file>icons/monochrome/svg/subtract-line.svg</file>
 		<file>icons/monochrome/svg/sun-fill.svg</file>
 		<file>icons/monochrome/svg/swap-line.svg</file>
 		<file>icons/monochrome/svg/terminal-box-line.svg</file>
@@ -225,6 +231,7 @@
 		<file>icons/monochrome/svg/video-on-line.svg</file>
 		<file>icons/monochrome/svg/vidicon-line.svg</file>
 		<file>icons/monochrome/svg/volume-up-line.svg</file>
+		<file>icons/monochrome/svg/walk-line.svg</file>
 		<file>icons/monochrome/svg/window-2-line.svg</file>
 		<file>icons/monochrome/svg/zoom-in-line.svg</file>
 		<file>icons/monochrome/svg/zoom-out-line.svg</file>
@@ -482,6 +489,12 @@
 		<file>themes/darkruby.qss</file>
 		<file>themes/greengiant.qss</file>
 		<file>themes/greymatter.qss</file>
+		<file>themes/memorycard.qss</file>
+		<file>themes/nightgarden.qss</file>
+		<file>themes/newsprint.qss</file>
+		<file>themes/highcontrast.qss</file>
+		<file>themes/glacier.qss</file>
+		<file>themes/synthwave.qss</file>
 		<file>themes/midnightamber.qss</file>
 		<file>themes/pinkypals.qss</file>
 		<file>themes/purplerain.qss</file>

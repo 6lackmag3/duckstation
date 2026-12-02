@@ -18,13 +18,11 @@ public:
   ~ConsoleSettingsWidget();
 
 private:
-  void calculateCPUClockValue();
-
   void onFastBootChanged();
   void onExecutionModeChanged();
   void onEnableCPUClockSpeedControlChecked(int state);
-  void onCPUClockSpeedValueChanged(int value);
-  void updateCPUClockSpeedLabel();
+  void onCPUClockSpeedValueChanged(std::optional<int> value);
+  void updateCPUClockSpeedControls();
 
   Ui::ConsoleSettingsWidget m_ui;
 

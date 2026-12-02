@@ -179,7 +179,7 @@ Bạn có muốn bật chế độ Hardcore không?</translation>
     </message>
     <message>
         <source>Track Unpromoted Achievements</source>
-        <translation>Theo dõi thành tích chưa được nâng hạng</translation>
+        <translation>Theo dõi thành tích chưa chính thức</translation>
     </message>
     <message>
         <source>Prefetch Badges</source>
@@ -279,11 +279,11 @@ Bạn có muốn bật chế độ Hardcore không?</translation>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
-        <translation>Kiểm tra thành tích chưa được nâng hạng</translation>
+        <translation>Kiểm tra thành tích chưa chính thức</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>Khi bật, DuckStation sẽ theo dõi các thành tích chưa được nâng hạng. Thành tích mở khóa sẽ được lưu cục bộ và không gửi lên RetroAchievements.</translation>
+        <translation>Khi bật, DuckStation sẽ theo dõi các thành tích chưa chính thức. Dữ liệu mở khóa được lưu cục bộ và không gửi đến RetroAchievements.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -632,7 +632,7 @@ Chúng tôi sẽ tiếp tục thử gửi yêu cầu này.</translation>
     </message>
     <message>
         <source>Unpromoted</source>
-        <translation>Chưa được nâng hạng</translation>
+        <translation>Chưa chính thức</translation>
     </message>
     <message>
         <source>Recently Unlocked</source>
@@ -706,10 +706,6 @@ Tin nhắn chưa đọc: {}</translation>
     <message>
         <source>Refresh all progress failed</source>
         <translation>Làm mới toàn bộ tiến độ thất bại</translation>
-    </message>
-    <message>
-        <source>Achievements Unavailable</source>
-        <translation>Không thể sử dụng thành tích</translation>
     </message>
     <message>
         <source>Rewinding</source>
@@ -884,11 +880,11 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
     </message>
     <message>
         <source>You have unlocked {0} of {1} unpromoted achievements, earning {2} of {3} possible points.</source>
-        <translation>Bạn đã mở khóa {0}/{1} thành tích chưa được nâng hạng, nhận được {2}/{3} điểm có thể đạt.</translation>
+        <translation>Bạn đã mở khóa {0}/{1} thành tích chưa chính thức và đạt {2}/{3} điểm.</translation>
     </message>
     <message>
         <source>Reset Unpromoted Unlocks</source>
-        <translation>Đặt lại trạng thái mở khóa thành tích chưa được nâng hạng</translation>
+        <translation>Đặt lại trạng thái mở khóa thành tích chưa chính thức</translation>
     </message>
     <message>
         <source>View Details</source>
@@ -1621,11 +1617,6 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Giả lập</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Video</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>Âm thanh</translation>
@@ -1719,6 +1710,11 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <source>Clear</source>
         <comment>dialog_clear</comment>
         <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Đặt lại</translation>
     </message>
     <message>
         <source>App Settings</source>
@@ -2622,11 +2618,6 @@ Nút gán hiện tại: %s</translation>
         <translation>Kết xuất nâng cao</translation>
     </message>
     <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Cài đặt video</translation>
-    </message>
-    <message>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Thông báo</translation>
@@ -3476,9 +3467,24 @@ Nút gán hiện tại: %s</translation>
         <translation>Tua lại</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>Bộ kết xuất, độ phân giải, hiển thị và ảnh chụp màn hình</translation>
+    </message>
+    <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Tốc độ khung hình</translation>
+    </message>
+    <message>
         <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
         <comment>emulation_menu_safety_check_message</comment>
         <translation>CẢNH BÁO: Trò chơi vẫn đang lưu vào thẻ nhớ. Tiếp tục lúc này có thể làm hỏng dữ liệu. Bạn nên quay lại trò chơi, chờ 5 giây rồi thử lại.</translation>
+    </message>
+    <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>Đồ họa</translation>
     </message>
     <message>
         <source>Remember Pause Menu Page</source>
@@ -3504,6 +3510,11 @@ Nút gán hiện tại: %s</translation>
         <source>Pause Menu</source>
         <comment>settings_category_pause_menu</comment>
         <translation>Menu tạm dừng</translation>
+    </message>
+    <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>Cài đặt đồ họa</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -3553,12 +3564,12 @@ Nút gán hiện tại: %s</translation>
     <message>
         <source>Track Unpromoted Achievements</source>
         <comment>settings_track_unpromoted_achievements</comment>
-        <translation>Theo dõi thành tích chưa được nâng hạng</translation>
+        <translation>Theo dõi thành tích chưa chính thức</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
         <comment>settings_summary_track_unpromoted_achievements</comment>
-        <translation>Khi bật, DuckStation sẽ theo dõi các thành tích chưa được nâng hạng. Thành tích mở khóa sẽ được lưu cục bộ và không gửi lên RetroAchievements.</translation>
+        <translation>Khi bật, DuckStation sẽ theo dõi các thành tích chưa chính thức. Dữ liệu mở khóa được lưu cục bộ và không gửi đến RetroAchievements.</translation>
     </message>
     <message>
         <source>Logged in since %s</source>
@@ -3570,18 +3581,18 @@ Nút gán hiện tại: %s</translation>
         <comment>achievement_unpromoted_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
         <translation>
-            <numerusform>Bạn đã mở khóa %1$d/%2$d thành tích chưa được nâng hạng, nhận %3$d/%4$d điểm có thể đạt.</numerusform>
+            <numerusform>Bạn đã mở khóa %1$d/%2$d thành tích chưa chính thức và đạt %3$d/%4$d điểm.</numerusform>
         </translation>
     </message>
     <message>
         <source>Unpromoted</source>
         <comment>achievement_unpromoted</comment>
-        <translation>Chưa được nâng hạng</translation>
+        <translation>Chưa chính thức</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement</source>
         <comment>achievement_reset_unpromoted_title</comment>
-        <translation>Đặt lại trạng thái mở khóa thành tích chưa được nâng hạng</translation>
+        <translation>Đặt lại trạng thái mở khóa thành tích chưa chính thức</translation>
     </message>
     <message>
         <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
@@ -3591,7 +3602,7 @@ Nút gán hiện tại: %s</translation>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
-        <translation>Đã đặt lại trạng thái mở khóa thành tích chưa được nâng hạng.</translation>
+        <translation>Đã đặt lại trạng thái mở khóa thành tích chưa chính thức.</translation>
     </message>
     <message>
         <source>Skip</source>
@@ -3606,7 +3617,7 @@ Nút gán hiện tại: %s</translation>
     <message>
         <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
         <comment>controller_settings_summary_bind_all</comment>
-        <translation>Lần lượt yêu cầu từng nút và trục để bạn có thể gán chúng bằng cách nhấn nút hoặc di chuyển trục tương ứng trên tay cầm.</translation>
+        <translation>Lần lượt yêu cầu bạn nhấn từng nút hoặc di chuyển từng trục trên tay cầm để gán đầu vào.</translation>
     </message>
     <message>
         <source>%1$s (%2$d of %3$d)</source>
@@ -4504,6 +4515,11 @@ Nút gán hiện tại: %s</translation>
         ghi đè. Bạn có chắc muốn tiếp tục không?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>Sao chép cài đặt hậu xử lý</translation>
+    </message>
+    <message>
         <source>Clear Settings</source>
         <comment>game_settings_clear_settings</comment>
         <translation>Xóa cài đặt</translation>
@@ -4893,7 +4909,7 @@ Bạn có thể thay đổi sau bằng tùy chọn &quot;Khởi động ở ch�
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>Thao tác với giai đoạn</translation>
+        <translation>Thao tác với công đoạn shader</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -4958,7 +4974,7 @@ Bạn có thể thay đổi sau bằng tùy chọn &quot;Khởi động ở ch�
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>Hòa trộn hình ảnh trò chơi theo độ trong suốt của ảnh lớp phủ.</translation>
+        <translation>Điều chỉnh độ sáng của hình ảnh trò chơi theo độ trong suốt của ảnh lớp phủ.</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -5049,7 +5065,7 @@ Có thể thêm lớp phủ viền tại
     <message>
         <source>Additional border overlays can be added in %1$s.</source>
         <comment>postfx_additional_overlays_location</comment>
-        <translation>Có thể thêm lớp phủ khung viền vào %1$s.</translation>
+        <translation>Có thể thêm lớp phủ viền vào %1$s.</translation>
     </message>
     <message>
         <source>Border Overlay</source>
@@ -5222,7 +5238,7 @@ Bạn có chắc muốn tiếp tục không?</translation>
     <message>
         <source>Scale Idle Timeout</source>
         <comment>settings_idle_timeout_scale</comment>
-        <translation>Điều chỉnh thời gian chờ khi nhàn rỗi</translation>
+        <translation>Điều chỉnh thời gian chờ khoảng trống quét dọc</translation>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
@@ -6427,7 +6443,7 @@ ${serial}: Serial of the game.</source>
         <translation>${title}: Tên trò chơi.
 ${savetitle}: Tên dùng để lưu trò chơi, bao gồm hậu tố khu vực.
 ${localizedtitle}: Tên đã bản địa hóa của trò chơi bằng ngôn ngữ gốc.
-${filetitle}: Phần tên trong tên tệp của trò chơi.
+${filetitle}: Tên tệp trò chơi, không bao gồm phần mở rộng.
 ${serial}: Mã sê-ri của trò chơi.</translation>
     </message>
     <message>
@@ -7088,11 +7104,6 @@ ${serial}: Mã sê-ri của trò chơi.</translation>
         <translation>Tốc độ, độ trễ, tua lại và trạng thái lưu</translation>
     </message>
     <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>Trình kết xuất, độ phân giải, hiển thị và ảnh chụp màn hình</translation>
-    </message>
-    <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
         <translation>Âm lượng và cấu hình đầu ra âm thanh</translation>
@@ -7150,7 +7161,7 @@ ${serial}: Mã sê-ri của trò chơi.</translation>
     <message>
         <source>Controller type and bindings</source>
         <comment>controller_settings_tab_port_summary</comment>
-        <translation>Loại tay cầm và gán nút</translation>
+        <translation>Loại tay cầm và gán đầu vào</translation>
     </message>
     <message>
         <source>Shortcuts for emulator actions</source>
@@ -7274,11 +7285,6 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Quyết định thuật toán chuyển khung hình xen kẽ thành khung hình quét liên tục để hiển thị trên hệ thống của bạn.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Buộc nhịp video</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -7481,6 +7487,201 @@ Bạn có muốn nhập ngay không?</translation>
         <translation>Tải tất cả họa tiết thay thế vào RAM, giảm giật khi chạy.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Bật trích xuất họa tiết</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Cho phép trích xuất họa tiết thành các tệp ảnh có thể thay thế. Một số trò chơi không tương thích với tính năng này. Việc trích xuất có thể chiếm nhiều dung lượng lưu trữ.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Luôn theo dõi dữ liệu tải lên</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Buộc bật theo dõi quá trình tải họa tiết lên ngay cả khi không cần thiết.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Trích xuất họa tiết đã thay thế</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Trích xuất các họa tiết đã có bản thay thế được nạp.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Bật trích xuất dữ liệu ghi vào VRAM</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Ghi các ảnh nền có thể thay thế vào thư mục trích xuất. Việc trích xuất có thể chiếm nhiều dung lượng lưu trữ.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Cài đặt thay thế họa tiết</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Các cài đặt này cho phép tinh chỉnh cách hoạt động của hệ thống thay thế họa tiết.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Toàn bộ cài đặt thay thế họa tiết trong hộp thoại này sẽ được khôi phục về mặc định. Bạn có muốn tiếp tục không?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Chế độ trích xuất họa tiết</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Trích xuất trang họa tiết</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Có thể trích xuất họa tiết theo trang hoặc theo dõi thao tác ghi. Có thể nạp họa tiết thay thế dựa trên tệp được trích xuất bằng một trong hai phương pháp.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Trích xuất nguyên trang họa tiết</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Trích xuất và thay thế nguyên các trang họa tiết 256 × 256 thay vì chỉ xử lý các vùng được vẽ. Chỉ áp dụng ở chế độ trang.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>Trích xuất họa tiết C16</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Trích xuất họa tiết màu trực tiếp (16 bit), chủ yếu dùng cho video FMV và hậu xử lý. Tắt tùy chọn này sẽ giảm số tệp trích xuất không cần thiết, nhưng một số trò chơi yêu cầu bật tùy chọn này.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Thu hẹp phạm vi bảng màu</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Giới hạn bảng màu ở những màu được sử dụng, giúp giảm trùng lặp và tăng độ tin cậy khi thay thế họa tiết 8 bit trong một số trò chơi như Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Tùy chọn theo dõi thao tác ghi</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Chiều rộng tối đa để gộp thao tác ghi</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Chiều cao tối đa để gộp thao tác ghi</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Gộp các thao tác ghi vào VRAM không vượt quá kích thước này với thao tác ghi trước đó ở bên trái hoặc bên trên. Cần thiết cho các trò chơi tải họa tiết lên từng dòng.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Số lần chia tách tối đa mỗi thao tác ghi</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Xác định số lần có thể ghi đè một phần vùng dữ liệu đã ghi vào VRAM trước khi vùng đó không còn được theo dõi. Cần thiết cho một số trò chơi như Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Chuyển thao tác sao chép thành thao tác ghi</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Coi các thao tác sao chép trong VRAM vào vùng ghi đang được theo dõi là thao tác ghi mới. Cần thiết cho các trò chơi tạo họa tiết động bằng cách sao chép, như Final Fantasy VIII, nhưng tạo ra các tệp trích xuất trùng lặp.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Đổi kích thước họa tiết thay thế bằng lọc song tuyến tính</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Dùng bộ lọc song tuyến tính để đổi kích thước họa tiết thay thế khi các họa tiết trong cùng một trang có tỉ lệ khác nhau hoặc không phủ kín cả trang.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Tùy chọn trích xuất họa tiết</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Chiều rộng tối thiểu để trích xuất</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Xác định kích thước tối thiểu của họa tiết được trích xuất. Họa tiết nhỏ hơn giá trị này sẽ bị bỏ qua.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Chiều cao tối thiểu để trích xuất</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Đặt kênh alpha</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Trích xuất họa tiết với mọi điểm ảnh không trong suốt, bỏ qua hiệu ứng bán trong suốt.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Trích xuất ảnh nền với mọi điểm ảnh không trong suốt, bỏ qua hiệu ứng bán trong suốt.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Tùy chọn trích xuất ảnh nền</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Xác định kích thước tối thiểu của dữ liệu ghi vào VRAM được trích xuất trong chế độ trích xuất ảnh nền. Dữ liệu tải lên nhỏ hơn kích thước này sẽ bị bỏ qua.</translation>
+    </message>
+    <message>
         <source>Screenshots</source>
         <comment>settings_category_screenshots</comment>
         <translation>Ảnh chụp màn hình</translation>
@@ -7541,7 +7742,7 @@ Bạn có muốn nhập ngay không?</translation>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <comment>settings_idle_fast_forward</comment>
-        <translation>Bật tua nhanh vòng lặp nhàn rỗi của trình biên dịch lại</translation>
+        <translation>Bật tua nhanh vòng lặp chờ của trình biên dịch lại</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
@@ -7707,6 +7908,166 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Luôn sao chép thông qua bản sao trung gian của họa tiết. Sẽ giảm hiệu suất.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Tắt bộ đổ bóng tính toán</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Ngăn sử dụng bộ đổ bóng tính toán. Hữu ích khi kiểm tra trình điều khiển đồ họa bị lỗi.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Tắt họa tiết nén</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Ngăn sử dụng họa tiết nén. Hữu ích khi kiểm tra trình điều khiển đồ họa bị lỗi.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Tắt nhập bộ nhớ</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Ngăn nhập bộ nhớ từ hệ thống chạy trình giả lập. Hữu ích khi kiểm tra trình điều khiển đồ họa bị lỗi.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Tắt Rasterizer Order Views</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Ngăn sử dụng Rasterizer Order Views (ROV). Hữu ích khi kiểm tra trình điều khiển đồ họa bị lỗi.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Kết xuất khung dây</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Vẽ các đường khung dây đè lên các tam giác được vẽ bình thường hoặc dùng khung dây thay cho các tam giác đó.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Tắt họa tiết</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Tắt giả lập họa tiết trong GPU, buộc mọi hình cơ bản chỉ hiển thị màu của các đỉnh.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Tắt chiếu sáng đỉnh</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Tắt chiếu sáng đỉnh trong GPU, buộc mọi hình cơ bản chỉ hiển thị màu họa tiết chưa qua xử lý.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Bật ngoại lệ bộ nhớ của trình biên dịch lại</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Bật các ngoại lệ liên quan đến căn chỉnh địa chỉ và bus. Chưa có trò chơi nào được biết là cần tùy chọn này.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Kiểm tra độ sâu cho đa giác bán trong suốt</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Bật kiểm tra độ sâu cho đa giác bán trong suốt. Các đa giác này thường bao gồm bóng đổ và có xu hướng xuyên qua mặt đất khi bật kiểm tra độ sâu.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Dung sai hình học</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Đặt ngưỡng mà khi vượt quá thì các giá trị chính xác bị loại bỏ. Có thể giúp khắc phục lỗi hiển thị trong một số trò chơi.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Chạy trước cho đầu vào analog</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Khi đầu vào analog thay đổi, chế độ chạy trước được kích hoạt. Tính năng này làm tăng đáng kể yêu cầu hệ thống.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Nạp thiết bị từ trạng thái lưu</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Khi bật tùy chọn này, dữ liệu thẻ nhớ và tay cầm sẽ bị ghi đè khi nạp trạng thái lưu.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Tắt tăng tốc đọc khi MDEC hoạt động</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Cố gắng phát hiện video FMV và tắt tăng tốc đọc trong các trò chơi không dùng luồng âm thanh XA.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Cho phép khởi động không có tệp SBI</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Cho phép tiếp tục khởi động ngay cả khi thiếu tệp SBI bắt buộc. Những trò chơi này sẽ không chạy đúng.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>Hiển thị mức sử dụng GPU</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Hiển thị mức sử dụng GPU của hệ thống chạy trình giả lập ở góc trên bên phải màn hình.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Dấu thời gian trong tệp nhật ký</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Ghi thời gian đã trôi qua kể từ lúc ứng dụng khởi động vào tệp nhật ký.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8082,6 +8443,36 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Midnight Amber</source>
         <comment>settings_theme_entries[11]</comment>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>Thẻ nhớ</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>Vườn đêm</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>Giấy báo</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>Độ tương phản cao</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>Sông băng</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>Synthwave</translation>
     </message>
     <message>
         <source>Touchscreen Press</source>
@@ -9483,7 +9874,7 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
     </message>
     <message>
         <source>Scale Idle Timeout</source>
-        <translation>Điều chỉnh thời gian chờ khi nhàn rỗi</translation>
+        <translation>Điều chỉnh thời gian chờ khoảng trống quét dọc</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -9678,28 +10069,8 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Tự động chuyển sang đĩa tiếp theo của trò chơi khi trò chơi dừng động cơ CD-ROM. Không chuyển nếu đã chọn đĩa cuối cùng. &lt;strong&gt;Không hoạt động với mọi trò chơi.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>Bật ép xung CPU sẽ làm lỗi trò chơi, gây sự cố, giảm hiệu năng và có thể tăng đáng kể yêu cầu hệ thống.
-
-Khi bật tùy chọn này, bạn đồng ý không gửi báo cáo lỗi trừ khi đã xác nhận lỗi cũng xảy ra khi tắt ép xung.
-
-Cảnh báo này chỉ xuất hiện một lần.</translation>
-    </message>
-    <message>
         <source>CPU Overclocking Warning</source>
         <translation>Cảnh báo ép xung CPU</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>Có, tôi sẽ xác nhận lỗi khi không ép xung trước khi báo cáo.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>Không, quay lại để tránh rủi ro.</translation>
     </message>
     <message>
         <source>%1% (%2MHz)</source>
@@ -9723,14 +10094,6 @@ Cảnh báo này chỉ xuất hiện một lần.</translation>
     <message>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Trò chơi đã khóa tay cầm {} ở chế độ kỹ thuật số.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Tay cầm {} đã chuyển sang chế độ JogCon.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Tay cầm {} đã chuyển sang chế độ kỹ thuật số.</translation>
     </message>
 </context>
 <context>
@@ -9802,6 +10165,12 @@ Cảnh báo này chỉ xuất hiện một lần.</translation>
     <message>
         <source>Controller %1 %2</source>
         <translation>Tay cầm %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>Chưa kết nối tay cầm nào vào cổng tay cầm %1.
+Chọn loại tay cầm ở trên để kết nối.</translation>
     </message>
 </context>
 <context>
@@ -9952,6 +10321,10 @@ Cảnh báo này chỉ xuất hiện một lần.</translation>
     <message>
         <source>Select</source>
         <translation>Select</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Đèn LED báo chế độ</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10252,7 +10625,7 @@ Cảnh báo này chỉ xuất hiện một lần.</translation>
     </message>
     <message>
         <source>Mode LED</source>
-        <translation>Đèn báo chế độ</translation>
+        <translation>Đèn LED báo chế độ</translation>
     </message>
     <message>
         <source>R1</source>
@@ -10462,6 +10835,10 @@ Cảnh báo này chỉ xuất hiện một lần.</translation>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Đèn LED báo chế độ</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -11146,22 +11523,6 @@ Tệp này có kích thước khoảng 206KB, bạn có muốn tải ngay không
     <message>
         <source>Failed to save state: %1</source>
         <translation>Không thể lưu trạng thái: %1</translation>
-    </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>Không có ảnh</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>Trò chơi: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>Video: %1 FPS (%2%)</translation>
     </message>
 </context>
 <context>
@@ -11953,7 +12314,7 @@ Tệp này có thể lên đến vài gigabyte, hãy lưu ý đến độ hao m�
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Bật tua nhanh vòng lặp nhàn rỗi của trình biên dịch lại</translation>
+        <translation>Bật tua nhanh vòng lặp chờ của trình biên dịch lại</translation>
     </message>
     <message>
         <source>CD-ROM Mechacon Version</source>
@@ -12204,6 +12565,10 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Tần suất lưu tua lại:</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> khung hình</translation>
+    </message>
+    <message>
         <source>Rewind Buffer Size:</source>
         <translation>Kích thước bộ đệm tua lại:</translation>
     </message>
@@ -12214,6 +12579,10 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
     <message>
         <source>Enable Rewinding</source>
         <translation>Bật tua lại</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Dùng bộ kết xuất phần mềm (chế độ tiết kiệm VRAM)</translation>
     </message>
     <message>
         <source>Runahead</source>
@@ -12360,12 +12729,36 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Tua lại</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;Bật tua lại:&lt;/b&gt; Lưu trạng thái định kỳ để bạn có thể tua lại khi mắc lỗi trong lúc chơi.&lt;br&gt; &lt;b&gt;Tần suất lưu tua lại:&lt;/b&gt; Mức độ thường xuyên tạo trạng thái để tua lại. Lưu càng thường xuyên thì yêu cầu hệ thống càng cao.&lt;br&gt; &lt;b&gt;Kích thước bộ đệm tua lại:&lt;/b&gt; Số trạng thái được giữ lại để tua lại. Giá trị càng cao thì càng cần nhiều bộ nhớ.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>Dùng bộ kết xuất phần mềm khi tạo trạng thái tua lại để tránh dùng thêm VRAM. Đặc biệt hữu ích khi tăng độ phân giải kết xuất vì cách này giảm đáng kể yêu cầu hệ thống của tính năng tua lại.</translation>
+    </message>
+    <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>Mô phỏng hệ thống chạy trước rồi quay lại/phát lại để giảm độ trễ đầu vào. Đòi hỏi hệ thống rất mạnh.</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Kích hoạt chạy trước khi đầu vào analog thay đổi, làm tăng đáng kể yêu cầu hệ thống.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>Tua lại %n khung hình (%1 giây) cần %2 RAM và %3 VRAM.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>Tua lại %n khung hình (%1 giây) cần %2 RAM.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Tính năng tua lại bị tắt vì tính năng chạy trước đang bật. Chạy trước làm tăng đáng kể yêu cầu hệ thống.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -12380,26 +12773,16 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Lưu trạng thái định kỳ để bạn có thể tua lại khi mắc lỗi trong lúc chơi.</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>Tần suất lưu để tua lại</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Tần suất tạo trạng thái tua lại. Tần suất cao hơn đòi hỏi hệ thống mạnh hơn.</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>Kích thước bộ đệm tua lại</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Dung lượng bộ nhớ dành cho các trạng thái tua lại. Xác định bạn có thể tua lại bao xa.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>Bộ đệm tua lại %1MB chứa %n trạng thái, cho phép bạn tua lại tối đa %2 giây.</numerusform>
-        </translation>
+        <translation>Bộ đệm tua lại %1 MB chứa %n trạng thái, cho phép tua lại tối đa %2 giây.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12434,7 +12817,7 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>Dùng để lưu ảnh bìa trong lưới game và giao diện Big Picture.</translation>
+        <translation>Dùng để lưu ảnh bìa hiển thị trong lưới trò chơi và giao diện Big Picture.</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -12764,10 +13147,6 @@ Do you want to delete the save state and boot the game anyway?</source>
 Bạn có muốn xóa trạng thái lưu và vẫn khởi động trò chơi không?</translation>
     </message>
     <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Bộ đệm tua lại {0} MB chứa {1} trạng thái, cho phép bạn tua lại tối đa {2:.2f} giây.</translation>
-    </message>
-    <message>
         <source>AMOLED</source>
         <translation>AMOLED</translation>
     </message>
@@ -12790,10 +13169,6 @@ Bạn có muốn xóa trạng thái lưu và vẫn khởi động trò chơi kh�
     <message>
         <source>Achievements Settings</source>
         <translation>Cài đặt thành tích</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>Thành tích: </translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -13236,10 +13611,6 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Tương thích</translation>
     </message>
     <message>
-        <source>Compatibility: </source>
-        <translation>Tương thích: </translation>
-    </message>
-    <message>
         <source>Completely exits the application, returning you to your desktop.</source>
         <translation>Thoát hoàn toàn ứng dụng, trở về màn hình máy tính.</translation>
     </message>
@@ -13322,6 +13693,14 @@ Bạn không thể hoàn tác thao tác này.</translation>
     <message>
         <source>Copy Global Settings</source>
         <translation>Sao chép cài đặt chung</translation>
+    </message>
+    <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>Sao chép cài đặt ghi hình và âm thanh</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>Sao chép cài đặt hậu xử lý</translation>
     </message>
     <message>
         <source>Copy Serial</source>
@@ -13809,7 +14188,7 @@ Bạn không thể hoàn tác thao tác này.</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Bật tua nhanh vòng lặp nhàn rỗi của trình biên dịch lại</translation>
+        <translation>Bật tua nhanh vòng lặp chờ của trình biên dịch lại</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -13884,32 +14263,96 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Tua nhanh khi game ngừng cập nhật màn hình trong lúc đọc đĩa. Không áp dụng cho màn hình tải có hoạt ảnh.</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>Thể loại</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Sông băng</translation>
+    </message>
+    <message>
         <source>Grid</source>
         <translation>Lưới</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Độ tương phản cao</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>Số trạng thái được giữ lại để tua lại. Giá trị càng cao thì càng cần nhiều bộ nhớ.</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>Bao gồm shader hậu xử lý và lớp phủ viền.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>Bao gồm các tùy chọn ghi hình và âm thanh.</translation>
     </message>
     <message>
         <source>Installed VRAM</source>
         <translation>VRAM đã lắp</translation>
     </message>
     <message>
+        <source>Last Played</source>
+        <translation>Lần chơi gần nhất</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Thẻ nhớ</translation>
+    </message>
+    <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Newsprint</source>
+        <translation>Giấy báo</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Vườn đêm</translation>
+    </message>
+    <message>
+        <source>Release Date</source>
+        <translation>Ngày phát hành</translation>
+    </message>
+    <message>
         <source>Reset Unpromoted Achievement</source>
-        <translation>Đặt lại trạng thái mở khóa thành tích chưa được nâng hạng</translation>
+        <translation>Đặt lại trạng thái mở khóa thành tích chưa chính thức</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
-        <translation>Đặt lại trạng thái mở khóa thành tích chưa được nâng hạng</translation>
+        <translation>Đặt lại trạng thái mở khóa các thành tích chưa chính thức</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>Số ô lưu trạng thái tua lại</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>Tua lại {0} khung hình ({1:.2f} giây) cần {2} RAM và {3} VRAM.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>Tua lại {0} khung hình ({1:.2f} giây) cần {2} RAM.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Tính năng tua lại bị tắt vì tính năng chạy trước đang bật. Chạy trước làm tăng đáng kể yêu cầu hệ thống.</translation>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
-        <translation>Điều chỉnh thời gian chờ khi nhàn rỗi</translation>
+        <translation>Điều chỉnh thời gian chờ khoảng trống quét dọc</translation>
     </message>
     <message>
         <source>Sequence</source>
         <translation>Chuỗi</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Kích thước</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
@@ -13920,16 +14363,40 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Ngăn game hết thời gian chờ khi đợi khoảng trống quét dọc trong lúc ép xung.</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>Cấu hình của trò chơi này sẽ được thay bằng cài đặt chung hiện tại.
+
+Mọi giá trị cài đặt hiện có sẽ bị ghi đè.</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>Thời gian chơi</translation>
+    </message>
+    <message>
         <source>Track Unpromoted Achievements</source>
-        <translation>Theo dõi thành tích chưa được nâng hạng</translation>
+        <translation>Theo dõi thành tích chưa chính thức</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
-        <translation>Đã đặt lại trạng thái mở khóa thành tích chưa được nâng hạng.</translation>
+        <translation>Đã đặt lại trạng thái mở khóa thành tích chưa chính thức.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlocks reset.</source>
-        <translation>Đã đặt lại trạng thái mở khóa các thành tích chưa được nâng hạng.</translation>
+        <translation>Đã đặt lại trạng thái mở khóa các thành tích chưa chính thức.</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Dùng bộ kết xuất phần mềm (chế độ tiết kiệm VRAM)</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>Dùng bộ kết xuất phần mềm khi tạo trạng thái tua lại để tránh dùng thêm VRAM. Đặc biệt hữu ích khi tăng độ phân giải kết xuất.</translation>
     </message>
     <message>
         <source>Web Cache Size: {0} ({1} in {2} objects)</source>
@@ -13937,15 +14404,19 @@ Bạn không thể hoàn tác thao tác này.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>Khi bật, DuckStation sẽ theo dõi các thành tích chưa được nâng hạng. Thành tích mở khóa sẽ được lưu cục bộ và không gửi lên RetroAchievements.</translation>
+        <translation>Khi bật, DuckStation sẽ theo dõi các thành tích chưa chính thức. Dữ liệu mở khóa được lưu cục bộ và không gửi đến RetroAchievements.</translation>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>Tăng độ chính xác của dữ liệu PGXP sau phép chiếu. Có thể cải thiện hình ảnh trong một số trò chơi. Tự động sẽ dùng cài đặt trong cơ sở dữ liệu trò chơi.</translation>
     </message>
     <message>
+        <source>%d Frames</source>
+        <translation>%d khung hình</translation>
+    </message>
+    <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
-        <translation>Toàn bộ tiến trình của các thành tích chưa được nâng hạng trong trò chơi hiện tại sẽ bị xóa. Không thể hoàn tác thao tác này.</translation>
+        <translation>Toàn bộ tiến trình của các thành tích chưa chính thức trong trò chơi hiện tại sẽ bị xóa. Không thể hoàn tác thao tác này.</translation>
     </message>
     <message>
         <source>Asks for each button and axis of this controller in turn.</source>
@@ -13953,7 +14424,7 @@ Bạn không thể hoàn tác thao tác này.</translation>
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>Gán tất cả nút</translation>
+        <translation>Gán tất cả đầu vào</translation>
     </message>
     <message>
         <source>Button</source>
@@ -14290,10 +14761,6 @@ Lỗi:</translation>
         <translation>Loại nút tay cầm</translation>
     </message>
     <message>
-        <source>Genre: </source>
-        <translation>Thể loại: </translation>
-    </message>
-    <message>
         <source>Geometry Tolerance</source>
         <translation>Dung sai hình học</translation>
     </message>
@@ -14452,14 +14919,6 @@ Lỗi:</translation>
     <message>
         <source>Language</source>
         <translation>Ngôn ngữ</translation>
-    </message>
-    <message>
-        <source>Language: </source>
-        <translation>Ngôn ngữ: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>Chơi lần cuối: </translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -14786,10 +15245,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Không</translation>
     </message>
     <message>
-        <source>No Game Selected</source>
-        <translation>Chưa chọn trò chơi</translation>
-    </message>
-    <message>
         <source>No LED</source>
         <translation>Không có LED</translation>
     </message>
@@ -15114,6 +15569,18 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Giữ độ chính xác phép chiếu</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Tắt tiếng khi cửa sổ mất tiêu điểm</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Tắt tiếng khi bạn thu nhỏ cửa sổ hoặc chuyển sang ứng dụng khác và bật lại âm thanh khi bạn quay lại.</translation>
+    </message>
+    <message>
         <source>Press To Toggle</source>
         <translation>Nhấn để bật/tắt</translation>
     </message>
@@ -15178,6 +15645,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Truy cập bộ nhớ nhanh cho bộ biên dịch lại</translation>
     </message>
     <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Giảm tốc độ khung hình khi không hoạt động</translation>
+    </message>
+    <message>
         <source>Reduce Input Latency</source>
         <translation>Giảm độ trễ đầu vào</translation>
     </message>
@@ -15198,6 +15669,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Giảm hiện tượng tranh chấp độ sâu giữa các đa giác bằng kiểm tra độ sâu. Khả năng tương thích với trò chơi thấp.</translation>
     </message>
     <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Giảm tốc độ khung hình của giao diện khi bạn chuyển sang ứng dụng khác để tiết kiệm điện.</translation>
+    </message>
+    <message>
         <source>Reduces the size of save states by compressing the data before saving.</source>
         <translation>Giảm kích thước trạng thái lưu bằng cách nén dữ liệu trước khi lưu.</translation>
     </message>
@@ -15216,14 +15691,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Region</source>
         <translation>Khu vực</translation>
-    </message>
-    <message>
-        <source>Region: </source>
-        <translation>Khu vực: </translation>
-    </message>
-    <message>
-        <source>Release Date: </source>
-        <translation>Ngày phát hành: </translation>
     </message>
     <message>
         <source>Reload Shaders</source>
@@ -15898,10 +16365,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Mô phỏng hệ thống chạy trước rồi quay lại/phát lại để giảm độ trễ đầu vào. Đòi hỏi hệ thống rất mạnh.</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>Kích thước: </translation>
-    </message>
-    <message>
         <source>Skip</source>
         <translation>Bỏ qua</translation>
     </message>
@@ -16142,10 +16605,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Kết xuất đa luồng</translation>
     </message>
     <message>
-        <source>Time Played: </source>
-        <translation>Thời gian đã chơi: </translation>
-    </message>
-    <message>
         <source>Title</source>
         <translation>Tên</translation>
     </message>
@@ -16224,10 +16683,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
-    </message>
-    <message>
-        <source>Unknown File Size</source>
-        <translation>Không rõ kích thước tệp</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -17512,6 +17967,10 @@ Bạn có chắc muốn tiếp tục không?</translation>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
         <translation>Mã sê-ri không khớp: Đĩa {} so với mã băm {}</translation>
     </message>
+    <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>Số rãnh không khớp: đĩa có {}, cơ sở dữ liệu ghi {}</translation>
+    </message>
 </context>
 <context>
     <name>GameList</name>
@@ -17741,7 +18200,7 @@ Bạn có chắc muốn tiếp tục không?</translation>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>Các tệp và thư mục sẽ bị bỏ qua khi quét game, chẳng hạn ảnh bạn không muốn xuất hiện trong danh sách game. Bạn cũng có thể kéo tệp và thư mục từ trình quản lý tệp vào đây.</translation>
+        <translation>Các tệp và thư mục sẽ bị bỏ qua khi quét trò chơi, chẳng hạn tệp ảnh đĩa bạn không muốn đưa vào danh sách trò chơi. Bạn cũng có thể kéo tệp và thư mục từ trình quản lý tệp vào đây.</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -20077,6 +20536,14 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
         <translation>Khởi động ở chế độ Big Picture</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Tắt tiếng khi cửa sổ mất tiêu điểm</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Giảm tốc độ khung hình Big Picture khi không hoạt động</translation>
+    </message>
+    <message>
         <source>Enable Discord Presence</source>
         <translation>Bật trạng thái Discord</translation>
     </message>
@@ -20203,6 +20670,14 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Tạm dừng trình giả lập khi thu nhỏ cửa sổ hoặc chuyển sang ứng dụng khác và tiếp tục khi chuyển lại.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Tắt tiếng khi bạn thu nhỏ cửa sổ hoặc chuyển sang ứng dụng khác và bật lại âm thanh khi bạn quay lại.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Giảm tốc độ khung hình của giao diện Big Picture và các trình đơn tạm dừng khi bạn chuyển sang ứng dụng khác để tiết kiệm điện.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20519,6 +20994,10 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Số khung hình giữ cò cho một phát bắn ngoài màn hình.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Số khung hình ngắm ngoài màn hình sau khi nhả cò</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -21581,6 +22060,30 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>Thẻ nhớ</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Vườn đêm</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Giấy báo</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Độ tương phản cao</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Sông băng</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>QDarkStyle</source>
         <translation>QDarkStyle</translation>
     </message>
@@ -21881,6 +22384,26 @@ This action cannot be undone.</source>
 Không thể hoàn tác thao tác này.</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>Số khung hình trò chơi mỗi giây</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>Số khung hình video mỗi giây</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
         <source>&amp;Ascending</source>
         <translation>&amp;Tăng dần</translation>
     </message>
@@ -21911,6 +22434,14 @@ Không thể hoàn tác thao tác này.</translation>
     <message>
         <source>Position</source>
         <translation>Vị trí</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>Không có ảnh</translation>
     </message>
     <message>
         <source>Destination File</source>
@@ -22739,6 +23270,10 @@ Lỗi: {1}</translation>
         <translation>Không dấu</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Cũng quyết định cách hiển thị các giá trị trong bảng kết quả.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Thập phân</translation>
     </message>
@@ -22767,8 +23302,8 @@ Lỗi: {1}</translation>
         <translation>Toán tử:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Mọi giá trị (&apos;Tìm kiếm mới&apos; hoặc &apos;Đặt lại giá trị kết quả&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>Giá trị bất kỳ (Tìm kiếm mới)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22855,6 +23390,10 @@ Lỗi: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Số kết quả:</translation>
     </message>
@@ -22875,12 +23414,24 @@ Lỗi: {1}</translation>
         <translation>Xóa kết quả</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Thêm kết quả đã chọn vào danh sách theo dõi</translation>
+        <source>Watch Selected</source>
+        <translation>Theo dõi mục đã chọn</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Mã gian lận đơn giản hoặc mô tả</translation>
+        <source>Description</source>
+        <translation>Mô tả</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Thêm địa chỉ</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Bật hoặc tắt khóa giá trị</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Xóa mục đã chọn</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22897,18 +23448,6 @@ Lỗi: {1}</translation>
     <message>
         <source>Save Watch</source>
         <translation>Lưu danh sách theo dõi</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Thêm địa chỉ thủ công</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Cố định các mục đã chọn</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Xóa các mục đã chọn</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -22935,8 +23474,52 @@ Lỗi: {1}</translation>
         <translation>Word có dấu</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>Địa chỉ RAM để dùng với HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (giá trị ban đầu: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Địa chỉ RAM của hệ thống chạy trình giả lập: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Mở trong trình chỉnh sửa bộ nhớ</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Sao chép địa chỉ</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Sao chép mã</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Không tìm thấy kết quả phù hợp. Hãy điều chỉnh các tham số tìm kiếm rồi nhấp vào «Tìm kiếm mới».</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Chưa có kết quả. Hãy chọn các tham số tìm kiếm rồi nhấp vào «Tìm kiếm mới».</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Chọn kết quả ở trên rồi nhấp vào «Theo dõi mục đã chọn» hoặc thêm địa chỉ theo cách thủ công.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Nhấp đúp để đổi giá trị.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (hiển thị %2 kết quả đầu tiên)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Nhấp đúp để sửa mô tả.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -22949,10 +23532,6 @@ Lỗi: {1}</translation>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Không thể mở trình chỉnh sửa bộ nhớ tại địa chỉ đã chỉ định.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (chỉ hiện %2 mục đầu tiên)</translation>
     </message>
 </context>
 <context>
@@ -23208,8 +23787,8 @@ Lỗi: {1}</translation>
         <translation>Tua lại bị tắt khi chế độ an toàn được bật.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Không thể cấp phát các trạng thái tua lại.</translation>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>Tính năng tua lại bị tắt khi tính năng chạy trước đang bật.</translation>
     </message>
     <message>
         <source>Rewinding is not enabled.</source>
@@ -25811,16 +26390,20 @@ You cannot undo this action.</source>
 Bạn không thể hoàn tác thao tác này.</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>Cấu hình của trò chơi này sẽ được thay thế bằng cài đặt chung hiện tại.
-
-Mọi giá trị cài đặt hiện tại sẽ bị ghi đè.
-
-Bạn có muốn tiếp tục không?</translation>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;Sao chép cài đặt chung&lt;/strong&gt;&lt;br&gt;Cấu hình của trò chơi này sẽ được thay bằng cài đặt chung hiện tại. Mọi giá trị cài đặt hiện có sẽ bị ghi đè.</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Sao chép cài đặt hậu xử lý</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Sao chép cài đặt ghi hình và âm thanh</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Sao chép</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -26829,6 +27412,14 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
 
 Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1}) hoặc trình điều khiển đồ họa cần được cập nhật.</translation>
     </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>Đã tắt tua lại.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>Không thể dùng tua lại và chạy trước cùng lúc.</translation>
+    </message>
 </context>
 <context>
     <name>TTYWindow</name>
@@ -26868,6 +27459,10 @@ Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1
         <translation>Chế độ trích xuất họa tiết</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Giới hạn bảng màu ở những màu được sử dụng, giúp giảm trùng lặp và tăng độ tin cậy khi thay thế họa tiết 8 bit trong một số trò chơi như Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Thu hẹp phạm vi bảng màu</translation>
     </message>
@@ -26876,8 +27471,16 @@ Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1
         <translation>Trích xuất trang họa tiết</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Trích xuất họa tiết màu trực tiếp (16 bit), chủ yếu dùng cho video FMV và hậu xử lý. Tắt tùy chọn này sẽ giảm số tệp trích xuất không cần thiết, nhưng một số trò chơi yêu cầu bật tùy chọn này.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>Trích xuất họa tiết C16</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Trích xuất và thay thế nguyên các trang họa tiết 256 × 256 thay vì chỉ xử lý các vùng được vẽ. Chỉ áp dụng ở chế độ trang.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26892,6 +27495,10 @@ Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1
         <translation>Tùy chọn theo dõi ghi</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Gộp các thao tác ghi vào VRAM không vượt quá kích thước này với thao tác ghi trước đó ở bên trái hoặc bên trên. Cần thiết cho các trò chơi tải họa tiết lên từng dòng.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Kích thước gộp ghi tối đa:</translation>
     </message>
@@ -26904,12 +27511,24 @@ Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Xác định số lần có thể ghi đè một phần vùng dữ liệu đã ghi vào VRAM trước khi vùng đó không còn được theo dõi. Cần thiết cho một số trò chơi như Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Số lần chia ghi tối đa:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Coi các thao tác sao chép trong VRAM vào vùng ghi đang được theo dõi là thao tác ghi mới. Cần thiết cho các trò chơi tạo họa tiết động bằng cách sao chép, như Final Fantasy VIII, nhưng tạo ra các tệp trích xuất trùng lặp.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Chuyển sao chép thành ghi</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Dùng bộ lọc song tuyến tính để đổi kích thước họa tiết thay thế khi các họa tiết trong cùng một trang có tỉ lệ khác nhau hoặc không phủ kín cả trang.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26924,6 +27543,10 @@ Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1
         <translation>Ngưỡng kích thước trích xuất:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Trích xuất họa tiết với mọi điểm ảnh không trong suốt, bỏ qua hiệu ứng bán trong suốt.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Đặt kênh alpha</translation>
     </message>
@@ -26934,6 +27557,10 @@ Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1
     <message>
         <source>Background Dumping Options</source>
         <translation>Tùy chọn trích xuất ảnh nền</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Trích xuất ảnh nền với mọi điểm ảnh không trong suốt, bỏ qua hiệu ứng bán trong suốt.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

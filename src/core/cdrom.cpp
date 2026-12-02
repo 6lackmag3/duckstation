@@ -339,6 +339,9 @@ static bool HasPendingDiscEvent();
 static bool CanUseReadSpeedup();
 
 static TickCount GetAckDelayForCommand(Command command);
+
+// Drive timings are in base clock ticks, so they can be added together without overflowing at high overclocks. They are
+// scaled to CPU ticks once, with System::ScaleAndClampTicksToOverclock(), when used for an event or response.
 static TickCount GetTicksForSpinUp();
 static TickCount GetTicksForIDRead();
 static TickCount GetTicksForRead();
@@ -659,7 +662,9 @@ TickCount CDROM::SoftReset()
   // already in progress carries on.
   const bool spinning_up = (s_state.drive_state == DriveState::SpinningUp);
   const TickCount remaining_ticks =
-    (s_state.drive_state == DriveState::Stopping || spinning_up) ? s_state.drive_event.GetTicksUntilNextExecution() : 0;
+    (s_state.drive_state == DriveState::Stopping || spinning_up) ?
+      System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksUntilNextExecution()) :
+      0;
   const bool motor_stopped =
     (s_state.drive_state == DriveState::Stopping) || spinning_up ||
     ((s_state.drive_state == DriveState::Idle || s_state.drive_state == DriveState::ChangingSpeedOrTOCRead) &&
@@ -699,13 +704,17 @@ TickCount CDROM::SoftReset()
   {
     // Init takes ~1.82 to 1.85 seconds when the motor is stopped, and finishes braking first when it's still
     // stopping. Delay the response slightly so it reports the motor as on.
-    total_ticks =
-      spinning_up ? remaining_ticks : (remaining_ticks + System::ScaleTicksToOverclock(INIT_FROM_STOPPED_TICKS));
+    total_ticks = spinning_up ? remaining_ticks : (remaining_ticks + INIT_FROM_STOPPED_TICKS);
     DEV_LOG("CDROM init from stopped motor ticks = {} (remaining = {})", total_ticks, remaining_ticks);
     SetHoldPosition(0, 0);
     s_state.drive_state = DriveState::SpinningUp;
-    s_state.drive_event.Schedule(total_ticks);
-    total_ticks += MINIMUM_INTERRUPT_DELAY;
+
+    // The response must come after the spin-up, even when both would be clamped at extreme overclocks.
+    const TickCount spin_up_ticks =
+      std::min<TickCount>(System::ScaleAndClampTicksToOverclock(total_ticks),
+                          std::numeric_limits<TickCount>::max() - MINIMUM_INTERRUPT_DELAY);
+    s_state.drive_event.Schedule(spin_up_ticks);
+    return spin_up_ticks + MINIMUM_INTERRUPT_DELAY;
   }
   else if (HasMedia())
   {
@@ -723,7 +732,7 @@ TickCount CDROM::SoftReset()
     if (s_state.current_lba != 0)
     {
       s_state.drive_state = DriveState::SeekingImplicit;
-      s_state.drive_event.SetIntervalAndSchedule(total_ticks);
+      s_state.drive_event.SetIntervalAndSchedule(System::ScaleAndClampTicksToOverclock(total_ticks));
       s_state.requested_lba = 0;
       CDROMAsyncReader::QueueReadSector(s_state.requested_lba);
       s_state.seek_start_lba = s_state.current_lba;
@@ -732,7 +741,7 @@ TickCount CDROM::SoftReset()
     else
     {
       s_state.drive_state = DriveState::ChangingSpeedOrTOCRead;
-      s_state.drive_event.Schedule(total_ticks);
+      s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(total_ticks));
     }
   }
   else
@@ -740,7 +749,7 @@ TickCount CDROM::SoftReset()
     total_ticks = INIT_TICKS;
   }
 
-  return total_ticks;
+  return System::ScaleAndClampTicksToOverclock(total_ticks);
 }
 
 bool CDROM::DoState(StateWrapper& sw)
@@ -1050,7 +1059,7 @@ std::unique_ptr<CDImage> CDROM::RemoveMedia(bool for_disc_swap)
   // Add an additional two seconds to the disc swap, some games don't like it happening too quickly.
   TickCount stop_ticks = GetTicksForStop(true, 0);
   if (for_disc_swap)
-    stop_ticks += System::ScaleTicksToOverclock(System::MASTER_CLOCK * 2);
+    stop_ticks += System::MASTER_CLOCK * 2;
 
   INFO_LOG("Removing CD...");
   std::unique_ptr<CDImage> image = CDROMAsyncReader::RemoveMedia();
@@ -1080,7 +1089,7 @@ std::unique_ptr<CDImage> CDROM::RemoveMedia(bool for_disc_swap)
   if (for_disc_swap && !s_state.manual_lid_control)
   {
     s_state.drive_state = DriveState::ShellOpening;
-    s_state.drive_event.SetIntervalAndSchedule(stop_ticks);
+    s_state.drive_event.SetIntervalAndSchedule(System::ScaleAndClampTicksToOverclock(stop_ticks));
   }
 
   return image;
@@ -1169,11 +1178,26 @@ void CDROM::SetReadaheadSectors(u32 readahead_sectors)
     CDROMAsyncReader::QueueReadSector(s_state.requested_lba);
 }
 
-void CDROM::CPUClockChanged()
+void CDROM::CPUClockChanged(u32 old_numerator, u32 old_denominator, bool old_active)
 {
-  // reschedule the disc read event
+  // Drive timings are in base clock ticks, so convert the time left from the old clock speed to the new one.
+  const auto convert = [&](TickCount ticks) {
+    const u64 base_ticks = old_active ? (static_cast<u64>(std::max(ticks, 0)) * old_denominator / old_numerator) :
+                                        static_cast<u64>(std::max(ticks, 0));
+    return System::ScaleAndClampTicksToOverclock(
+      static_cast<TickCount>(std::min<u64>(base_ticks, std::numeric_limits<TickCount>::max())));
+  };
+  for (TimingEvent* event : {&s_state.drive_event, &s_state.command_second_response_event})
+  {
+    if (event->IsActive())
+      event->Schedule(convert(event->GetTicksUntilNextExecution()));
+  }
+
+  // Reads reschedule at the sector rate, and seeks report their position from the fraction of the interval left.
   if (IsReadingOrPlaying())
-    s_state.drive_event.SetInterval(GetTicksForRead());
+    s_state.drive_event.SetInterval(System::ScaleAndClampTicksToOverclock(GetTicksForRead()));
+  else if (s_state.drive_event.IsActive())
+    s_state.drive_event.SetInterval(convert(s_state.drive_event.GetInterval()));
 }
 
 u8 CDROM::ReadRegister(u32 offset)
@@ -1612,10 +1636,12 @@ void CDROM::DisableReadSpeedup()
   }
 
   // Can't test the interval directly because max speedup changes the downcount directly.
+  // Both can be near the limit when speed changes saturate the delay at high overclocks,
+  // add them in 64 bits to avoid potential overflow.
   const TickCount expected_ticks = System::GetTicksPerSecond() / DOUBLE_SPEED_SECTORS_PER_SECOND;
   const TickCount ticks_since_last_sector = s_state.drive_event.GetTicksSinceLastExecution();
   const TickCount ticks_until_next_sector = s_state.drive_event.GetTicksUntilNextExecution();
-  const TickCount sector_ticks = ticks_since_last_sector + ticks_until_next_sector;
+  const s64 sector_ticks = static_cast<s64>(ticks_since_last_sector) + ticks_until_next_sector;
   s_state.drive_event.SetInterval(std::min(s_state.drive_event.GetInterval(), expected_ticks));
   if (sector_ticks < expected_ticks)
   {
@@ -1642,21 +1668,21 @@ TickCount CDROM::GetAckDelayForCommand(Command command)
 TickCount CDROM::GetTicksForSpinUp()
 {
   // 1 second
-  return System::GetTicksPerSecond();
+  return System::MASTER_CLOCK;
 }
 
 TickCount CDROM::GetTicksForIDRead()
 {
   TickCount ticks = ID_READ_TICKS;
   if (s_state.drive_state == DriveState::SpinningUp)
-    ticks += s_state.drive_event.GetTicksUntilNextExecution();
+    ticks += System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksUntilNextExecution());
 
   return ticks;
 }
 
 TickCount CDROM::GetTicksForRead()
 {
-  const TickCount tps = System::GetTicksPerSecond();
+  constexpr TickCount tps = System::MASTER_CLOCK;
 
   if (g_settings.cdrom_read_speedup > 1 && CanUseReadSpeedup())
     return tps / (DOUBLE_SPEED_SECTORS_PER_SECOND * g_settings.cdrom_read_speedup);
@@ -1716,7 +1742,7 @@ u32 CDROM::GetSectorsPerTrack(CDImage::LBA lba)
 TickCount CDROM::GetTicksForSeek(CDImage::LBA new_lba, bool ignore_speed_change)
 {
   if (g_settings.cdrom_seek_speedup == 0)
-    return System::ScaleTicksToOverclock(g_settings.cdrom_max_seek_speedup_cycles);
+    return g_settings.cdrom_max_seek_speedup_cycles;
 
   u32 ticks = 0;
 
@@ -1735,10 +1761,11 @@ TickCount CDROM::GetTicksForSeek(CDImage::LBA new_lba, bool ignore_speed_change)
   // Motor spin-up time.
   if (!IsMotorOn() || stopping)
   {
-    ticks += (s_state.drive_state == DriveState::SpinningUp) ? s_state.drive_event.GetTicksUntilNextExecution() :
-                                                               GetTicksForSpinUp();
+    ticks += (s_state.drive_state == DriveState::SpinningUp) ?
+               System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksUntilNextExecution()) :
+               GetTicksForSpinUp();
     if (stopping)
-      ticks += s_state.drive_event.GetTicksUntilNextExecution();
+      ticks += System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksUntilNextExecution());
     if (s_state.drive_state == DriveState::ShellOpening || s_state.drive_state == DriveState::SpinningUp || stopping)
       ClearDriveState();
   }
@@ -1805,7 +1832,8 @@ TickCount CDROM::GetTicksForSeek(CDImage::LBA new_lba, bool ignore_speed_change)
   {
     // The seek overlaps with the speed change or TOC read, verified on hardware for speed changes. With the motor
     // stopped, a speed change still adds to the spin-up.
-    const TickCount remaining_change_ticks = s_state.drive_event.GetTicksUntilNextExecution();
+    const TickCount remaining_change_ticks =
+      System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksUntilNextExecution());
     ticks = IsMotorOn() ? std::max<u32>(ticks, static_cast<u32>(remaining_change_ticks)) :
                           (ticks + static_cast<u32>(remaining_change_ticks));
 
@@ -1821,7 +1849,7 @@ TickCount CDROM::GetTicksForSeek(CDImage::LBA new_lba, bool ignore_speed_change)
             seek_type);
   }
 
-  return System::ScaleTicksToOverclock(static_cast<TickCount>(ticks));
+  return static_cast<TickCount>(ticks);
 }
 
 TickCount CDROM::GetTicksForPause()
@@ -1831,8 +1859,7 @@ TickCount CDROM::GetTicksForPause()
 
   if (g_settings.cdrom_read_speedup == 0 && CanUseReadSpeedup())
   {
-    return System::ScaleTicksToOverclock(
-      std::max(g_settings.cdrom_max_read_speedup_cycles, g_settings.cdrom_max_seek_speedup_cycles));
+    return std::max(g_settings.cdrom_max_read_speedup_cycles, g_settings.cdrom_max_seek_speedup_cycles);
   }
 
   const u32 sectors_per_track = GetSectorsPerTrack(s_state.current_lba);
@@ -1842,7 +1869,7 @@ TickCount CDROM::GetTicksForPause()
   // Subtract another 2 in data mode, because holding is based on subq, not data.
   const TickCount ticks_to_reach_target =
     (static_cast<TickCount>(sectors_per_track - (IsReading() ? 2 : 0)) * ticks_per_read) -
-    s_state.drive_event.GetTicksSinceLastExecution();
+    System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksSinceLastExecution());
 
   // Clamp to a minimum time of 4 sectors or so, because otherwise read speedup is going to break things...
   const TickCount min_ticks = (s_state.mode.double_speed ? 1000000 : 2000000);
@@ -1852,7 +1879,7 @@ TickCount CDROM::GetTicksForPause()
 TickCount CDROM::GetTicksForStop(bool motor_was_on, CDImage::LBA lba)
 {
   if (!motor_was_on)
-    return System::ScaleTicksToOverclock(7000);
+    return 7000;
 
   // Braking takes longer the faster the disc is spinning, and CLV discs spin slower towards the outside. The time is
   // fitted to the published single speed average at the start of the disc, and 279ms measured at 30:24 on hardware.
@@ -1870,7 +1897,7 @@ TickCount CDROM::GetTicksForStop(bool motor_was_on, CDImage::LBA lba)
     START_RADIUS / std::sqrt(START_RADIUS * START_RADIUS + RADIUS_SQUARED_PER_SECOND * seconds);
   const double ticks = (STOP_TICKS_CONSTANT + STOP_TICKS_PER_ANGULAR_VELOCITY * relative_angular_velocity) *
                        (s_state.mode.double_speed ? DOUBLE_SPEED_FACTOR : 1.0);
-  return System::ScaleTicksToOverclock(static_cast<TickCount>(ticks));
+  return static_cast<TickCount>(ticks);
 }
 
 TickCount CDROM::GetTicksForSpeedChange()
@@ -1878,7 +1905,7 @@ TickCount CDROM::GetTicksForSpeedChange()
   // Measured on hardware: 548-557ms for single to double, typically 820-850ms (654-1164ms) for double to single.
   static constexpr u32 ticks_single_to_double = static_cast<u32>(0.55 * static_cast<double>(System::MASTER_CLOCK));
   static constexpr u32 ticks_double_to_single = static_cast<u32>(0.83 * static_cast<double>(System::MASTER_CLOCK));
-  return System::ScaleTicksToOverclock(s_state.mode.double_speed ? ticks_single_to_double : ticks_double_to_single);
+  return s_state.mode.double_speed ? ticks_single_to_double : ticks_double_to_single;
 }
 
 TickCount CDROM::GetTicksForTOCRead()
@@ -1886,7 +1913,7 @@ TickCount CDROM::GetTicksForTOCRead()
   if (!HasMedia())
     return 0;
 
-  return System::GetTicksPerSecond() / 2u;
+  return System::MASTER_CLOCK / 2u;
 }
 
 CDImage::LBA CDROM::GetNextSectorToBeRead()
@@ -2042,7 +2069,7 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
         // The response is queued straight away, and only waits for the acknowledge.
         if (s_state.drive_state == DriveState::SpinningUp)
         {
-          QueueCommandSecondResponse(Command::GetID, GetTicksForIDRead());
+          QueueCommandSecondResponse(Command::GetID, System::ScaleAndClampTicksToOverclock(GetTicksForIDRead()));
         }
         else
         {
@@ -2077,7 +2104,7 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
       {
         SendACKAndStat();
         SetHoldPosition(0, 0);
-        QueueCommandSecondResponse(Command::ReadTOC, GetTicksForTOCRead());
+        QueueCommandSecondResponse(Command::ReadTOC, System::ScaleAndClampTicksToOverclock(GetTicksForTOCRead()));
       }
 
       EndCommand();
@@ -2118,11 +2145,12 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
           // The event was scheduled from idle, so the time since its last execution is the time since the first change.
           static constexpr TickCount MIN_TOGGLE_TICKS =
             static_cast<TickCount>(static_cast<double>(System::MASTER_CLOCK) * 0.95);
-          const TickCount elapsed_ticks = s_state.drive_event.GetTicksSinceLastExecution();
-          const TickCount change_ticks = std::max<TickCount>(
-            System::ScaleTicksToOverclock(MIN_TOGGLE_TICKS) - elapsed_ticks, GetTicksForSpeedChange());
+          const TickCount elapsed_ticks =
+            System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksSinceLastExecution());
+          const TickCount change_ticks =
+            std::max<TickCount>(MIN_TOGGLE_TICKS - elapsed_ticks, GetTicksForSpeedChange());
           DEV_LOG("Speed changed back after {} ticks, change completes in {} ticks", elapsed_ticks, change_ticks);
-          s_state.drive_event.Schedule(change_ticks);
+          s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(change_ticks));
         }
         else if (s_state.drive_state != DriveState::SeekingImplicit &&
                  s_state.drive_state != DriveState::ShellOpening && s_state.drive_state != DriveState::Stopping)
@@ -2135,32 +2163,34 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
             // target at the new speed. Verified on hardware, 0.16-0.29s extra for a 60 minute seek.
             static constexpr TickCount EXTRA_REVOLUTION_TICKS =
               static_cast<TickCount>(static_cast<double>(System::MASTER_CLOCK) * 0.16);
-            const TickCount remaining_ticks = s_state.drive_event.GetTicksUntilNextExecution();
-            const TickCount seek_ticks = (remaining_ticks < change_ticks) ?
-                                           change_ticks :
-                                           (remaining_ticks + System::ScaleTicksToOverclock(EXTRA_REVOLUTION_TICKS));
+            const TickCount remaining_ticks =
+              System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksUntilNextExecution());
+            const TickCount seek_ticks =
+              (remaining_ticks < change_ticks) ? change_ticks : (remaining_ticks + EXTRA_REVOLUTION_TICKS);
             DEV_LOG("Drive is seeking, speed change to {}-speed extends seek from {} to {} ticks",
                     s_state.mode.double_speed ? "double" : "single", remaining_ticks, seek_ticks);
-            s_state.drive_event.Schedule(seek_ticks);
+            s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(seek_ticks));
           }
           else if (s_state.drive_state != DriveState::Idle)
           {
             DEV_LOG("Drive is {}, delaying event by {} ticks for speed change to {}-speed",
                     s_drive_state_names[static_cast<u8>(s_state.drive_state)], change_ticks,
                     s_state.mode.double_speed ? "double" : "single");
-            s_state.drive_event.Delay(change_ticks);
+            // Clamp the total rather than the extension, so repeated changes can't overflow the remaining time.
+            s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(
+              System::UnscaleTicksToOverclock(s_state.drive_event.GetTicksUntilNextExecution()) + change_ticks));
 
             if (IsReadingOrPlaying())
             {
               WARNING_LOG("Speed change while reading/playing, reads will be temporarily delayed.");
-              s_state.drive_event.SetInterval(GetTicksForRead());
+              s_state.drive_event.SetInterval(System::ScaleAndClampTicksToOverclock(GetTicksForRead()));
             }
           }
           else
           {
             DEV_LOG("Drive is idle, speed change takes {} ticks", change_ticks);
             s_state.drive_state = DriveState::ChangingSpeedOrTOCRead;
-            s_state.drive_event.Schedule(change_ticks);
+            s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(change_ticks));
           }
         }
       }
@@ -2239,7 +2269,7 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
         s_state.command_second_response = Command::ReadT;
         s_state.async_command_parameter = session;
         s_state.drive_state = DriveState::ChangingSession;
-        s_state.drive_event.Schedule(GetTicksForTOCRead());
+        s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(GetTicksForTOCRead()));
       }
 
       EndCommand();
@@ -2406,7 +2436,7 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
       // Reset audio buffer here - control room cutscene audio repeats in Dino Crisis otherwise.
       ResetAudioDecoder();
 
-      QueueCommandSecondResponse(Command::Pause, pause_time);
+      QueueCommandSecondResponse(Command::Pause, System::ScaleAndClampTicksToOverclock(pause_time));
 
       EndCommand();
       return;
@@ -2416,7 +2446,8 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
     {
       DEV_COLOR_LOG(StrongOrange, "Stop");
 
-      const TickCount stop_time = GetTicksForStop(IsMotorOn(), s_state.current_lba);
+      const TickCount stop_time =
+        System::ScaleAndClampTicksToOverclock(GetTicksForStop(IsMotorOn(), s_state.current_lba));
       ClearAsyncInterrupt();
       ClearCommandSecondResponse();
 
@@ -3041,9 +3072,9 @@ void CDROM::BeginReading(bool after_seek)
     s_state.secondary_status.SetSeeking();
 
   s_state.drive_state = DriveState::Reading;
-  s_state.drive_event.SetInterval(ticks);
-  s_state.drive_event.Schedule(first_sector_ticks);
-  s_state.last_sector_read_ticks = ticks;
+  s_state.drive_event.SetInterval(System::ScaleAndClampTicksToOverclock(ticks));
+  s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(first_sector_ticks));
+  s_state.last_sector_read_ticks = s_state.drive_event.GetInterval();
 
   s_state.requested_lba = s_state.current_lba;
   s_state.seek_start_lba = 0;
@@ -3094,8 +3125,8 @@ void CDROM::BeginPlaying(u8 track, bool after_seek)
   // Read speedup depends on the drive state, so it has to be set first.
   s_state.drive_state = DriveState::Playing;
   const TickCount ticks = GetTicksForRead();
-  s_state.drive_event.SetInterval(ticks);
-  s_state.drive_event.Schedule(ticks + seek_ticks);
+  s_state.drive_event.SetInterval(System::ScaleAndClampTicksToOverclock(ticks));
+  s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(ticks + seek_ticks));
 
   s_state.requested_lba = s_state.current_lba;
   CDROMAsyncReader::QueueReadSector(s_state.requested_lba);
@@ -3124,7 +3155,8 @@ void CDROM::BeginSeeking(bool logical, bool read_after_seek, bool play_after_see
   // this with the seek target in case another read happened in the interim. Test case: Resident Evil 3.
   if (logical && !read_after_seek && s_state.current_subq_lba == (seek_lba - SUBQ_SECTOR_SKEW) &&
       s_state.seek_end_lba == seek_lba &&
-      (System::GetGlobalTickCounter() - s_state.subq_lba_update_tick) < static_cast<GlobalTicks>(GetTicksForRead()))
+      (System::GetGlobalTickCounter() - s_state.subq_lba_update_tick) <
+        static_cast<GlobalTicks>(System::ScaleAndClampTicksToOverclock(GetTicksForRead())))
   {
     DEV_COLOR_LOG(StrongCyan, "Completing seek instantly due to not passing target {}.",
                   LBAToMSFString(seek_lba - SUBQ_SECTOR_SKEW));
@@ -3148,7 +3180,7 @@ void CDROM::BeginSeeking(bool logical, bool read_after_seek, bool play_after_see
   s_state.last_sector_header_valid = false;
 
   s_state.drive_state = logical ? DriveState::SeekingLogical : DriveState::SeekingPhysical;
-  s_state.drive_event.SetIntervalAndSchedule(seek_time);
+  s_state.drive_event.SetIntervalAndSchedule(System::ScaleAndClampTicksToOverclock(seek_time));
 
   s_state.seek_start_lba = s_state.current_lba;
   s_state.seek_end_lba = seek_lba;
@@ -3216,10 +3248,11 @@ void CDROM::UpdateSubQPosition(bool update_logical)
     return;
   }
 
-  const u32 ticks_per_read = GetTicksForRead();
-  const u32 diff = static_cast<u32>((ticks - s_state.subq_lba_update_tick) + s_state.subq_lba_update_carry);
-  const u32 sector_diff = diff / ticks_per_read;
-  const u32 carry = diff % ticks_per_read;
+  const u32 ticks_per_read = System::ScaleAndClampTicksToOverclock(GetTicksForRead());
+  // 64-bit, because 2^32 ticks is only ~127 seconds at 100%, and the position can be held for longer than that.
+  const u64 diff = (ticks - s_state.subq_lba_update_tick) + s_state.subq_lba_update_carry;
+  const u64 sector_diff = diff / ticks_per_read;
+  const u32 carry = static_cast<u32>(diff % ticks_per_read);
   if (sector_diff > 0)
   {
     // hardware tests show that it holds much closer to the target sector in logical mode
@@ -3228,7 +3261,7 @@ void CDROM::UpdateSubQPosition(bool update_logical)
     const CDImage::LBA hold_position = s_state.current_lba + hold_offset;
     const CDImage::LBA tjump_position = (hold_position >= sectors_per_track) ? (hold_position - sectors_per_track) : 0;
     const CDImage::LBA old_offset = s_state.current_subq_lba - tjump_position;
-    const CDImage::LBA new_offset = (old_offset + sector_diff) % sectors_per_track;
+    const CDImage::LBA new_offset = (old_offset + static_cast<CDImage::LBA>(sector_diff)) % sectors_per_track;
     const CDImage::LBA new_subq_lba = tjump_position + new_offset;
 #if defined(_DEBUG) || defined(_DEVEL)
     DEV_LOG("{} sectors @ {} SPT, old pos {}, hold pos {}, tjump pos {}, new pos {}", sector_diff, sectors_per_track,
@@ -3560,7 +3593,7 @@ void CDROM::StartMotor()
 
   DEV_LOG("Starting motor");
   s_state.drive_state = DriveState::SpinningUp;
-  s_state.drive_event.Schedule(GetTicksForSpinUp());
+  s_state.drive_event.Schedule(System::ScaleAndClampTicksToOverclock(GetTicksForSpinUp()));
 }
 
 void CDROM::StopMotor()

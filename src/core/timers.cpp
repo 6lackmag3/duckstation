@@ -152,9 +152,16 @@ bool Timers::DoState(StateWrapper& sw)
   return !sw.HasError();
 }
 
+void Timers::SynchronizeSysClk()
+{
+  s_state.sysclk_event.InvokeEarlyNoReschedule();
+}
+
 void Timers::CPUClocksChanged()
 {
+  // The counters were brought up to date at the old clock speed, but the next interrupt is still in its ticks.
   s_state.sysclk_ticks_carry = 0;
+  UpdateSysClkEvent();
 }
 
 bool Timers::IsUsingExternalClock(u32 timer)
@@ -642,7 +649,10 @@ void Timers::UpdateCountingEnabled(u32 index, CounterState& cs)
 
 TickCount Timers::GetTicksUntilNextInterrupt()
 {
-  TickCount min_ticks = System::GetMaxSliceTicks();
+  // With no IRQ coming up soon, the event still runs every 1/10th of a second because we need to have something as the
+  // interval. This and the IRQ distances below are in base clock ticks, and are scaled to the CPU clock once at the
+  // end. Starting from an already-scaled value would scale it twice, overflowing TickCount at high overclocks.
+  TickCount min_ticks = System::MASTER_CLOCK / 10;
   for (u32 i = 0; i < NUM_TIMERS; i++)
   {
     const CounterState& cs = s_state.counters[i];

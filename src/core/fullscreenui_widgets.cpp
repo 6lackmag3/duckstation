@@ -118,8 +118,11 @@ static void AppendFooterTextItems(SmallStringBase& dest,
 static void BeginMenuButtonDrawSplit();
 static void EndMenuButtonDrawSplit();
 static void SetMenuButtonSplitLayer(int layer);
+static void DetailsPanelWrappedText(const TextStyle& style, std::string_view text, u32 max_lines);
 static void DrawMenuButtonFrameAt(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border);
-static void DrawMenuButtonFrameAtOnCurrentLayer(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border);
+static void DrawMenuButtonFrameAtOnCurrentLayer(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border,
+                                                bool gradient);
+static void DrawMenuButtonFill(const ImVec2& p_min, const ImVec2& p_max, u32 col);
 static void PostDrawMenuButtonFrame();
 static bool ShouldHighlightHoveredItem(bool held);
 
@@ -141,8 +144,6 @@ static void DrawLoadingScreen();
 
 static ImGuiID GetBackgroundProgressID(std::string_view str_id);
 
-static void UpdateTextStyles();
-
 static float GetPillIconWidth(float height);
 
 static void UpdateDragScroll();
@@ -159,17 +160,6 @@ static bool IsOnScreenKeyboardKeyEnabled(const OnScreenKeyboardKey& key);
 
 static void DrawDialogStack(size_t index);
 static bool IsTopDialog(const PopupDialog* dialog);
-
-static constexpr std::array s_theme_display_names = {
-  FSUI_NSTR("Automatic"),  FSUI_NSTR("Dark"),        FSUI_NSTR("Light"),       FSUI_NSTR("AMOLED"),
-  FSUI_NSTR("Cobalt Sky"), FSUI_NSTR("Grey Matter"), FSUI_NSTR("Green Giant"), FSUI_NSTR("Pinky Pals"),
-  FSUI_NSTR("Dark Ocean"), FSUI_NSTR("Dark Ruby"),   FSUI_NSTR("Purple Rain"), FSUI_NSTR("Midnight Amber"),
-};
-
-static constexpr std::array s_theme_names = {
-  "",           "Dark",      "Light",     "AMOLED",   "CobaltSky",  "GreyMatter",
-  "GreenGiant", "PinkyPals", "DarkOcean", "DarkRuby", "PurpleRain", "MidnightAmber",
-};
 
 // [0] = Mapping from Xbox button icons to PlayStation button icons.
 // [1] = Swapped south/east face buttons.
@@ -2577,12 +2567,12 @@ void FullscreenUI::PushResetLayout()
   ImGui::PushStyleVar(
     ImGuiStyleVar_ScrollStepSize,
     ImVec2(LayoutScale(LAYOUT_LARGE_FONT_SIZE), MenuButtonBounds::GetSingleLineHeight(LAYOUT_MENU_BUTTON_Y_PADDING)));
-  ImGui::PushStyleColor(ImGuiCol_Text, UIStyle.SecondaryTextColor);
+  ImGui::PushStyleColor(ImGuiCol_Text, UIStyle.BackgroundTextColor);
   ImGui::PushStyleColor(ImGuiCol_TextDisabled, UIStyle.DisabledColor);
-  ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.SecondaryColor);
+  ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.IsDarkTheme ? UIStyle.SecondaryColor : UIStyle.PopupBackgroundColor);
   ImGui::PushStyleColor(ImGuiCol_ButtonActive, DarkerColor(UIStyle.BackgroundHighlight, 1.2f));
   ImGui::PushStyleColor(ImGuiCol_ButtonHovered, UIStyle.BackgroundHighlight);
-  ImGui::PushStyleColor(ImGuiCol_Border, DarkerColor(UIStyle.BackgroundHighlight, 2.0f));
+  ImGui::PushStyleColor(ImGuiCol_Border, UIStyle.MenuFocusBorderColor);
   ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, UIStyle.BackgroundColor);
   ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, UIStyle.PrimaryColor);
   ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, UIStyle.PrimaryLightColor);
@@ -2802,8 +2792,8 @@ void FullscreenUI::EndFullscreenColumns()
   ImGui::PopStyleVar(3);
 }
 
-bool FullscreenUI::BeginFullscreenColumnWindow(float start, float end, const char* name, const ImVec4& background,
-                                               const ImVec2& padding)
+bool FullscreenUI::BeginFullscreenColumnWindow(float start, float end, const char* name, u32 background,
+                                               const ImVec2& padding, ImGuiWindowFlags flags)
 {
   start = LayoutScale(start);
   end = LayoutScale(end);
@@ -2823,7 +2813,8 @@ bool FullscreenUI::BeginFullscreenColumnWindow(float start, float end, const cha
 
   return ImGui::BeginChild(name, size,
                            ((padding.x != 0.0f || padding.y != 0.0f) ? ImGuiChildFlags_AlwaysUseWindowPadding : 0) |
-                             ImGuiChildFlags_NavFlattened | ImGuiChildFlags_NoNavCancel);
+                             ImGuiChildFlags_NavFlattened | ImGuiChildFlags_NoNavCancel,
+                           flags);
 }
 
 void FullscreenUI::EndFullscreenColumnWindow()
@@ -2834,9 +2825,8 @@ void FullscreenUI::EndFullscreenColumnWindow()
 }
 
 bool FullscreenUI::BeginFullscreenWindow(float left, float top, float width, float height, const char* name,
-                                         const ImVec4& background /* = HEX_TO_IMVEC4(0x212121, 0xFF) */,
-                                         float rounding /*= 0.0f*/, const ImVec2& padding /*= 0.0f*/,
-                                         ImGuiWindowFlags flags /*= 0*/)
+                                         u32 background /* = HEX_TO_COL32(0x212121, 0xFF) */, float rounding /*= 0.0f*/,
+                                         const ImVec2& padding /*= 0.0f*/, ImGuiWindowFlags flags /*= 0*/)
 {
   if (left < 0.0f)
     left = (LAYOUT_SCREEN_WIDTH - width) * -left;
@@ -2849,9 +2839,9 @@ bool FullscreenUI::BeginFullscreenWindow(float left, float top, float width, flo
 }
 
 bool FullscreenUI::BeginFullscreenWindow(const ImVec2& position, const ImVec2& size, const char* name,
-                                         const ImVec4& background /* = HEX_TO_IMVEC4(0x212121, 0xFF) */,
-                                         float rounding /*= 0.0f*/, const ImVec2& padding /*= 0.0f*/,
-                                         ImGuiWindowFlags flags /*= 0*/, bool blur /*= false*/)
+                                         u32 background /* = HEX_TO_COL32(0x212121, 0xFF) */, float rounding /*= 0.0f*/,
+                                         const ImVec2& padding /*= 0.0f*/, ImGuiWindowFlags flags /*= 0*/,
+                                         bool blur /*= false*/)
 {
   ImGui::SetNextWindowPos(position);
   ImGui::SetNextWindowSize(size);
@@ -2862,7 +2852,7 @@ bool FullscreenUI::BeginFullscreenWindow(const ImVec2& position, const ImVec2& s
   ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
 
   const bool actually_blur = (blur && UIStyle.BlurMenuBackground && CanBlurBackground());
-  const bool has_background = (background.w != 0.0f);
+  const bool has_background = ((background & IM_COL32_A_MASK) != 0);
   const bool res = ImGui::Begin(name, nullptr,
                                 ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize |
                                   ImGuiWindowFlags_NoBringToFrontOnFocus |
@@ -2875,9 +2865,9 @@ bool FullscreenUI::BeginFullscreenWindow(const ImVec2& position, const ImVec2& s
     const ImVec2 bg_max = position + size;
     if (BeginBlurBackground(dl, bg_min, bg_max))
     {
+      const ImVec4 color = ImGui::ColorConvertU32ToFloat4(background);
       dl->AddRectFilled(bg_min, bg_max,
-                        ImGui::GetColorU32(ImVec4(background.x * background.w, background.y * background.w,
-                                                  background.z * background.w, 1.0f)));
+                        ImGui::GetColorU32(ImVec4(color.x * color.w, color.y * color.w, color.z * color.w, 1.0f)));
       EndBlurBackground(dl);
     }
     else if (has_background)
@@ -3389,29 +3379,49 @@ void FullscreenUI::DrawMenuButtonFrame(const ImVec2& p_min, const ImVec2& p_max,
   }
 }
 
+void FullscreenUI::DrawMenuButtonBackground(u32 color)
+{
+  SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_BACKGROUND);
+  DrawMenuButtonFill(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), color);
+  SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_FOREGROUND);
+}
+
+void FullscreenUI::DrawMenuButtonFill(const ImVec2& p_min, const ImVec2& p_max, u32 col)
+{
+  const u32 top_col = LerpColor(col, IM_COL32_WHITE, UIStyle.MenuGradientLighten);
+  const u32 bottom_col = LerpColor(col, IM_COL32_BLACK, UIStyle.MenuGradientDarken);
+
+  ImDrawList* const dl = ImGui::GetWindowDrawList();
+  const int vtx_start = dl->VtxBuffer.Size;
+  dl->AddRectFilled(p_min, p_max, col, LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING));
+  ImGui::ShadeVertsLinearColorGradientKeepAlpha(dl, vtx_start, dl->VtxBuffer.Size, p_min, ImVec2(p_min.x, p_max.y),
+                                                top_col, bottom_col);
+}
+
 void FullscreenUI::DrawMenuButtonFrameAt(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border)
 {
   SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_HIGHLIGHT);
 
-  DrawMenuButtonFrameAtOnCurrentLayer(frame_min, frame_max, col, border);
+  DrawMenuButtonFrameAtOnCurrentLayer(frame_min, frame_max, col, border, true);
 
   SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_FOREGROUND);
 }
 
 void FullscreenUI::DrawMenuButtonFrameAtOnCurrentLayer(const ImVec2& frame_min, const ImVec2& frame_max, u32 col,
-                                                       bool border)
+                                                       bool border, bool gradient)
 {
   const float rounding = LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING);
+  if (gradient)
+    DrawMenuButtonFill(frame_min, frame_max, col);
+  else
+    ImGui::RenderFrame(frame_min, frame_max, col, false, rounding);
+
   if (border && UIStyle.MenuBorders)
   {
     const float t = std::min(std::abs(static_cast<float>(std::sin(ImGui::GetTime() * 0.75)) * 0.75f), 0.7f) + 0.3f;
     ImGui::PushStyleColor(ImGuiCol_Border, ImGui::GetColorU32(ImGuiCol_Border, t));
-    ImGui::RenderFrame(frame_min, frame_max, col, true, rounding);
+    ImGui::RenderFrameBorder(frame_min, frame_max, rounding);
     ImGui::PopStyleColor();
-  }
-  else
-  {
-    ImGui::RenderFrame(frame_min, frame_max, col, false, rounding);
   }
 }
 
@@ -3945,6 +3955,184 @@ float FullscreenUI::DrawPill(ImDrawList* dl, const ImVec2& pos, float height, st
   dl->AddRectFilled(pos, pos_max, bg_color, (rounding < 0.0f) ? (height * 0.5f) : rounding);
   RenderText(dl, pos + (size - MeasureText(style, text)) * 0.5f, style, text);
   return size.x;
+}
+
+void FullscreenUI::BeginSegmentedList()
+{
+  BeginScrollFade();
+  BeginMenuButtons(0, 0.0f, LAYOUT_MENU_BUTTON_X_PADDING, LAYOUT_MENU_BUTTON_Y_PADDING, 0.0f,
+                   LAYOUT_SEGMENTED_LIST_SPACING);
+}
+
+void FullscreenUI::EndSegmentedList()
+{
+  EndMenuButtons();
+  EndScrollFade();
+}
+
+bool FullscreenUI::SegmentedListItem(std::string_view str_id, float height, ImRect* item_bb, bool* visible,
+                                     bool* hovered)
+{
+  const bool pressed = MenuButtonFrame(str_id, height, true, item_bb, visible, hovered);
+  if (!*visible)
+    return pressed;
+
+  DrawMenuButtonBackground(
+    ImGui::GetColorU32(ModAlpha(UIStyle.SurfaceRaisedColor, LAYOUT_SEGMENTED_LIST_BACKGROUND_ALPHA)));
+
+  if (GImGui->NavJustMovedToId == ImGui::GetItemID())
+  {
+    const ImVec2 fade_margin = ImVec2(0.0f, LayoutScale(LAYOUT_SCROLL_FADE_HEIGHT));
+    ImGui::ScrollToRect(ImGui::GetCurrentWindow(),
+                        ImRect(ImGui::GetItemRectMin() - fade_margin, ImGui::GetItemRectMax() + fade_margin),
+                        ImGuiScrollFlags_KeepVisibleEdgeY);
+  }
+
+  return pressed;
+}
+
+void FullscreenUI::DrawProgressBar(ImDrawList* dl, const ImRect& rect, float frac, u32 bg_color, u32 fill_color,
+                                   float rounding)
+{
+  dl->AddRectFilled(rect.Min, rect.Max, bg_color, rounding);
+
+  frac = std::clamp(frac, 0.0f, 1.0f);
+  if (frac > 0.0f)
+    dl->AddRectFilled(rect.Min, ImVec2(rect.Min.x + rect.GetWidth() * frac, rect.Max.y), fill_color, rounding);
+}
+
+void FullscreenUI::DrawAchievementProgressRing(ImDrawList* dl, const ImRect& rect, u32 unlocked, u32 unlocked_hardcore,
+                                               u32 total)
+{
+  // same colours as the game list in the Qt interface
+  static constexpr u32 UNLOCKED_COLOR = IM_COL32(248, 183, 5, 255);
+  static constexpr u32 HARDCORE_COLOR = IM_COL32(44, 151, 250, 255);
+  static constexpr u32 TICK_COLOR = IM_COL32(0, 0, 0, 170);
+  static constexpr u32 NUM_DASHES = 10;
+
+  const ImVec2 center = rect.GetCenter();
+  const float outer_radius = std::min(rect.GetWidth(), rect.GetHeight()) * 0.5f;
+  const float thickness = LayoutScale(2.5f);
+  const float radius = outer_radius - thickness * 0.5f;
+  const u32 track_color = ImGui::GetColorU32(ModAlpha(UIStyle.BackgroundTextColor, 0.25f));
+  const auto draw_arc = [&dl, &center, &radius](float start, float end, u32 color, float arc_thickness) {
+    if (end <= start)
+      return;
+
+    dl->PathArcTo(center, radius, (start * 2.0f - 0.5f) * IM_PI, (end * 2.0f - 0.5f) * IM_PI);
+    dl->PathStroke(color, arc_thickness);
+  };
+
+  if (total == 0)
+  {
+    const float dash_thickness = LayoutScale(1.5f);
+    for (u32 i = 0; i < NUM_DASHES; i++)
+    {
+      const float start = static_cast<float>(i) / static_cast<float>(NUM_DASHES);
+      draw_arc(start, start + 0.55f / static_cast<float>(NUM_DASHES), track_color, dash_thickness);
+    }
+    return;
+  }
+
+  const u32 total_unlocked = std::min(std::max(unlocked, unlocked_hardcore), total);
+  if (total_unlocked == total)
+  {
+    dl->AddCircleFilled(center, outer_radius, ImGui::GetColorU32(UNLOCKED_COLOR));
+    dl->PathLineTo(center + ImVec2(outer_radius * -0.45f, 0.0f));
+    dl->PathLineTo(center + ImVec2(outer_radius * -0.1f, outer_radius * 0.35f));
+    dl->PathLineTo(center + ImVec2(outer_radius * 0.45f, outer_radius * -0.35f));
+    dl->PathStroke(ImGui::GetColorU32(TICK_COLOR), LayoutScale(2.0f));
+    return;
+  }
+
+  const float hardcore_frac = static_cast<float>(std::min(unlocked_hardcore, total)) / static_cast<float>(total);
+  const float unlocked_frac = static_cast<float>(total_unlocked) / static_cast<float>(total);
+  dl->AddCircle(center, radius, track_color, 0, thickness);
+  draw_arc(0.0f, hardcore_frac, ImGui::GetColorU32(HARDCORE_COLOR), thickness);
+  draw_arc(hardcore_frac, unlocked_frac, ImGui::GetColorU32(UNLOCKED_COLOR), thickness);
+}
+
+void FullscreenUI::DetailsPanelLine(InlineRun& run, float height)
+{
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  const ImVec2 pos = window->DC.CursorPos;
+  ImGui::ItemSize(ImVec2(0.0f, height));
+  if (!window->SkipItems)
+    run.Draw(window->DrawList, ImRect(pos, ImVec2(window->WorkRect.Max.x, pos.y + height)));
+}
+
+void FullscreenUI::DetailsPanelTitle(std::string_view text, u32 max_lines /* = 1 */)
+{
+  DetailsPanelWrappedText(UIStyle.HeadingText.WithWeight(UIStyle.ExtraBoldFontWeight), text, max_lines);
+}
+
+void FullscreenUI::DetailsPanelText(std::string_view text, u32 max_lines)
+{
+  DetailsPanelWrappedText(UIStyle.SmallMutedText, text, max_lines);
+}
+
+void FullscreenUI::DetailsPanelWrappedText(const TextStyle& style, std::string_view text, u32 max_lines)
+{
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  const ImVec2 pos = window->DC.CursorPos;
+  const float wrap_width = window->WorkRect.Max.x - pos.x;
+  const float height = std::min(
+    UIStyle.Font->CalcTextSizeA(style.font_size, style.font_weight, FLT_MAX, wrap_width, IMSTR_START_END(text)).y,
+    style.font_size * static_cast<float>(max_lines));
+  ImGui::ItemSize(ImVec2(0.0f, height));
+  if (window->SkipItems)
+    return;
+
+  const ImRect bb(pos, ImVec2(window->WorkRect.Max.x, pos.y + height));
+  RenderShadowedTextClipped(window->DrawList, UIStyle.Font, style.font_size, style.font_weight, bb.Min, bb.Max,
+                            ImGui::GetColorU32(style.color), text, nullptr, ImVec2(0.0f, 0.0f), wrap_width, &bb);
+}
+
+float FullscreenUI::GetDetailsPanelStatsHeight()
+{
+  return UIStyle.TitleText.font_size + LayoutScale(LAYOUT_DETAILS_PANEL_STAT_SPACING) +
+         UIStyle.SmallMutedText.font_size;
+}
+
+void FullscreenUI::DetailsPanelStats(std::span<const std::pair<std::string_view, std::string_view>> stats)
+{
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  const ImVec2 pos = window->DC.CursorPos;
+  const float height = GetDetailsPanelStatsHeight();
+  ImGui::ItemSize(ImVec2(0.0f, height));
+  if (window->SkipItems)
+    return;
+
+  const float column_width = ImFloor((window->WorkRect.Max.x - pos.x) / static_cast<float>(stats.size()));
+  const float label_y = pos.y + height - UIStyle.SmallMutedText.font_size;
+  float x = pos.x;
+  for (const auto& [value, label] : stats)
+  {
+    const float max_x = x + column_width - LayoutScale(8.0f);
+    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, pos.y), ImVec2(max_x, label_y), UIStyle.TitleText, value);
+    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, label_y), ImVec2(max_x, pos.y + height),
+                               UIStyle.SmallMutedText, label);
+    x += column_width;
+  }
+}
+
+void FullscreenUI::DetailsPanelProperty(std::string_view label, std::string_view value,
+                                        GPUTexture* image /* = nullptr */, const ImVec2& image_size /* = ImVec2() */)
+{
+  InlineRun run(LayoutScale(10.0f));
+  run.Text(UIStyle.SmallMutedText, label, InlineRun::Shrink);
+  run.Fill();
+  run.Text(UIStyle.SmallMutedText, value, InlineRun::Shrink);
+  const u32 image_item = image ? run.Space(image_size.x, image_size.y) : 0;
+  DetailsPanelLine(run, UIStyle.SmallMutedText.font_size);
+
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  if (image && !window->SkipItems)
+  {
+    const ImRect& image_bb = run.GetItemRect(image_item);
+    window->DrawList->AddImage(image, image_bb.Min, image_bb.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f),
+                               ImGui::GetColorU32(UIStyle.MutedTextColor | ~IM_COL32_A_MASK));
+  }
 }
 
 ImVec2 FullscreenUI::RenderOutlinedText(ImDrawList* draw_list, ImFont* font, float size, float weight,
@@ -4602,7 +4790,7 @@ bool FullscreenUI::FloatingButton(std::string_view text, float x, float y, float
     if (hovered)
     {
       const ImU32 col = ImGui::GetColorU32(held ? ImGuiCol_ButtonActive : ImGuiCol_ButtonHovered);
-      DrawMenuButtonFrameAtOnCurrentLayer(bb.Min, bb.Max, col, true);
+      DrawMenuButtonFrameAtOnCurrentLayer(bb.Min, bb.Max, col, true, true);
     }
   }
   else
@@ -4670,7 +4858,7 @@ bool FullscreenUI::ToggleButton(std::string_view title, std::string_view summary
   }
   else
   {
-    col_bg = ImGui::GetColorU32(ImLerp(HEX_TO_IMVEC4(0x8C8C8C, 0xff), UIStyle.SecondaryStrongColor, t));
+    col_bg = ImGui::GetColorU32(LerpColor(HEX_TO_COL32(0x8C8C8C, 0xff), UIStyle.SecondaryStrongColor, t));
     col_knob = IM_COL32(255, 255, 255, 255);
   }
 
@@ -4740,11 +4928,11 @@ bool FullscreenUI::ThreeWayToggleButton(std::string_view title, std::string_view
   if (!enabled)
     col_bg = IM_COL32(0x75, 0x75, 0x75, 0xff);
   else if (hovered)
-    col_bg = ImGui::GetColorU32(ImLerp(v->has_value() ? HEX_TO_IMVEC4(0xf05100, 0xff) : HEX_TO_IMVEC4(0x9e9e9e, 0xff),
-                                       UIStyle.SecondaryStrongColor, color_t));
+    col_bg = ImGui::GetColorU32(LerpColor(v->has_value() ? HEX_TO_COL32(0xf05100, 0xff) : HEX_TO_COL32(0x9e9e9e, 0xff),
+                                          UIStyle.SecondaryStrongColor, color_t));
   else
-    col_bg = ImGui::GetColorU32(ImLerp(v->has_value() ? HEX_TO_IMVEC4(0xc45100, 0xff) : HEX_TO_IMVEC4(0x757575, 0xff),
-                                       UIStyle.SecondaryStrongColor, color_t));
+    col_bg = ImGui::GetColorU32(LerpColor(v->has_value() ? HEX_TO_COL32(0xc45100, 0xff) : HEX_TO_COL32(0x757575, 0xff),
+                                          UIStyle.SecondaryStrongColor, color_t));
 
   const float toggle_radius = toggle_size.y * 0.5f;
   const float toggle_y_offset = ImFloor((bb.value_bb.GetHeight() - toggle_size.y) * 0.5f);
@@ -5206,7 +5394,7 @@ bool FullscreenUI::PillButton(ImGuiID id, std::string_view label, float height, 
   *hovered = (*hovered && ShouldHighlightHoveredItem(held));
   if (*hovered && !(bg_color >> IM_COL32_A_SHIFT))
   {
-    const ImVec4 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
+    const u32 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
     bg_color = ImGui::GetColorU32(held ? DarkerColor(hovered_bg, 1.2f) : hovered_bg);
   }
 
@@ -5287,7 +5475,7 @@ void FullscreenUI::EndSegmentedControl()
   window->DrawList->ChannelsMerge();
 }
 
-bool FullscreenUI::BeginPageHeader(const char* name, const ImVec4& background, bool blur,
+bool FullscreenUI::BeginPageHeader(const char* name, u32 background, bool blur,
                                    float height /* = LAYOUT_PAGE_HEADER_HEIGHT */)
 {
   const ImVec2 size = ImVec2(ImGui::GetIO().DisplaySize.x, LayoutScale(height));
@@ -5327,8 +5515,8 @@ bool FullscreenUI::PageHeaderBackButton()
   bool hovered, held;
   const bool pressed =
     ImGui::ButtonBehavior(bb, id, &hovered, &held, ImGuiButtonFlags_NoFocus | ImGuiButtonFlags_NoNavFocus);
-  const ImVec4 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
-  const ImVec4 bg = held ? DarkerColor(hovered_bg, 1.2f) : (hovered ? hovered_bg : UIStyle.SurfaceRaisedColor);
+  const u32 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
+  const u32 bg = held ? DarkerColor(hovered_bg, 1.2f) : (hovered ? hovered_bg : UIStyle.SurfaceRaisedColor);
   ImDrawList* const dl = window->DrawList;
   dl->AddCircleFilled(bb.GetCenter(), size * 0.5f, ImGui::GetColorU32(bg), 32);
   RenderShadowedTextClipped(dl, bb.Min, bb.Max, UIStyle.TitleText, ICON_FA_CHEVRON_LEFT, ImVec2(0.5f, 0.5f));
@@ -5494,7 +5682,9 @@ bool FullscreenUI::FloatingNavBarIcon(std::string_view title, ImTextureID image,
       if (is_active)
       {
         if (hovered && !held)
-          col = ImGui::GetColorU32(DarkerColor(UIStyle.SecondaryColor, 1.2f));
+          col = ImGui::GetColorU32(UIStyle.IsDarkTheme ?
+                                     DarkerColor(UIStyle.SecondaryColor, 1.2f) :
+                                     LerpColor(UIStyle.SecondaryColor, UIStyle.PopupBackgroundColor, 0.25f));
         else
           col = ImGui::GetColorU32(UIStyle.SecondaryColor);
       }
@@ -5534,8 +5724,8 @@ bool FullscreenUI::FloatingNavBarIcon(std::string_view title, ImTextureID image,
   return pressed;
 }
 
-bool FullscreenUI::BeginHorizontalMenu(const char* name, const ImVec2& position, const ImVec2& size,
-                                       const ImVec4& bg_color, u32 num_items)
+bool FullscreenUI::BeginHorizontalMenu(const char* name, const ImVec2& position, const ImVec2& size, u32 bg_color,
+                                       u32 num_items)
 {
   const float item_padding = LayoutScale(LAYOUT_HORIZONTAL_MENU_PADDING);
   const float item_width = LayoutScale(LAYOUT_HORIZONTAL_MENU_ITEM_WIDTH);
@@ -5636,7 +5826,7 @@ bool FullscreenUI::HorizontalMenuItem(GPUTexture* icon, std::string_view title, 
 }
 
 bool FullscreenUI::BeginSplitWindow(const ImVec2& position, const ImVec2& size, const char* name,
-                                    const ImVec4& background /*= UIStyle.BackgroundColor*/, float rounding /*= 0.0f*/,
+                                    u32 background /*= UIStyle.BackgroundColor*/, float rounding /*= 0.0f*/,
                                     const ImVec2& padding /*= ImVec2()*/, ImGuiWindowFlags flags /*= 0*/)
 {
   const bool ret = BeginFullscreenWindow(position, size, name, background, rounding, padding, flags);
@@ -5881,7 +6071,7 @@ bool FullscreenUI::InputTextWithIcon(const char* str_id, std::string_view icon, 
   ImDrawList* const dl = win->DrawList;
   const bool is_active = (GImGui->NavId == win->GetID(str_id));
   const u32 color = ImGui::GetColorU32(style.Colors[is_active ? ImGuiCol_ButtonHovered : ImGuiCol_Button]);
-  DrawMenuButtonFrameAtOnCurrentLayer(box_min, box_max, color, is_active);
+  DrawMenuButtonFrameAtOnCurrentLayer(box_min, box_max, color, is_active, false);
 
   dl->AddText(UIStyle.Font, font_size, font_weight, box_min + style.FramePadding, ImGui::GetColorU32(ImGuiCol_Text),
               IMSTR_START_END(icon));
@@ -7868,7 +8058,7 @@ void FullscreenUI::DrawLoadingScreen(ImDrawList* dl, std::string_view image, std
   const float title_font_weight = UIStyle.BoldFontWeight;
   const ImVec2 title_size =
     UIStyle.Font->CalcTextSizeA(title_font_size, title_font_weight, FLT_MAX, content_width, IMSTR_START_END(title));
-  const u32 title_color = ImGui::GetColorU32(UIStyle.PrimaryTextColor);
+  const u32 title_color = ImGui::GetColorU32(UIStyle.BackgroundTextColor);
 
   const float caption_font_size = UIStyle.MediumLargeFontSize;
   const float caption_font_weight = UIStyle.NormalFontWeight;
@@ -7876,11 +8066,11 @@ void FullscreenUI::DrawLoadingScreen(ImDrawList* dl, std::string_view image, std
                                 ImVec2() :
                                 UIStyle.Font->CalcTextSizeA(caption_font_size, caption_font_weight, FLT_MAX,
                                                             content_width, IMSTR_START_END(caption));
-  const u32 caption_color = ImGui::GetColorU32(DarkerColor(UIStyle.PrimaryTextColor));
+  const u32 caption_color = ImGui::GetColorU32(DarkerColor(UIStyle.BackgroundTextColor));
 
   const float estimate_font_size = UIStyle.MediumFontSize;
   const float estimate_font_weight = UIStyle.NormalFontWeight;
-  const u32 estimate_color = ImGui::GetColorU32(DarkerColor(DarkerColor(UIStyle.PrimaryTextColor)));
+  const u32 estimate_color = ImGui::GetColorU32(DarkerColor(DarkerColor(UIStyle.BackgroundTextColor)));
   SmallString estimate;
   ImVec2 estimate_size;
   if (has_progress)
@@ -9162,7 +9352,7 @@ void FullscreenUI::DrawOnScreenKeyboard()
       const bool selected =
         (state.selected_row == static_cast<s32>(row_index) && state.selected_column == static_cast<s32>(column_index));
 
-      const ImVec4 background =
+      const u32 background =
         enabled ? (selected ? DarkerColor(UIStyle.SecondaryStrongColor, activating ? 0.8f : 1.0f) :
                               (highlighted ? UIStyle.PrimaryLightColor : UIStyle.PopupFrameBackgroundColor)) :
                   DarkerColor(UIStyle.PopupBackgroundColor, 1.5f);
@@ -9181,8 +9371,9 @@ void FullscreenUI::DrawOnScreenKeyboard()
 
       RenderShadowedTextClipped(
         dl, UIStyle.Font, UIStyle.LargeFontSize, UIStyle.BoldFontWeight, bb.Min, bb.Max,
-        ImGui::GetColorU32(MulAlpha(enabled ? UIStyle.BackgroundTextColor : UIStyle.DisabledColor, alpha)), label,
-        nullptr, center_text);
+        ImGui::GetColorU32(MulAlpha(
+          enabled ? (selected ? UIStyle.AccentTextColor : UIStyle.BackgroundTextColor) : UIStyle.DisabledColor, alpha)),
+        label, nullptr, center_text);
       key_x = bb.Max.x + key_spacing;
     }
   }
@@ -9207,333 +9398,4 @@ void FullscreenUI::FinishOnScreenKeyboard()
     std::make_pair(ICON_PF_LEFT_SHOULDER_LB ICON_PF_RIGHT_SHOULDER_RB, FSUI_VSTR("Move Cursor")),
     std::make_pair(ICON_PF_BUTTON_Y, FSUI_VSTR("Toggle Case")), std::make_pair(ICON_PF_BUTTON_X, FSUI_VSTR("Delete")),
     std::make_pair(ICON_PF_BUTTON_A, FSUI_VSTR("Select")), std::make_pair(ICON_PF_BUTTON_B, FSUI_VSTR("Cancel"))});
-}
-
-std::span<const char* const> FullscreenUI::GetThemeNames()
-{
-  return s_theme_names;
-}
-
-std::span<const char* const> FullscreenUI::GetThemeDisplayNames()
-{
-  return s_theme_display_names;
-}
-
-std::vector<std::string_view> FullscreenUI::GetLocalizedThemeDisplayNames()
-{
-  std::vector<std::string_view> ret;
-  ret.reserve(std::size(s_theme_display_names));
-  for (const char* name : s_theme_display_names)
-    ret.push_back(TRANSLATE_SV("FullscreenUI", name));
-  return ret;
-}
-
-void FullscreenUI::UpdateTheme()
-{
-  TinyString theme = Core::GetBaseTinyStringSettingValue(Settings::UI_SECTION_NAME, "FullscreenUITheme",
-                                                         Host::GetDefaultFullscreenUITheme());
-  if (theme.empty())
-    theme = Host::GetDefaultFullscreenUITheme();
-
-  if (theme == "AMOLED")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xf0f0f0, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x0c0c0c, 0xff);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x212121, 0xf2);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x313131, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x313131, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x0a0a0a, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xb5b5b5, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x969696, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x191919, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x474747, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x282828, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-  else if (theme == "CobaltSky")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x2b3760, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xf0f0f0, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x3b54ac, 0xff);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x2b3760, 0xf2);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x3b54ac, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x3b54ac, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x202e5a, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xb5b5b5, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x969696, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x245dda, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x3a3d7b, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x2d4183, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-  else if (theme == "GreyMatter")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x353944, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xf0f0f0, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x484d57, 0xff);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x313131, 0xf2);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x212121, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x484d57, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x292d35, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xb5b5b5, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x969696, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x191919, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x2a2e36, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x282828, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-  else if (theme == "PinkyPals")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xd692a9, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xe05885, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xdc6c68, 0xff);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0xe05885, 0xf2);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xeba0b9, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xdc6c68, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0xffaec9, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xe05885, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0xeba0b9, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x4b4b4b, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0xeba0b9, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0xe05885, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0xe05885, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xab5451, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xd86a66, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 0);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = false;
-  }
-  else if (theme == "GreenGiant")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xB0C400, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xf0f0f0, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x876433, 0xff);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x795A2D, 0xf2);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xB0C400, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x876433, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0xD5DE2E, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x795A2D, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x523213, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x878269, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x523213, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x523213, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x523213, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xD5DE2E, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 0);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = false;
-  }
-  else if (theme == "DarkOcean")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x1b1b1b, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xf0f0f0, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x2a4e8f, 0xff);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x313131, 0xf2);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x212121, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x2a4e8f, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x121212, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x315ba6, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x121212, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x3462b3, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x447de6, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x2a2e36, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x282828, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-  else if (theme == "DarkRuby")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x1b1b1b, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xf0f0f0, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xab2720, 0xff);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x313131, 0xf2);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x212121, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xab2720, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x121212, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xb52922, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0xcf2f27, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0xdc143c, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x2a2e36, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x282828, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-  else if (theme == "PurpleRain")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x341d56, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xa78936, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xa78936, 0xff);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x341d56, 0xf2);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x532f8a, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xa78936, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x49297a, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x653aab, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x462876, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x523a74, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x8d65ca, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xab5451, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x8e65cb, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-  else if (theme == "Light")
-  {
-    // light
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xc8c8c8, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xe1e2e1, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xe1e2e1, 0xc0);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xd8d8d8, 0xf2);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0xc8c8c8, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xf1f2f1, 0xc0);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x2a3e78, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x235cd9, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x1d2953, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x444444, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x8e8e8e, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x2a3e78, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x464db1, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xc0cfff, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xf1f1f1, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 0);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = false;
-  }
-  else if (theme == "MidnightAmber")
-  {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x212121, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xeef1f7, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0x2a3452, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x27314e, 0xff);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x111829, 0xf2);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x141b2d, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x27314e, 0xff);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x10172a, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x2a3452, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x05080f, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xeef1f7, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x6f7891, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0xffd27a, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xeef1f7, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x141b2d, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0xf2b33d, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x1c2540, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xeef1f7, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x141b2d, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xeef1f7, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-  else
-  {
-    // dark
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x212121, 0xff);
-    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xaaaaaa, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x4b4b4b, 0xc0);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x212121, 0xf2);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x313131, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x4b4b4b, 0xf2);
-    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x2e2e2e, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x484848, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0xaaaaaa, 0xff);
-    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x90caf9, 0xff);
-    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x0d47a1, 0xff);
-    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x63a4ff, 0xff);
-    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x002171, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x282828, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
-    UIStyle.BlurBackgroundWeight = 0.25f;
-    UIStyle.IsDarkTheme = true;
-  }
-
-  // Semantic colours, derived so every theme gets them.
-  UIStyle.SurfaceColor = UIStyle.BackgroundColor;
-  // DarkerColor() inverts the factor for light themes, so this is x1.4 for dark and x0.92 for light
-  UIStyle.SurfaceRaisedColor = DarkerColor(UIStyle.BackgroundColor, UIStyle.IsDarkTheme ? 1.4f : (1.0f / 0.92f));
-  UIStyle.BorderColor = ModAlpha(UIStyle.BackgroundLineColor, 0.15f);
-  UIStyle.MutedTextColor = ModAlpha(UIStyle.BackgroundTextColor, 0.6f);
-  UIStyle.AccentColor = UIStyle.SecondaryStrongColor;
-  UIStyle.AccentTextColor = UIStyle.SecondaryTextColor;
-  if (theme == "MidnightAmber")
-    UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x1a1305, 0xff);
-
-  UpdateTextStyles();
 }

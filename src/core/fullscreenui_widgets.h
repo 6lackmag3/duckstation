@@ -40,9 +40,7 @@ enum class OSDMessageType : u8;
 
 namespace FullscreenUI {
 
-#define HEX_TO_IMVEC4(hex, alpha)                                                                                      \
-  ImVec4(static_cast<float>((hex >> 16) & 0xFFu) / 255.0f, static_cast<float>((hex >> 8) & 0xFFu) / 255.0f,            \
-         static_cast<float>(hex & 0xFFu) / 255.0f, static_cast<float>(alpha) / 255.0f)
+#define HEX_TO_COL32(hex, alpha) IM_COL32(((hex) >> 16) & 0xFFu, ((hex) >> 8) & 0xFFu, (hex) & 0xFFu, (alpha))
 
 // end_ptr() for string_view
 #define IMSTR_START_END(sv) (sv).data(), (sv).data() + (sv).length()
@@ -79,6 +77,9 @@ inline constexpr float LAYOUT_LARGE_POPUP_ROUNDING = 40.0f;
 inline constexpr float LAYOUT_WIDGET_FRAME_ROUNDING = 20.0f;
 inline constexpr float LAYOUT_FRAME_BORDER_SIZE = 1.0f;
 inline constexpr float LAYOUT_PAGE_HEADER_HEIGHT = 52.0f;
+inline constexpr float LAYOUT_SEGMENTED_LIST_SPACING = 6.0f;
+inline constexpr float LAYOUT_SEGMENTED_LIST_BACKGROUND_ALPHA = 0.85f;
+inline constexpr float LAYOUT_DETAILS_PANEL_STAT_SPACING = 4.0f;
 inline constexpr float LAYOUT_PAGE_X_PADDING = 10.0f;
 inline constexpr ImVec2 LAYOUT_CENTER_ALIGN_TEXT = ImVec2(0.5f, 0.0f);
 
@@ -88,9 +89,9 @@ struct TextStyle
 {
   float font_size;
   float font_weight;
-  ImVec4 color;
+  u32 color;
 
-  ALWAYS_INLINE TextStyle WithColor(const ImVec4& new_color) const { return {font_size, font_weight, new_color}; }
+  ALWAYS_INLINE TextStyle WithColor(u32 new_color) const { return {font_size, font_weight, new_color}; }
   ALWAYS_INLINE TextStyle WithSize(float new_size) const { return {new_size, font_weight, color}; }
   ALWAYS_INLINE TextStyle WithWeight(float new_weight) const { return {font_size, new_weight, color}; }
   ALWAYS_INLINE TextStyle WithSizeAndWeight(float new_size, float new_weight) const
@@ -99,37 +100,40 @@ struct TextStyle
   }
 };
 
-struct ALIGN_TO_CACHE_LINE UIStyles
+/// Colours that every theme has to set.
+struct ThemeColors
 {
-  ImVec4 BackgroundColor;
-  ImVec4 BackgroundTextColor;
-  ImVec4 BackgroundLineColor;
-  ImVec4 BackgroundHighlight;
-  ImVec4 PopupBackgroundColor;
-  ImVec4 PopupFrameBackgroundColor;
-  ImVec4 PopupHighlight;
-  ImVec4 DisabledColor;
-  ImVec4 PrimaryColor;
-  ImVec4 PrimaryLightColor;
-  ImVec4 PrimaryDarkColor;
-  ImVec4 PrimaryTextColor;
-  ImVec4 TextHighlightColor;
-  ImVec4 PrimaryLineColor;
-  ImVec4 SecondaryColor;
-  ImVec4 SecondaryWeakColor; // Not currently used.
-  ImVec4 SecondaryStrongColor;
-  ImVec4 SecondaryTextColor;
-  ImVec4 ToastBackgroundColor;
-  ImVec4 ToastTextColor;
+  u32 BackgroundColor;
+  u32 BackgroundTextColor;
+  u32 BackgroundLineColor;
+  u32 BackgroundHighlight;
+  u32 MenuFocusBorderColor;
+  u32 BackgroundShaderTint;
+  u32 PopupBackgroundColor;
+  u32 PopupFrameBackgroundColor;
+  u32 PopupHighlight;
+  u32 DisabledColor;
+  u32 PrimaryColor;
+  u32 PrimaryLightColor;
+  u32 PrimaryDarkColor;
+  u32 PrimaryTextColor;
+  u32 SecondaryColor;
+  u32 SecondaryStrongColor;
+  u32 SecondaryTextColor;
+  u32 ToastBackgroundColor;
+  u32 ToastTextColor;
 
-  // Semantic colours, derived from the theme colours above.
-  ImVec4 SurfaceColor;
-  ImVec4 SurfaceRaisedColor;
-  ImVec4 BorderColor;
-  ImVec4 MutedTextColor;
-  ImVec4 AccentColor;
-  ImVec4 AccentTextColor;
+  // Semantic colours.
+  u32 SurfaceColor;
+  u32 SurfaceRaisedColor;
+  u32 BorderColor;
+  u32 MutedTextColor;
+  u32 AccentColor;
+  u32 AccentTextColor;
+};
 
+struct ALIGN_TO_CACHE_LINE UIStyles : ThemeColors
+{
   ImFont* Font;
 
   u32 ShadowColor;
@@ -142,7 +146,8 @@ struct ALIGN_TO_CACHE_LINE UIStyles
   float MediumFontSize;
   float MediumLargeFontSize;
   float MediumSmallFontSize;
-  float BlurBackgroundWeight;
+  float MenuGradientLighten; // top of menu item backgrounds, 0 for solid
+  float MenuGradientDarken;  // bottom of menu item backgrounds, 0 for solid
 
   // Text presets, updated with the layout scale and the theme.
   TextStyle HeadingText;    // large bold, page titles
@@ -152,6 +157,7 @@ struct ALIGN_TO_CACHE_LINE UIStyles
   TextStyle SmallBoldText;  // medium-small bold
   TextStyle SmallMutedText; // medium-small, muted colour
 
+  static constexpr float BlurBackgroundWeight = 0.25f;
   static constexpr float NormalFontWeight = 0.0f;
   static constexpr float BoldFontWeight = 500.0f;
   static constexpr float ExtraBoldFontWeight = 800.0f;
@@ -238,7 +244,7 @@ ALWAYS_INLINE ImVec4 ModAlpha(const ImVec4& v, float a)
 }
 ALWAYS_INLINE u32 ModAlpha(u32 col32, float a)
 {
-  return (col32 & ~IM_COL32_A_MASK) | (static_cast<u32>(a * 255.0f) << IM_COL32_A_SHIFT);
+  return (col32 & ~IM_COL32_A_MASK) | (static_cast<u32>(IM_F32_TO_INT8_SAT(a)) << IM_COL32_A_SHIFT);
 }
 
 // lighter in light themes
@@ -248,10 +254,15 @@ ALWAYS_INLINE ImVec4 DarkerColor(const ImVec4& v, float f = 0.8f)
   return ImVec4(std::max(v.x, 1.0f / 255.0f) * f, std::max(v.y, 1.0f / 255.0f) * f, std::max(v.z, 1.0f / 255.0f) * f,
                 v.w);
 }
-
-ALWAYS_INLINE ImVec4 MulAlpha(const ImVec4& v, float a)
+ALWAYS_INLINE u32 DarkerColor(u32 col32, float f = 0.8f)
 {
-  return ImVec4(v.x, v.y, v.z, v.w * a);
+  return ImGui::ColorConvertFloat4ToU32(DarkerColor(ImGui::ColorConvertU32ToFloat4(col32), f));
+}
+
+ALWAYS_INLINE u32 LerpColor(u32 a, u32 b, float t)
+{
+  return ImGui::ColorConvertFloat4ToU32(
+    ImLerp(ImGui::ColorConvertU32ToFloat4(a), ImGui::ColorConvertU32ToFloat4(b), t));
 }
 
 ALWAYS_INLINE u32 MulAlpha(u32 col32, float a)
@@ -327,6 +338,7 @@ std::span<const char* const> GetThemeNames();
 std::span<const char* const> GetThemeDisplayNames();
 std::vector<std::string_view> GetLocalizedThemeDisplayNames();
 void UpdateTheme();
+void UpdateTextStyles();
 
 void SetFont(ImFont* ui_font);
 bool UpdateLayoutScale();
@@ -475,15 +487,15 @@ bool BeginFullscreenColumns(const char* title = nullptr, float pos_y = 0.0f, boo
                             bool footer = false);
 void EndFullscreenColumns();
 
-bool BeginFullscreenColumnWindow(float start, float end, const char* name,
-                                 const ImVec4& background = UIStyle.BackgroundColor, const ImVec2& padding = ImVec2());
+bool BeginFullscreenColumnWindow(float start, float end, const char* name, u32 background = UIStyle.BackgroundColor,
+                                 const ImVec2& padding = ImVec2(), ImGuiWindowFlags flags = 0);
 void EndFullscreenColumnWindow();
 
 bool BeginFullscreenWindow(float left, float top, float width, float height, const char* name,
-                           const ImVec4& background = HEX_TO_IMVEC4(0x212121, 0xFF), float rounding = 0.0f,
+                           u32 background = HEX_TO_COL32(0x212121, 0xFF), float rounding = 0.0f,
                            const ImVec2& padding = ImVec2(), ImGuiWindowFlags flags = 0);
 bool BeginFullscreenWindow(const ImVec2& position, const ImVec2& size, const char* name,
-                           const ImVec4& background = HEX_TO_IMVEC4(0x212121, 0xFF), float rounding = 0.0f,
+                           u32 background = HEX_TO_COL32(0x212121, 0xFF), float rounding = 0.0f,
                            const ImVec2& padding = ImVec2(), ImGuiWindowFlags flags = 0, bool blur = false);
 void EndFullscreenWindow(bool allow_wrap_x = false, bool allow_wrap_y = true);
 void SetWindowNavWrapping(bool allow_wrap_x = false, bool allow_wrap_y = true);
@@ -638,7 +650,41 @@ bool PillButton(ImGuiID id, std::string_view label, float height, u32 bg_color, 
                 bool* hovered, GPUTexture* icon = nullptr);
 
 void DrawMenuButtonFrame(const ImVec2& p_min, const ImVec2& p_max, bool held);
+
+/// Fills the frame of the last MenuButtonFrame() behind its highlight.
+void DrawMenuButtonBackground(u32 color);
 void ResetMenuButtonFrame();
+
+/// List of rows with their own background, which keeps them readable on top of page backgrounds. Fades out towards
+/// the top/bottom edges of the current window, and keeps the focused row clear of the fade. Items return true when
+/// activated, and are the last item. Nothing should be drawn for the row when it's not visible.
+void BeginSegmentedList();
+void EndSegmentedList();
+bool SegmentedListItem(std::string_view str_id, float height, ImRect* item_bb, bool* visible, bool* hovered);
+
+/// Horizontal progress bar, frac is clamped to [0, 1].
+void DrawProgressBar(ImDrawList* dl, const ImRect& rect, float frac, u32 bg_color, u32 fill_color, float rounding);
+
+/// Ring showing achievement progress, with hardcore unlocks first, clockwise from the top. Filled with a tick when
+/// everything is unlocked, and dashed if there are no achievements.
+void DrawAchievementProgressRing(ImDrawList* dl, const ImRect& rect, u32 unlocked, u32 unlocked_hardcore, u32 total);
+
+/// Lines for panels showing details of the focused item, the width of the current window.
+void DetailsPanelLine(InlineRun& run, float height);
+
+/// Wrapped heading, cut off after max_lines.
+void DetailsPanelTitle(std::string_view text, u32 max_lines = 1);
+
+/// Wrapped small muted text, cut off after max_lines.
+void DetailsPanelText(std::string_view text, u32 max_lines);
+
+/// Value and muted label pairs, in equally-sized columns.
+void DetailsPanelStats(std::span<const std::pair<std::string_view, std::string_view>> stats);
+float GetDetailsPanelStatsHeight();
+
+/// Muted label on the left, value on the right, followed by an image if there is one.
+void DetailsPanelProperty(std::string_view label, std::string_view value, GPUTexture* image = nullptr,
+                          const ImVec2& image_size = ImVec2());
 void RenderShadowedTextClipped(ImFont* font, float font_size, float font_weight, const ImVec2& pos_min,
                                const ImVec2& pos_max, u32 color, std::string_view text,
                                const ImVec2* text_size_if_known = nullptr, const ImVec2& align = ImVec2(0, 0),
@@ -755,7 +801,7 @@ bool Segment(std::string_view label, bool active, GPUTexture* icon = nullptr);
 void EndSegmentedControl();
 
 /// Page header: a non-navigable window across the top of the screen, with a border along the bottom.
-bool BeginPageHeader(const char* name, const ImVec4& background, bool blur, float height = LAYOUT_PAGE_HEADER_HEIGHT);
+bool BeginPageHeader(const char* name, u32 background, bool blur, float height = LAYOUT_PAGE_HEADER_HEIGHT);
 
 /// Round back button, returns true when clicked.
 bool PageHeaderBackButton();
@@ -776,15 +822,14 @@ bool FloatingNavBarIcon(std::string_view title, ImTextureID image, bool is_activ
                         float font_weight = UIStyle.BoldFontWeight, bool enabled = true,
                         const ImVec2& uv0 = ImVec2(0.0f, 0.0f), const ImVec2& uv1 = ImVec2(1.0f, 1.0f));
 
-bool BeginHorizontalMenu(const char* name, const ImVec2& position, const ImVec2& size, const ImVec4& bg_color,
-                         u32 num_items);
+bool BeginHorizontalMenu(const char* name, const ImVec2& position, const ImVec2& size, u32 bg_color, u32 num_items);
 void EndHorizontalMenu();
 bool HorizontalMenuItem(GPUTexture* icon, std::string_view title, std::string_view description,
                         u32 color = IM_COL32(255, 255, 255, 255));
 
 // Sidebars
 bool BeginSplitWindow(const ImVec2& position, const ImVec2& size, const char* name,
-                      const ImVec4& background = UIStyle.BackgroundColor, float rounding = 0.0f,
+                      u32 background = UIStyle.BackgroundColor, float rounding = 0.0f,
                       const ImVec2& padding = ImVec2(LAYOUT_MENU_WINDOW_X_PADDING, LAYOUT_MENU_WINDOW_Y_PADDING),
                       ImGuiWindowFlags flags = 0);
 void EndSplitWindow();
