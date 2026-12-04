@@ -85,10 +85,34 @@ ControllerBindingWidget::ControllerBindingWidget(QWidget* parent, ControllerSett
 
 ControllerBindingWidget::~ControllerBindingWidget() = default;
 
+static QIcon getIconForControllerType(ControllerType type)
+{
+  switch (type)
+  {
+    case ControllerType::None:
+      return QIcon(u":/icons/monochrome/svg/controller-strike-line.svg"_s);
+    case ControllerType::AnalogJoystick:
+      return QIcon(u":/icons/monochrome/svg/joystick-line.svg"_s);
+    case ControllerType::DigitalController:
+      return QIcon(u":/icons/monochrome/svg/controller-digital-line.svg"_s);
+    case ControllerType::GunCon:
+    case ControllerType::Justifier:
+      return QIcon(u":/icons/monochrome/svg/guncon-line.svg"_s);
+    case ControllerType::NeGcon:
+    case ControllerType::NeGconRumble:
+      return QIcon(u":/icons/monochrome/svg/negcon-line.svg"_s);
+    case ControllerType::PlayStationMouse:
+      return QIcon(u":/icons/monochrome/svg/mouse-line.svg"_s);
+    default:
+      return QIcon(u":/icons/monochrome/svg/controller-line.svg"_s);
+  }
+}
+
 void ControllerBindingWidget::populateControllerTypes()
 {
   for (const Controller::ControllerInfo* cinfo : Controller::GetControllerInfoList())
-    m_ui.controllerType->addItem(QtUtils::StringViewToQString(cinfo->GetDisplayName()),
+    m_ui.controllerType->addItem(getIconForControllerType(cinfo->type),
+                                 QtUtils::StringViewToQString(cinfo->GetDisplayName()),
                                  QVariant(static_cast<int>(cinfo->type)));
 
   m_controller_info = Controller::GetControllerInfo(
@@ -137,6 +161,7 @@ void ControllerBindingWidget::populateWidgets()
 
   m_image_widget = nullptr;
   m_bindings_widget = new QWidget(this);
+  m_icon = getIconForControllerType(m_controller_info->type);
   switch (m_controller_info->type)
   {
     case ControllerType::AnalogController:
@@ -144,7 +169,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_AnalogController ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/controller-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -154,7 +178,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_AnalogJoystick ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/joystick-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -164,7 +187,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_DigitalController ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/controller-digital-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -174,7 +196,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_GunCon ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/guncon-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -184,7 +205,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_NeGcon ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/negcon-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -194,7 +214,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_NeGconRumble ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/negcon-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -204,7 +223,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_Mouse ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/mouse-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -214,7 +232,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_Justifier ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/guncon-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -224,7 +241,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_JogCon ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/controller-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -234,7 +250,6 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_DDGo ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/controller-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
@@ -244,21 +259,19 @@ void ControllerBindingWidget::populateWidgets()
       Ui::ControllerBindingWidget_Popn ui;
       ui.setupUi(m_bindings_widget);
       bindBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/controller-line.svg"_s);
       m_image_widget = ui.image;
     }
     break;
 
     case ControllerType::None:
     {
-      m_icon = QIcon(u":/icons/monochrome/svg/controller-strike-line.svg"_s);
+      createNotConnectedWidget(m_bindings_widget);
     }
     break;
 
     default:
     {
       createBindingWidgets(m_bindings_widget);
-      m_icon = QIcon(u":/icons/monochrome/svg/controller-line.svg"_s);
     }
     break;
   }
@@ -763,6 +776,26 @@ void ControllerBindingWidget::bindBindingWidgets(QWidget* parent)
   }
 }
 
+void ControllerBindingWidget::createNotConnectedWidget(QWidget* parent)
+{
+  const auto [port, slot] = Controller::ConvertPadToPortAndSlot(m_port_number);
+  QLabel* const icon = new QLabel(parent);
+  icon->setPixmap(m_icon.pixmap(64));
+  icon->setAlignment(Qt::AlignCenter);
+  icon->setEnabled(false);
+  QLabel* const label =
+    new QLabel(tr("No controller is connected to Controller Port %1.\nSelect a controller type above to connect one.")
+                 .arg(Controller::GetPortDisplayName(port, slot, m_dialog->getEnabledMultitaps()[port])),
+               parent);
+  label->setAlignment(Qt::AlignCenter);
+  label->setEnabled(false);
+  QVBoxLayout* const layout = new QVBoxLayout(parent);
+  layout->addStretch(1);
+  layout->addWidget(icon);
+  layout->addWidget(label);
+  layout->addStretch(1);
+}
+
 //////////////////////////////////////////////////////////////////////////
 
 ControllerMacroWidget::ControllerMacroWidget(ControllerBindingWidget* parent) : QWidget(parent)
@@ -777,7 +810,7 @@ void ControllerMacroWidget::updateListItem(u32 index)
 {
   QString tooltip;
   const QString summary = m_macros[index]->getSummary(&tooltip);
-  QListWidgetItem* item = m_macroList->item(static_cast<int>(index));
+  QListWidgetItem* item = m_macro_list->item(static_cast<int>(index));
   item->setText(tr("Macro %1\n%2").arg(index + 1).arg(summary));
   item->setToolTip(tooltip);
   item->setForeground(tooltip.isEmpty() ? palette().color(QPalette::Disabled, QPalette::Text) : QBrush());
@@ -794,8 +827,8 @@ void ControllerMacroWidget::showEvent(QShowEvent* event)
 void ControllerMacroWidget::updateListHeight()
 {
   // Fit a single row, plus the horizontal scroll bar for when the window is too narrow.
-  m_macroList->setFixedHeight(m_macroList->sizeHintForRow(0) + m_macroList->horizontalScrollBar()->sizeHint().height() +
-                              2 * m_macroList->frameWidth() + 4);
+  m_macro_list->setFixedHeight(m_macro_list->sizeHintForRow(0) + m_macro_list->horizontalScrollBar()->sizeHint().height() +
+                              2 * m_macro_list->frameWidth() + 4);
 }
 
 void ControllerMacroWidget::createWidgets(ControllerBindingWidget* bwidget)
@@ -804,14 +837,14 @@ void ControllerMacroWidget::createWidgets(ControllerBindingWidget* bwidget)
   layout->setContentsMargins(0, 0, 0, 0);
 
   // Horizontal strip of macros above the editor.
-  m_macroList = new QListWidget(this);
-  m_macroList->setIconSize(QSize(32, 32));
-  m_macroList->setFlow(QListView::LeftToRight);
-  m_macroList->setWrapping(false);
-  m_macroList->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-  m_macroList->setUniformItemSizes(true);
-  m_macroList->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
-  layout->addWidget(m_macroList);
+  m_macro_list = new QListWidget(this);
+  m_macro_list->setIconSize(QSize(32, 32));
+  m_macro_list->setFlow(QListView::LeftToRight);
+  m_macro_list->setWrapping(false);
+  m_macro_list->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+  m_macro_list->setUniformItemSizes(true);
+  m_macro_list->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
+  layout->addWidget(m_macro_list);
 
   m_container = new QStackedWidget(this);
   layout->addWidget(m_container, 1);
@@ -823,15 +856,15 @@ void ControllerMacroWidget::createWidgets(ControllerBindingWidget* bwidget)
 
     QListWidgetItem* item = new QListWidgetItem();
     item->setIcon(QIcon(u":/icons/monochrome/svg/flashlight-line.svg"_s));
-    m_macroList->addItem(item);
+    m_macro_list->addItem(item);
     updateListItem(i);
   }
 
   updateListHeight();
-  m_macroList->setCurrentRow(0);
+  m_macro_list->setCurrentRow(0);
   m_container->setCurrentIndex(0);
 
-  connect(m_macroList, &QListWidget::currentRowChanged, m_container, &QStackedWidget::setCurrentIndex);
+  connect(m_macro_list, &QListWidget::currentRowChanged, m_container, &QStackedWidget::setCurrentIndex);
 }
 
 //////////////////////////////////////////////////////////////////////////

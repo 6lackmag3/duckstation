@@ -2,15 +2,21 @@
 # SPDX-License-Identifier: CC-BY-NC-ND-4.0 + Packaging Restriction
 
 add_executable(core-tests
+  analog_controller_tests.cpp
+  analog_joystick_tests.cpp
   bus_tests.cpp
   cdrom_tests.cpp
   cheats_tests.cpp
   controller_helpers_tests.cpp
+  controller_test_utils.cpp
+  controller_test_utils.h
   cpu_disasm_tests.cpp
   cpu_execution_tests.cpp
   cpu_pgxp_tests.cpp
   cpu_test_harness.cpp
+  ddgo_controller_tests.cpp
   cpu_test_harness.h
+  digital_controller_tests.cpp
   dma_tests.cpp
   fullscreenui_widgets_tests.cpp
   game_list_tests.cpp
@@ -18,11 +24,15 @@ add_executable(core-tests
   gpu_tests.cpp
   gte_tests.cpp
   gte_timing_tests.cpp
+  jogcon_tests.cpp
   lightgun_controller_tests.cpp
   macro_sequence_tests.cpp
   mdec_tests.cpp
   negcon_base_tests.cpp
+  pad_tests.cpp
+  playstation_mouse_tests.cpp
   psxdiag_tests.cpp
+  settings_tests.cpp
   spu_tests.cpp
   stub_host.cpp
   timers_tests.cpp

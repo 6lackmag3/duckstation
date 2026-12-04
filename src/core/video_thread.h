@@ -30,7 +30,7 @@ namespace VideoThread {
 using AsyncCallType = MoveOnlyFunction<void()>;
 using AsyncBufferCallType = void (*)(void*);
 
-enum class RunIdleReason : u8
+enum class RunIdleReason : u16
 {
   NoGPUBackend = (1 << 0),
   SystemPaused = (1 << 1),
@@ -39,6 +39,8 @@ enum class RunIdleReason : u8
   NotificationsActive = (1 << 4),
   LoadingScreenActive = (1 << 5),
   AchievementOverlaysActive = (1 << 6),
+  SaveStateSelectorActive = (1 << 7),
+  NoSurface = (1 << 8),
 };
 
 /// Starts Big Picture UI.
@@ -98,6 +100,9 @@ void SetVSync(GPUVSyncMode mode, PresentSkipMode present_throttle_mode);
 bool GetRunIdleReason(RunIdleReason reason);
 void SetRunIdleReason(RunIdleReason reason, bool enabled);
 bool IsRunningIdle();
+
+/// Updates whether the idle frame rate is reduced, based on the application background state and settings.
+void UpdateThrottleIdle();
 bool IsSystemPaused();
 const std::string& GetGameTitle();
 const std::string& GetGameSerial();

@@ -29,7 +29,6 @@
 #include "interrupt_controller.h"
 #include "mdec.h"
 #include "memory_card.h"
-#include "multitap.h"
 #include "pad.h"
 #include "pcdrv.h"
 #include "performance_counters.h"
@@ -1246,58 +1245,42 @@ const SettingsInterface& System::GetHotkeySettingsLayer(std::unique_lock<Threadi
   }
 }
 
-void System::SetDefaultSettings(SettingsInterface& si, bool ignore_user_prefs)
+void System::SerializeSettings(SettingsAccessor& intf)
 {
-  Settings temp;
-  temp.Save(si, false);
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "StartPaused");
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "StartFullscreen");
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "EnableGlobalStates", SettingFlags::NoCopy);
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "StartFullscreenUI", SettingFlags::NoCopy | SettingFlags::UserPreference);
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "ShowDebugMenu", SettingFlags::NoCopy | SettingFlags::UserPreference);
 
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "StartPaused", false);
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "StartFullscreen", false);
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "EnableGlobalStates", false);
+  Settings::SerializeLogConfig(intf);
 
-  if (!ignore_user_prefs)
-  {
-    si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "StartFullscreenUI", false);
-    si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "ShowDebugMenu", false);
-  }
-
-  Settings::SetDefaultLogConfig(si);
-
-  si.SetBoolValue(Settings::CDROM_SECTION_NAME, "IgnoreHostSubcode", false);
-  si.SetUIntValue(Settings::CDROM_SECTION_NAME, "HostReadSpeed", 8);
-  si.SetBoolValue(Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile", false);
-  si.SetStringValue(Settings::GPU_SECTION_NAME, "DumpCompressionMode",
-                    Settings::GetGPUDumpCompressionModeName(Settings::DEFAULT_GPU_DUMP_COMPRESSION_MODE));
-  si.SetStringValue(Settings::GPU_SECTION_NAME, "FullscreenMode", {});
+  intf.Key(Settings::CDROM_SECTION_NAME, "IgnoreHostSubcode", SettingFlags::NoCopy);
+  intf.Key(Settings::CDROM_SECTION_NAME, "HostReadSpeed", SettingFlags::NoCopy);
+  intf.Key(Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile");
+  intf.Key(Settings::GPU_SECTION_NAME, "DumpCompressionMode");
+  intf.Key(Settings::GPU_SECTION_NAME, "FullscreenMode");
 #ifdef _WIN32
-  si.SetBoolValue(Settings::DISPLAY_SECTION_NAME, "UseBlitSwapChain", false);
+  intf.Key(Settings::DISPLAY_SECTION_NAME, "UseBlitSwapChain");
 #endif
 
-  si.SetBoolValue(PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME, "Enabled", false);
-  PostProcessing::Config::ClearStages(si, PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
-  si.SetBoolValue(PostProcessing::Config::INTERNAL_CHAIN_SECTION_NAME, "Enabled", false);
-  PostProcessing::Config::ClearStages(si, PostProcessing::Config::INTERNAL_CHAIN_SECTION_NAME);
-  si.ClearSection(Settings::BORDER_OVERLAY_SECTION_NAME);
+  intf.Section(Settings::BORDER_OVERLAY_SECTION_NAME, SettingFlags::PostProcessing);
 
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "Backend",
-                    MediaCapture::GetBackendName(Settings::DEFAULT_MEDIA_CAPTURE_BACKEND));
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "FilenameFormat",
-                    Settings::GetCaptureFileNameFormatName(Settings::DEFAULT_MEDIA_CAPTURE_FILENAME_FORMAT));
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "VideoContainer",
-                    Settings::DEFAULT_MEDIA_CAPTURE_VIDEO_CONTAINER);
-  si.SetUIntValue(MediaCapture::CONFIG_SECTION_NAME, "VideoWidth", Settings::DEFAULT_MEDIA_CAPTURE_VIDEO_WIDTH);
-  si.SetUIntValue(MediaCapture::CONFIG_SECTION_NAME, "VideoHeight", Settings::DEFAULT_MEDIA_CAPTURE_VIDEO_HEIGHT);
-  si.SetBoolValue(MediaCapture::CONFIG_SECTION_NAME, "VideoAutoSize", false);
-  si.SetUIntValue(MediaCapture::CONFIG_SECTION_NAME, "VideoBitrate", Settings::DEFAULT_MEDIA_CAPTURE_VIDEO_BITRATE);
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "VideoCodec", "");
-  si.SetBoolValue(MediaCapture::CONFIG_SECTION_NAME, "VideoCodecUseArgs", false);
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "VideoCodecArgs", "");
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "AudioContainer",
-                    Settings::DEFAULT_MEDIA_CAPTURE_AUDIO_CONTAINER);
-  si.SetUIntValue(MediaCapture::CONFIG_SECTION_NAME, "AudioBitrate", Settings::DEFAULT_MEDIA_CAPTURE_AUDIO_BITRATE);
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "AudioCodec", "");
-  si.SetBoolValue(MediaCapture::CONFIG_SECTION_NAME, "AudioCodecUseArgs", false);
-  si.SetStringValue(MediaCapture::CONFIG_SECTION_NAME, "AudioCodecArgs", "");
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "Backend", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "FilenameFormat", SettingFlags::NoCopy);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoContainer", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoWidth", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoHeight", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoAutoSize", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoBitrate", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoCodec", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoCodecUseArgs", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "VideoCodecArgs", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "AudioContainer", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "AudioBitrate", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "AudioCodec", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "AudioCodecUseArgs", SettingFlags::MediaCapture);
+  intf.Key(MediaCapture::CONFIG_SECTION_NAME, "AudioCodecArgs", SettingFlags::MediaCapture);
 }
 
 void System::ApplySettings(bool display_osd_messages)
@@ -1353,7 +1336,7 @@ void System::ApplySettings(bool display_osd_messages)
   Host::OnSettingsReloaded();
 }
 
-void System::ReloadSettingsForPath(std::string_view path)
+void System::ReloadSettingsForPath(std::string_view path, bool reload_post_processing /* = false */)
 {
   if (path.empty())
     return;
@@ -1371,17 +1354,23 @@ void System::ReloadSettingsForPath(std::string_view path)
           Cheats::ReloadCheats(false, true, false, true, true);
 
         ApplySettings(false);
+
+        if (reload_post_processing)
+          VideoPresenter::ReloadPostProcessingSettings(true, true, false);
       }
     }
     else
     {
-      Host::RunOnCoreThread([]() {
+      Host::RunOnCoreThread([reload_post_processing]() {
         if (IsValid() && UpdateGameSettingsLayer(Core::GetSettingsLock()))
         {
           if (!IsReplayingGPUDump())
             Cheats::ReloadCheats(false, true, false, true, true);
 
           ApplySettings(false);
+
+          if (reload_post_processing)
+            VideoPresenter::ReloadPostProcessingSettings(true, true, false);
         }
       });
     }
@@ -4400,6 +4389,9 @@ void System::SwapMemoryCards()
   if (!IsValid())
     return;
 
+  // need to invalidate runahead states, because it stores memory card data
+  ClearMemorySaveStates(false, false);
+
   std::unique_ptr<MemoryCard> first = Pad::RemoveMemoryCard(0);
   std::unique_ptr<MemoryCard> second = Pad::RemoveMemoryCard(1);
   Pad::SetMemoryCard(0, std::move(second));
@@ -4431,40 +4423,9 @@ void System::SwapMemoryCards()
 
 void System::UpdateMultitaps()
 {
-  switch (g_settings.multitap_mode)
-  {
-    case MultitapMode::Disabled:
-    {
-      Pad::GetMultitap(0)->SetEnable(false, 0);
-      Pad::GetMultitap(1)->SetEnable(false, 1);
-    }
-    break;
-
-    case MultitapMode::Port1Only:
-    {
-      Pad::GetMultitap(0)->SetEnable(true, 0);
-      Pad::GetMultitap(1)->SetEnable(false, 1);
-    }
-    break;
-
-    case MultitapMode::Port2Only:
-    {
-      Pad::GetMultitap(0)->SetEnable(false, 0);
-      Pad::GetMultitap(1)->SetEnable(true, 1);
-    }
-    break;
-
-    case MultitapMode::BothPorts:
-    {
-      Pad::GetMultitap(0)->SetEnable(true, 0);
-      Pad::GetMultitap(1)->SetEnable(true, 1);
-    }
-    break;
-
-    default:
-      UnreachableCode();
-      break;
-  }
+  const std::array<bool, 2> enabled = Controller::GetMultitapEnabledPorts(g_settings.multitap_mode);
+  for (u32 i = 0; i < NUM_MULTITAPS; i++)
+    Pad::SetMultitapEnabled(i, enabled[i]);
 }
 
 bool System::DumpRAM(std::string path, Error* error)
@@ -5332,9 +5293,9 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     {
       PIO::UpdateSettings(old_settings);
 
-      // EXP1 only has LUTs when a PIO device is present.
+      // EXP1 blocks aren't protected, so code compiled from the old device has to be flushed.
       if (g_settings.pio_device_type != old_settings.pio_device_type)
-        CPU::CodeCache::ReallocateLUTs();
+        CPU::CodeCache::Reset();
     }
 
     if (g_settings.inhibit_screensaver != old_settings.inhibit_screensaver)
@@ -5385,6 +5346,9 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
 
   if (g_settings.disable_background_input != old_settings.disable_background_input)
     InputManager::UpdateInputIgnoreState();
+
+  if (g_settings.reduce_idle_frame_rate != old_settings.reduce_idle_frame_rate)
+    VideoThread::UpdateThrottleIdle();
 
   if (g_settings.audio_sound_effect_volume != old_settings.audio_sound_effect_volume)
     SoundEffectManager::SetVolume(g_settings.audio_sound_effect_volume);
@@ -6038,7 +6002,8 @@ bool System::IsFastForwardingBoot()
 
 u8 System::GetAudioOutputVolume()
 {
-  return g_settings.audio_output_muted ?
+  return (g_settings.audio_output_muted ||
+          (g_settings.mute_on_focus_loss && InputManager::IsApplicationInBackground())) ?
            0 :
            (((s_state.target_speed == 0.0 || s_state.target_speed > 1.0f) && !s_state.syncing_to_host) ?
               g_settings.audio_fast_forward_volume :

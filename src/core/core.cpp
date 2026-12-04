@@ -22,6 +22,7 @@
 #include "util/http_downloader.h"
 #include "util/ini_settings_interface.h"
 #include "util/input_manager.h"
+#include "util/postprocessing.h"
 
 #include "common/assert.h"
 #include "common/crash_handler.h"
@@ -45,6 +46,7 @@
 #include "cpuinfo.h"
 #include "fmt/format.h"
 
+#include <csignal>
 #include <cstdarg>
 #include <cstdlib>
 #include <limits>
@@ -77,6 +79,8 @@ struct CoreLocals
   INISettingsInterface base_settings_interface;
 
   Timer::Value process_start_time = 0;
+
+  bool was_paused_by_focus_loss = false;
 };
 } // namespace
 
@@ -261,6 +265,11 @@ std::string Core::GetBaseSettingsPath()
 
 bool Core::InitializeBaseSettingsLayer(std::string settings_path, Error* error)
 {
+#ifndef _WIN32
+  // Settings can enable console logging, writing to a closed stdout pipe should fail with EPIPE, not terminate.
+  std::signal(SIGPIPE, SIG_IGN);
+#endif
+
   INISettingsInterface& si = s_locals.base_settings_interface;
   s_locals.layered_settings_interface.SetLayer(LayeredSettingsInterface::LAYER_BASE, &si);
 
@@ -280,7 +289,8 @@ bool Core::InitializeBaseSettingsLayer(std::string settings_path, Error* error)
     }
     else
     {
-      SetDefaultSettings(si, true, true, true, false);
+      // Only the controller configuration is written, everything else uses defaults until changed.
+      SetDefaultSettings(si, false, false, true, false);
       if (!si.Save(error, Settings::GetSectionSaveOrder()))
       {
         Error::AddPrefix(error, "Failed to save settings: ");
@@ -291,15 +301,18 @@ bool Core::InitializeBaseSettingsLayer(std::string settings_path, Error* error)
   else
   {
     // Running settings-file-less, use defaults.
-    SetDefaultSettings(si, true, true, true, false);
+    SetDefaultSettings(si, false, false, true, false);
   }
 
   EmuFolders::LoadConfig(si);
   EmuFolders::EnsureFoldersExist();
 
   // We need to create the console window early, otherwise it appears in front of the main window.
-  if (!Log::IsConsoleOutputEnabled() && si.GetBoolValue(Settings::LOGGING_SECTION_NAME, "LogToConsole", false))
+  if (!Log::IsConsoleOutputEnabled() &&
+      si.GetBoolValue(Settings::LOGGING_SECTION_NAME, "LogToConsole", Log::IsConsoleOutputEnabledByDefault()))
+  {
     Log::SetConsoleOutputParams(true, si.GetBoolValue(Settings::LOGGING_SECTION_NAME, "LogTimestamps", true));
+  }
 
   return true;
 }
@@ -326,17 +339,49 @@ void Core::SetDefaultSettings(bool host, bool system, bool controller, bool igno
 
 void Core::SetDefaultSettings(SettingsInterface& si, bool host, bool system, bool controller, bool ignore_user_prefs)
 {
+  SettingsClearer clearer(si, ignore_user_prefs ? SettingFlags::UserPreference : SettingFlags::None);
   if (host)
-    Host::SetDefaultSettings(si, ignore_user_prefs);
+    Host::SerializeSettings(clearer);
 
   if (system)
-    System::SetDefaultSettings(si, ignore_user_prefs);
+  {
+    Settings().Serialize(clearer);
+    System::SerializeSettings(clearer);
+
+    for (const char* section :
+         {PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME, PostProcessing::Config::INTERNAL_CHAIN_SECTION_NAME})
+    {
+      si.DeleteValue(section, "Enabled");
+      PostProcessing::Config::RemoveStages(si, section);
+    }
+  }
 
   if (controller)
   {
     InputManager::SetDefaultSourceConfig(si);
     Settings::SetDefaultControllerConfig(si);
     Settings::SetDefaultHotkeyConfig(si);
+  }
+}
+
+void Core::CopyGlobalSettings(SettingsInterface& dst, const SettingsInterface& src, bool copy_post_processing,
+                              bool copy_media_capture)
+{
+  const SettingFlags skip_flags = SettingFlags::NoCopy |
+                                  (copy_post_processing ? SettingFlags::None : SettingFlags::PostProcessing) |
+                                  (copy_media_capture ? SettingFlags::None : SettingFlags::MediaCapture);
+  SettingsCopier copier(dst, src, skip_flags);
+  Host::SerializeSettings(copier);
+  Settings().Serialize(copier);
+  System::SerializeSettings(copier);
+
+  if (copy_post_processing)
+  {
+    for (const char* section :
+         {PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME, PostProcessing::Config::INTERNAL_CHAIN_SECTION_NAME})
+    {
+      PostProcessing::Config::CopyChain(dst, src, section);
+    }
   }
 }
 
@@ -800,4 +845,41 @@ void Core::IdleUpdate()
   HTTPDownloader::PollRequests();
 
   Achievements::IdleUpdate();
+}
+
+void Core::OnApplicationBackgroundStateChanged(bool in_background)
+{
+  DebugAssert(Host::IsOnCoreThread());
+
+  InputManager::OnApplicationBackgroundStateChanged(in_background);
+  VideoThread::UpdateThrottleIdle();
+
+  if (!System::IsValid())
+    return;
+
+  if (g_settings.mute_on_focus_loss)
+    System::UpdateVolume();
+
+  if (in_background)
+  {
+    if (g_settings.pause_on_focus_loss && !s_locals.was_paused_by_focus_loss && !System::IsPaused())
+    {
+      System::PauseSystem(true);
+      s_locals.was_paused_by_focus_loss = true;
+    }
+
+    // Clear the state of all keyboard binds.
+    // That way, if we had a key held down, and lost focus, the bind won't be stuck enabled because we never
+    // got the key release message, because it happened in another window which "stole" the event.
+    InputManager::ClearBindStateFromSource(InputManager::MakeHostKeyboardKey(0));
+  }
+  else
+  {
+    if (s_locals.was_paused_by_focus_loss)
+    {
+      if (System::IsPaused())
+        System::PauseSystem(false);
+      s_locals.was_paused_by_focus_loss = false;
+    }
+  }
 }

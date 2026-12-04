@@ -27,6 +27,8 @@ add_library(core
   cheats.cpp
   cheats.h
   cheats_private.h
+  config_mode_controller.cpp
+  config_mode_controller.h
   controller.cpp
   controller.h
   controller_helpers.h
@@ -114,12 +116,8 @@ add_library(core
   memory_scanner.cpp
   memory_scanner.h
   mips_encoder.h
-  multitap.cpp
-  multitap.h
   negcon.cpp
   negcon.h
-  negcon_base.cpp
-  negcon_base.h
   negcon_rumble.cpp
   negcon_rumble.h
   pad.cpp

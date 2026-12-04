@@ -60,6 +60,11 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="fail if the catalog contains source location information",
     )
+    parser.add_argument(
+        "--github-annotations",
+        action="store_true",
+        help="print errors and warnings as GitHub Actions annotations",
+    )
     return parser.parse_args()
 
 
@@ -70,6 +75,10 @@ def values_for(message: CatalogMessage) -> list[str]:
 def diagnostic_label(catalog: Path, message: CatalogMessage) -> str:
     line = message.catalog_line or 1
     label = f"{catalog}:{line}: {message.identity.context}/{message.identifier}"
+    # Qt Linguist can't search by ID, so include the start of the source text. Leave it unescaped to keep it searchable.
+    first_line, _, remainder = message.identity.source.strip().partition("\n")
+    truncated = len(first_line) > 80 or remainder
+    label += f' "{first_line[:80].rstrip()}"{"..." if truncated else ""}'
     source_locations = []
     for location in message.locations:
         filename = location.get("filename", "")
@@ -136,16 +145,26 @@ def message_diagnostics(message: CatalogMessage, args: argparse.Namespace) -> li
     return diagnostics
 
 
+def report(level: str, message: str, args: argparse.Namespace) -> None:
+    if args.github_annotations:
+        # All messages start with "catalog:line:". Percent signs in placeholders must be escaped.
+        line = message.removeprefix(f"{args.catalog}:").partition(":")[0]
+        escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::{level.lower()} file={args.catalog.as_posix()},line={line}::{escaped}")
+    else:
+        print(f"{level}: {message}")
+
+
 def main() -> int:
     args = parse_args()
     try:
         _, messages = parse_catalog(args.catalog)
     except ET.ParseError as error:
         line, column = error.position
-        print(f"ERROR: {args.catalog}:{line}:{column + 1}: XML parse error: {error}")
+        report("ERROR", f"{args.catalog}:{line}:{column + 1}: XML parse error: {error}", args)
         return 1
     except (OSError, ValueError) as error:
-        print(f"ERROR: {args.catalog}:1: unable to read catalog: {error}")
+        report("ERROR", f"{args.catalog}:1: unable to read catalog: {error}", args)
         return 1
 
     selected_ids: set[str] | None = None
@@ -197,9 +216,9 @@ def main() -> int:
     if args.baseline:
         print(f"Baseline defects: {known_errors} existing error(s); new defects fail validation.")
     for warning in warnings:
-        print(f"WARNING: {warning}")
+        report("WARNING", warning, args)
     for error in errors:
-        print(f"ERROR: {error}")
+        report("ERROR", error, args)
     if errors:
         print(f"Validation failed with {len(errors)} error(s) and {len(warnings)} warning(s).")
         return 1

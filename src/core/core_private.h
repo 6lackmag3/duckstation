@@ -6,6 +6,7 @@
 #include "core.h"
 
 class Error;
+class SettingsAccessor;
 
 namespace Core {
 
@@ -50,12 +51,15 @@ void CoreThreadShutdown();
 /// Called to poll input when the session is not running.
 void IdleUpdate();
 
+/// Called when the application moves to or from the background (loses or gains focus).
+void OnApplicationBackgroundStateChanged(bool in_background);
+
 } // namespace Core
 
 namespace Host {
 
-/// Sets host-specific default settings.
-void SetDefaultSettings(SettingsInterface& si, bool ignore_user_prefs);
+/// Visits host-specific settings, for restoring defaults and copying to game settings.
+void SerializeSettings(SettingsAccessor& intf);
 
 /// Called when settings have been reset.
 void OnSettingsResetToDefault(bool host, bool system, bool controller);
