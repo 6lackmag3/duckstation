@@ -127,6 +127,40 @@ TEST(Cheats, ParseCodeInfo)
             ".org 0x80010000\naddiu t0, zero, 1\n");
 }
 
+TEST(Cheats, ParseAndFormatCodeInfoEscapedComments)
+{
+  static constexpr std::string_view input = "[Code]\n"
+                                            "Author = A\\#1\n"
+                                            "Description = One\\; two \\# three\n"
+                                            "Type = Gameshark\n"
+                                            "Activation = EndFrame\n"
+                                            "Option = Garnet\\Dagger\\;:2\n"
+                                            "80010000 0001\n";
+
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, input, Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+
+  const Cheats::CodeInfo& code = codes.front();
+  EXPECT_EQ(code.author, "A#1");
+  EXPECT_EQ(code.description, "One; two # three");
+  ASSERT_EQ(code.options.size(), 1u);
+  EXPECT_EQ(code.options[0], Cheats::CodeOption("Garnet\\Dagger;", 0x2));
+
+  // writing the code back out should escape them again
+  EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
+
+  // unescaped markers still start a comment
+  codes.clear();
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, "[Code]\nDescription = One\\; two; three # four\n80010000 0001\n",
+                                            Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+  EXPECT_EQ(codes.front().description, "One; two");
+}
+
 TEST(Cheats, ParseAndFormatCodeInfoOverrides)
 {
   static constexpr std::string_view input = "[Widescreen]\n"
@@ -140,6 +174,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "OverrideRAMSize = 8MBForced\n"
                                             "OverrideVRAMSize = 2MBForced\n"
                                             "DisallowForAchievements = true\n"
+                                            "EnableWithPGXP = true\n"
                                             "80010000 0001\n";
 
   Cheats::CodeInfoList codes;
@@ -158,6 +193,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_EQ(code.override_ram_size, std::make_optional(CPURAMSize::Expanded8MBForced));
   EXPECT_EQ(code.override_vram_size, std::make_optional(GPUVRAMSize::Expanded2MBForced));
   EXPECT_TRUE(code.disallow_for_achievements);
+  EXPECT_TRUE(code.enable_with_pgxp);
 
   // writing the code back out should preserve the overrides
   EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
@@ -572,6 +608,28 @@ TEST(Cheats, ParseGamesharkOptions)
   EXPECT_EQ(code->GetInstructions()[0].second, 0x000000EFu);
   EXPECT_EQ(code->GetInstructions()[1].second, 0x00EF0000u);
   EXPECT_EQ(code->GetInstructions()[2].second, 0x89ABCDEFu);
+}
+
+TEST(Cheats, ParseGamesharkCommentsWithQuestionMark)
+{
+  Cheats::CodeMetadata metadata = MakeMetadata(Cheats::CodeType::Gameshark);
+  metadata.has_options = true;
+  Error error;
+  std::unique_ptr<Cheats::CheatCode> base = Cheats::ParseCode(std::move(metadata),
+                                                              "; what?\n"
+                                                              "# why?\n"
+                                                              "00000000 00000000 ; comment \n"
+                                                              "30000010 000000?? # option?\n",
+                                                              &error);
+  ASSERT_NE(base, nullptr) << error.GetDescription();
+  Cheats::GamesharkCheatCode* code = static_cast<Cheats::GamesharkCheatCode*>(base.get());
+
+  code->SetOptionValue(0x12);
+  ASSERT_EQ(code->GetInstructions().size(), 2u);
+  EXPECT_EQ(code->GetInstructions()[0].first, 0x00000000u);
+  EXPECT_EQ(code->GetInstructions()[0].second, 0x00000000u);
+  EXPECT_EQ(code->GetInstructions()[1].first, 0x30000010u);
+  EXPECT_EQ(code->GetInstructions()[1].second, 0x00000012u);
 }
 
 TEST(Cheats, ParseGamesharkCodeErrors)

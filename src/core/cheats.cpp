@@ -208,6 +208,9 @@ static bool ParseSettingOverride(CodeMetadata* metadata, const std::string_view 
                                  u32 line_number);
 static std::optional<CodeOption> ParseOption(const std::string_view value);
 static bool ParseOptionRange(const std::string_view value, u16* out_range_start, u16* out_range_end);
+static std::string_view StripComment(const std::string_view line);
+static std::string EscapeComment(const std::string_view value);
+static std::string UnescapeComment(const std::string_view value);
 static void ParseFile(CheatCodeList* dst_list, const std::string_view file_contents);
 
 static Cheats::FileFormat DetectFileFormat(const std::string_view file_contents);
@@ -652,15 +655,15 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
   auto appender = std::back_inserter(buf);
   fmt::format_to(appender, "[{}]\n", code.name);
   if (!code.author.empty())
-    fmt::format_to(appender, "Author = {}\n", code.author);
+    fmt::format_to(appender, "Author = {}\n", EscapeComment(code.author));
   if (!code.description.empty())
-    fmt::format_to(appender, "Description = {}\n", code.description);
+    fmt::format_to(appender, "Description = {}\n", EscapeComment(code.description));
   fmt::format_to(appender, "Type = {}\n", GetTypeName(code.type));
   fmt::format_to(appender, "Activation = {}\n", GetActivationName(code.activation));
   if (code.HasOptionChoices())
   {
     for (const CodeOption& opt : code.options)
-      fmt::format_to(appender, "Option = {}:{}\n", opt.first, opt.second);
+      fmt::format_to(appender, "Option = {}:{}\n", EscapeComment(opt.first), opt.second);
   }
   else if (code.HasOptionRange())
   {
@@ -685,6 +688,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "OverrideVRAMSize = {}\n", Settings::GetGPUVRAMSizeName(code.override_vram_size.value()));
   if (code.disallow_for_achievements)
     fmt::format_to(appender, "DisallowForAchievements = true\n");
+  if (code.enable_with_pgxp)
+    fmt::format_to(appender, "EnableWithPGXP = true\n");
 
   // remove trailing whitespace
   std::string_view code_body = code.body;
@@ -917,6 +922,10 @@ bool Cheats::AreAnyPatchesEnabled()
 
   // Look for widescreen patches.
   if (GetWantedAspectRatio().has_value())
+    return true;
+
+  // Look for PGXP patches.
+  if (g_settings.UsingPGXPPatches())
     return true;
 
   // Only in the gameini.
@@ -1168,6 +1177,20 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     const std::optional<DisplayAspectRatio> wanted_ar = GetWantedAspectRatio();
     s_locals.has_widescreen_patch =
       wanted_ar.has_value() && EnableWidescreenPatch(s_locals.patch_codes, hc_mode_active, wanted_ar.value());
+
+    // Patches that fix games under PGXP are enabled whenever PGXP is.
+    if (g_settings.UsingPGXPPatches())
+    {
+      for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
+      {
+        if (p->GetMetadata().enable_with_pgxp &&
+            std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
+        {
+          INFO_LOG("Enabling PGXP patch: {}", p->GetName());
+          s_locals.enabled_patches.push_back(p->GetName());
+        }
+      }
+    }
     s_locals.active_patch_count =
       EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION, hc_mode_active);
     s_locals.active_cheat_count = AreCheatsEnabled() ? EnablePatches(s_locals.cheat_codes, s_locals.enabled_cheats,
@@ -1472,13 +1495,9 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
     }
 
     // strip comments off end of lines
-    const std::string_view::size_type comment_pos = linev.find_last_of("#;");
-    if (comment_pos != std::string_view::npos)
-    {
-      linev = StringUtil::StripWhitespace(linev.substr(0, comment_pos));
-      if (linev.empty())
-        continue;
-    }
+    linev = StripComment(linev);
+    if (linev.empty())
+      continue;
 
     // metadata?
     if (linev.find('=') != std::string_view::npos)
@@ -1497,11 +1516,11 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
 
       if (key == "Description")
       {
-        current_code.description = value;
+        current_code.description = UnescapeComment(value);
       }
       else if (key == "Author")
       {
-        current_code.author = value;
+        current_code.author = UnescapeComment(value);
       }
       else if (key == "Type")
       {
@@ -1722,13 +1741,9 @@ void Cheats::ParseFile(CheatCodeList* dst_list, const std::string_view file_cont
     }
 
     // strip comments off end of lines
-    const std::string_view::size_type comment_pos = linev.find_last_of("#;");
-    if (comment_pos != std::string_view::npos)
-    {
-      linev = StringUtil::StripWhitespace(linev.substr(0, comment_pos));
-      if (linev.empty())
-        continue;
-    }
+    linev = StripComment(linev);
+    if (linev.empty())
+      continue;
 
     // metadata?
     if (linev.find('=') != std::string_view::npos)
@@ -1859,6 +1874,10 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   {
     metadata->disallow_for_achievements = StringUtil::FromChars<bool>(value).value_or(false);
   }
+  else if (key == "EnableWithPGXP")
+  {
+    metadata->enable_with_pgxp = StringUtil::FromChars<bool>(value).value_or(false);
+  }
   else
   {
     return false;
@@ -1877,7 +1896,7 @@ std::optional<Cheats::CodeOption> Cheats::ParseOption(const std::string_view val
     const std::optional<u32> opt_value =
       StringUtil::FromCharsWithOptionalBase<u32>(StringUtil::StripWhitespace(value.substr(pos + 1)));
     if (opt_value.has_value())
-      ret = CodeOption(opt_name, opt_value.value());
+      ret = CodeOption(UnescapeComment(opt_name), opt_value.value());
   }
   return ret;
 }
@@ -1901,6 +1920,32 @@ bool Cheats::ParseOptionRange(const std::string_view value, u16* out_range_start
   }
 
   return false;
+}
+
+std::string_view Cheats::StripComment(const std::string_view line)
+{
+  // comments start at the first # or ; that is not escaped with a backslash
+  size_t pos = line.find_first_of("#;");
+  while (pos != std::string_view::npos && pos > 0 && line[pos - 1] == '\\')
+    pos = line.find_first_of("#;", pos + 1);
+
+  return StringUtil::StripWhitespace(line.substr(0, pos));
+}
+
+std::string Cheats::EscapeComment(const std::string_view value)
+{
+  std::string ret(value);
+  StringUtil::ReplaceAll(&ret, ";", "\\;");
+  StringUtil::ReplaceAll(&ret, "#", "\\#");
+  return ret;
+}
+
+std::string Cheats::UnescapeComment(const std::string_view value)
+{
+  std::string ret(value);
+  StringUtil::ReplaceAll(&ret, "\\;", ";");
+  StringUtil::ReplaceAll(&ret, "\\#", "#");
+  return ret;
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -2498,7 +2543,7 @@ std::unique_ptr<Cheats::GamesharkCheatCode> Cheats::GamesharkCheatCode::Parse(Co
   while (reader.GetLine(&line))
   {
     // skip comments/empty lines
-    std::string_view linev = StringUtil::StripWhitespace(line);
+    const std::string_view linev = StripComment(line);
     if (linev.empty() || !StringUtil::IsHexDigit(linev[0]))
       continue;
 
@@ -4238,10 +4283,7 @@ std::unique_ptr<Cheats::AssemblyCheatCode> Cheats::AssemblyCheatCode::Parse(Code
   std::string_view line;
   while (reader.GetLine(&line))
   {
-    std::string_view linev = StringUtil::StripWhitespace(line);
-    const size_t comment_pos = linev.find_first_of("#;");
-    if (comment_pos != std::string_view::npos)
-      linev = StringUtil::StripWhitespace(linev.substr(0, comment_pos));
+    std::string_view linev = StripComment(line);
     if (linev.empty())
       continue;
 
