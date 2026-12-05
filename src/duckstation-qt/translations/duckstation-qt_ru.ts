@@ -206,25 +206,25 @@ Do you want to enable hardcore mode?</source>
         <location filename="../achievementsettingswidget.ui" line="155"/>
         <location filename="../achievementsettingswidget.cpp" line="117"/>
         <source>Prefetch Badges</source>
-        <translation>Предварительная загрузка значков</translation>
+        <translation>Предзагрузка значков</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="215"/>
         <location filename="../achievementsettingswidget.cpp" line="101"/>
         <source>Reset Achievement Notification Duration</source>
-        <translation>Сбросить длительность уведомлений о достижениях</translation>
+        <translation>Сброс длительности уведомлений о достижениях</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="272"/>
         <location filename="../achievementsettingswidget.cpp" line="108"/>
         <source>Reset Leaderboard Notification Duration</source>
-        <translation>Сбросить длительность уведомлений списка лидеров</translation>
+        <translation>Сброс длительности уведомлений таблиц лидеров</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="285"/>
         <location filename="../achievementsettingswidget.cpp" line="112"/>
         <source>Show Leaderboard Trackers</source>
-        <translation>Показывать отслеживание рейтингов</translation>
+        <translation>Трекеры таблиц лидеров</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="316"/>
@@ -260,12 +260,12 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.ui" line="382"/>
         <source>Indicator Location:</source>
-        <translation>Расположение индикатора:</translation>
+        <translation>Расположение индикаторов:</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="392"/>
         <source>Indicator Size:</source>
-        <translation>Размер индикатора:</translation>
+        <translation>Размер индикаторов:</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="89"/>
@@ -275,7 +275,7 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.ui" line="78"/>
         <source>View Profile...</source>
-        <translation>Просмотр профиля...</translation>
+        <translation>Открыть профиль...</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="141"/>
@@ -298,14 +298,13 @@ Do you want to enable hardcore mode?</source>
         <location filename="../achievementsettingswidget.ui" line="171"/>
         <location filename="../achievementsettingswidget.cpp" line="99"/>
         <source>Show Achievement Notifications</source>
-        <translation>Показать уведомления о достижениях</translation>
+        <translation>Уведомления о достижениях</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="228"/>
         <location filename="../achievementsettingswidget.cpp" line="106"/>
         <source>Show Leaderboard Notifications</source>
-        <translatorcomment>*Показывать</translatorcomment>
-        <translation>Показать уведомления списка лидеров</translation>
+        <translation>Уведомления таблиц лидеров</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="127"/>
@@ -325,7 +324,7 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="87"/>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>После включения и авторизации, DuckStation будет сканировать достижения при запуске.</translation>
+        <translation>Авторизуйтесь и включите опцию для загрузки достижений при запуске DuckStation.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="96"/>
@@ -340,32 +339,32 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="100"/>
         <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
-        <translation>Отображает всплывающие сообщения о таких событиях, как получение достижений и завершение игры.</translation>
+        <translation>Показывает всплывающие уведомления при разблокировке достижений и отправке счёта в таблицы лидеров.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="107"/>
         <source>Displays popup messages when starting, submitting, or failing a leaderboard challenge.</source>
-        <translation>Отображает всплывающие сообщения при запуске, отправке или провале испытания в списке лидеров.</translation>
+        <translation>Показывает всплывающие уведомления при запуске, отправке счёта или провале испытания таблицы лидеров.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="113"/>
         <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
-        <translation>Отображает таймер в выбранном месте, когда активны испытания в рейтинге.</translation>
+        <translation>Показывает таймер при активных испытаниях таблиц лидеров.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="92"/>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
-        <translation>Если этот параметр включен, каждая сессия будет вести себя так, как будто никакие достижения не были разблокированы.</translation>
+        <translation>Если включено, все достижения для каждой игровой сессии считаются заблокированными.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="84"/>
         <source>(Customize)</source>
-        <translation>(Настроить)</translation>
+        <translation>(Изменить)</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="94"/>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
-        <translation>При включении DuckStation будет считать, что все достижения заблокированы, и не будет отправлять уведомления о разблокировке на сервер.</translation>
+        <translation>Если включено, DuckStation считает все достижения закрытыми и не уведомляет сервер при разблокировке.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="89"/>
@@ -376,7 +375,7 @@ Do you want to enable hardcore mode?</source>
         <location filename="../achievementsettingswidget.cpp" line="47"/>
         <location filename="../achievementsettingswidget.cpp" line="53"/>
         <source> seconds</source>
-        <translation> секунды</translation>
+        <translation> сек.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="99"/>
@@ -398,28 +397,28 @@ Do you want to enable hardcore mode?</source>
         <location filename="../achievementsettingswidget.cpp" line="103"/>
         <location filename="../achievementsettingswidget.cpp" line="110"/>
         <source>Resets the duration to the global setting.</source>
-        <translation>Сбрасывает длительность до значения из глобальных настроек.</translation>
+        <translation>Сбрасывает время отображения к глобальному значению.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="104"/>
         <location filename="../achievementsettingswidget.cpp" line="111"/>
         <source>Resets the duration to the default.</source>
-        <translation>Сбрасывает длительность до значения по умолчанию.</translation>
+        <translation>Сбрасывает время отображения к значению по умолчанию.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="116"/>
         <source>Plays sound effects for events such as achievement unlocks and leaderboard submissions.</source>
-        <translation>Воспроизводит звуковые эффекты для таких событий, как разблокировка достижений и отправка в список лидеров.</translation>
+        <translation>Проигрывает звуковые сигналы при открытии достижений и отправке счёта в таблицы лидеров.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="118"/>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
-        <translation>При запуске игры загружаются все значки достижений, которые пока еще не разблокированы. Это позволит сократить задержки при отображении изображений при разблокировке достижений.</translation>
+        <translation>При запуске игры скачивает значки для всех закрытых достижений. Это снижает задержку вывода изображений при разблокировке.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="120"/>
         <source>Notification Location</source>
-        <translation>Расположение уведомления</translation>
+        <translation>Расположение уведомлений</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="120"/>
@@ -429,7 +428,7 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="121"/>
         <source>Selects the screen location for achievement and leaderboard notifications.</source>
-        <translation>Выбирает место на экране для отображения уведомлений о достижениях и рейтингах.</translation>
+        <translation>Выбор области отображения уведомлений о достижениях и таблиц лидеров.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="122"/>
@@ -442,12 +441,12 @@ Do you want to enable hardcore mode?</source>
         <location filename="../achievementsettingswidget.cpp" line="182"/>
         <location filename="../achievementsettingswidget.cpp" line="185"/>
         <source>Automatic</source>
-        <translation>Автоматически</translation>
+        <translation>Авто</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="123"/>
         <source>Determines the size of achievement notification popups. Automatic will use the same scaling as the Big Picture UI.</source>
-        <translation>Определяет размер всплывающих окон с уведомлениями о достижениях. При выборе параметра «Автоматически» будет использоваться то же масштабирование, что и в интерфейсе Big Picture.</translation>
+        <translation>Определяет размер уведомлений о достижениях. В режиме «Авто» используется масштаб, заданный для интерфейса Big Picture.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="125"/>
@@ -463,7 +462,7 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="126"/>
         <source>Sets the custom scale percentage for achievement notifications.</source>
-        <translation>Устанавливает пользовательский процент масштабирования для уведомлений о достижениях.</translation>
+        <translation>Задаёт пользовательский масштаб уведомлений о достижениях.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="128"/>
@@ -473,17 +472,17 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="128"/>
         <source>Show Notifications</source>
-        <translation>Показать уведомления</translation>
+        <translation>Показывать уведомления</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="129"/>
         <source>Shows a notification or icons in the selected location when a challenge/primed achievement is active.</source>
-        <translation>Отображает уведомление или значки в выбранном месте, когда активное задание или готовое достижение.</translation>
+        <translation>Показывает в выбранной области экрана уведомление или значки для активных испытаний и выполняемых достижений.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="131"/>
         <source>Indicator Location</source>
-        <translation>Расположение индикатора</translation>
+        <translation>Расположение индикаторов</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="131"/>
@@ -493,17 +492,17 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="132"/>
         <source>Selects the screen location for challenge/progress indicators, and leaderboard trackers.</source>
-        <translation>Выбирает местоположение на экране индикаторов задач/прогресса и отслеживания результатов в списке лидеров.</translation>
+        <translation>Выбор области отображения индикаторов испытаний, прогресса и трекеров таблиц лидеров.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="133"/>
         <source>Indicator Size</source>
-        <translation>Размер индикатора</translation>
+        <translation>Размер индикаторов</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="134"/>
         <source>Determines the size of challenge/progress indicators. Automatic will use the same scaling as the Big Picture UI.</source>
-        <translation>Определяет размер индикаторов задач/прогресса. При выборе параметра «Автоматически» будет использоваться то же масштабирование, что и в интерфейсе Big Picture.</translation>
+        <translation>Определяет размер индикаторов испытаний и прогресса. В режиме «Авто» используется масштаб, заданный для интерфейса Big Picture.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="136"/>
@@ -513,7 +512,7 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="137"/>
         <source>Sets the custom scale percentage for challenge/progress indicators.</source>
-        <translation>Устанавливает пользовательский процент масштабирования для индикаторов выполнения задач/прогресса.</translation>
+        <translation>Задаёт пользовательский масштаб индикаторов испытаний и прогресса.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="139"/>
@@ -523,13 +522,13 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="140"/>
         <source>Shows a popup in the selected location when progress towards a measured achievement changes.</source>
-        <translation>Отображает всплывающее окно в выбранном месте при изменении прогресса в достижении определенной цели.</translation>
+        <translation>Показывает всплывающее уведомление при изменении прогреса в накопительном достижении.</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="182"/>
         <location filename="../achievementsettingswidget.cpp" line="186"/>
         <source>Use OSD Scale</source>
-        <translation>Использовать масштаб OSD</translation>
+        <translation>Масштаб индикации</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="182"/>
@@ -545,47 +544,45 @@ Do you want to enable hardcore mode?</source>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="293"/>
         <source>Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?</source>
-        <translation>Режим «Хардкор» не будет активирован до перезапуска игры. Хотите перезапустить игру сейчас?</translation>
+        <translation>Режим хардкора не будет активирован до перезапуска игры. Перезапустить игру сейчас?</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="316"/>
         <source>Logged in as %1
 Token generated %2</source>
-        <translation>Авторизован под именем %1
+        <translation>Выполнен вход для %1
 Токен сгенерирован %2</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.ui" line="100"/>
         <source>Logout</source>
-        <translatorcomment>*Выход*</translatorcomment>
-        <translation>Выйти</translation>
+        <translation>Выход</translation>
     </message>
     <message>
         <location filename="../achievementsettingswidget.cpp" line="322"/>
         <source>Not Logged In.</source>
-        <translatorcomment>*Не авторизовался.</translatorcomment>
-        <translation>Не авторизован.</translation>
+        <translation>Вход не выполнен.</translation>
     </message>
 </context>
 <context>
     <name>Achievements</name>
     <message>
-        <location filename="../../core/system.cpp" line="1903"/>
+        <location filename="../../core/system.cpp" line="1912"/>
         <source>Overriding executable</source>
         <translation>Переопределение исполняемого файла</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3217"/>
+        <location filename="../../core/system.cpp" line="3226"/>
         <source>Loading state</source>
         <translation>Загрузка состояния</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1430"/>
         <source>Rewinding</source>
-        <translation>Перемотка назад</translation>
+        <translation>Обратная перемотка</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="1902"/>
+        <location filename="../../core/system.cpp" line="1911"/>
         <source>Resuming state</source>
         <translation>Возобновление состояния</translation>
     </message>
@@ -596,20 +593,20 @@ Token generated %2</source>
         <source>%n points</source>
         <comment>Achievement points</comment>
         <translation>
-            <numerusform>%n балл</numerusform>
-            <numerusform>%n балла</numerusform>
-            <numerusform>%n баллов</numerusform>
+            <numerusform>%n очко</numerusform>
+            <numerusform>%n очка</numerusform>
+            <numerusform>%n очков</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1564"/>
         <source>Leaderboard attempt started.</source>
-        <translation>Попытка создания списка лидеров началась.</translation>
+        <translation>Запущено испытание таблицы лидеров.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1579"/>
         <source>Leaderboard attempt failed.</source>
-        <translation>Попытка создания списка лидеров не удалась.</translation>
+        <translation>Провалено испытание таблицы лидеров.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1602"/>
@@ -619,7 +616,7 @@ Token generated %2</source>
     <message>
         <location filename="../../core/achievements.cpp" line="1603"/>
         <source>Your Score: {}</source>
-        <translation>Ваш результат: {}</translation>
+        <translation>Ваш счёт: {}</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1604"/>
@@ -629,45 +626,45 @@ Token generated %2</source>
     <message>
         <location filename="../../core/achievements.cpp" line="1638"/>
         <source>Your Time: {0} (Best: {1})</source>
-        <translation>Ваше время: {0} (Лучший результат: {1})</translation>
+        <translation>Ваше время: {0} (лучшее: {1})</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1639"/>
         <source>Your Score: {0} (Best: {1})</source>
-        <translation>Ваш результат: {0} (Лучший: {1})</translation>
+        <translation>Ваш счёт: {0} (лучший: {1})</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1640"/>
         <source>Your Value: {0} (Best: {1})</source>
-        <translation>Ваше значение: {0} (Лучший: {1})</translation>
+        <translation>Ваше значение: {0} (лучшее: {1})</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1650"/>
         <source>Leaderboard Position: {0} of {1}</source>
-        <translation>Позиция в списке лидеров: {0} из {1}</translation>
+        <translation>Место в таблице лидеров: {0} из {1}</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1742"/>
         <source>Challenge Started: {}</source>
-        <translation>Начало испытания: {}</translation>
+        <translation>Запущено испытание: {}</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1773"/>
         <source>Challenge Failed: {}</source>
-        <translation>Испытание не удалось: {}</translation>
+        <translation>Провалено испытание: {}</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2287"/>
         <source>Score: {} ({} casual)
 Unread messages: {}</source>
         <extracomment>Summary for login notification.</extracomment>
-        <translation>Результат: {} ({} в обычном режиме)
-Непрочитанные сообщения: {}</translation>
+        <translation>Счёт: {} ({} обычный режим)
+Непрочитано сообщений: {}</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_settings.cpp" line="6405"/>
         <source>Score: {} ({} casual)</source>
-        <translation>Результат: {} ({} в обычном режиме)</translation>
+        <translation>Счёт: {} ({} обычный режим)</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1861"/>
@@ -699,22 +696,22 @@ Error: {}</source>
     <message>
         <location filename="../../core/achievements.cpp" line="2237"/>
         <source>RetroAchievements Login Failed</source>
-        <translation>RetroAchievements Не удалось войти в систему</translation>
+        <translation>Ошибка входа в RetroAchievements</translation>
     </message>
     <message numerus="yes">
         <location filename="../../core/achievements.cpp" line="487"/>
         <source>Prefetching achievement badges (%n remaining)...</source>
         <comment>Achievement badge prefetch count</comment>
         <translation>
-            <numerusform>Предварительная загрузка значка достижений (остался %n)...</numerusform>
-            <numerusform>Предварительная загрузка значков достижений (осталось %n)...</numerusform>
-            <numerusform>Предварительная загрузка значков достижений (осталось %n)...</numerusform>
+            <numerusform>Предзагрузка значков достижений (остался %n)...</numerusform>
+            <numerusform>Предзагрузка значков достижений (остались %n)...</numerusform>
+            <numerusform>Предзагрузка значков достижений (осталось %n)...</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1425"/>
         <source>Spectator mode enabled.</source>
-        <translation>Включен режим просмотра.</translation>
+        <translation>Включен режим наблюдателя.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1426"/>
@@ -724,7 +721,7 @@ Error: {}</source>
     <message>
         <location filename="../../core/achievements.cpp" line="1432"/>
         <source>Encore mode enabled.</source>
-        <translation>Режим «Encore» включен.</translation>
+        <translation>Включен режим переигровки.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1433"/>
@@ -735,7 +732,7 @@ Error: {}</source>
         <location filename="../../core/achievements.cpp" line="1446"/>
         <location filename="../../core/achievements.cpp" line="1451"/>
         <source>Hardcore mode will be enabled on game restart.</source>
-        <translation>Режим «Хардкор» включится при перезапуске игры.</translation>
+        <translation>Режим хардкора будет включен при перезапуске игры.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1519"/>
@@ -748,7 +745,7 @@ Error: {}</source>
         <location filename="../../core/achievements.cpp" line="1542"/>
         <source>Subset complete.
 {0} and {1}.</source>
-        <translation>Подраздел завершен.
+        <translation>Сабсет завершён.
 {0} и {1}.</translation>
     </message>
     <message>
@@ -766,12 +763,12 @@ We will keep trying to submit this request.</source>
     <message>
         <location filename="../../core/achievements.cpp" line="1902"/>
         <source>Hardcore mode enabled.</source>
-        <translation>Включен режим «Хардкор».</translation>
+        <translation>Включен режим хардкора.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1903"/>
         <source>Hardcore mode disabled.</source>
-        <translation>Режим «Хардкор» отключен.</translation>
+        <translation>Отключен режим хардкора.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1904"/>
@@ -792,7 +789,7 @@ We will keep trying to submit this request.</source>
     <message>
         <location filename="../../core/achievements.cpp" line="2383"/>
         <source>Confirm Hardcore Mode Disable</source>
-        <translation>Подтвердить отключение режима «Хардкор»</translation>
+        <translation>Подтвердите отключение режима хардкора</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2563"/>
@@ -802,7 +799,7 @@ We will keep trying to submit this request.</source>
     <message>
         <location filename="../../core/achievements.cpp" line="2591"/>
         <source>Game database is already being updated.</source>
-        <translation>База данных игры уже обновляется.</translation>
+        <translation>База данных игр уже обновляется.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2624"/>
@@ -812,7 +809,7 @@ We will keep trying to submit this request.</source>
     <message>
         <location filename="../../core/achievements.cpp" line="2644"/>
         <source>Refreshing achievement progress...</source>
-        <translation>Обновляется прогресс достижений...</translation>
+        <translation>Обновление прогресса достижений...</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1431"/>
@@ -824,47 +821,47 @@ We will keep trying to submit this request.</source>
         <source>We were unable to connect to RetroAchievements.
 This session will start in offline mode.</source>
         <translation>Не удалось подключиться к RetroAchievements.
-Этот сеанс начнётся в автономном режиме.</translation>
+Сеанс будет запущен в офлайн-режиме.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1433"/>
         <source>Synchronizing Unlocks</source>
-        <translation>Синхронизация полученных достижений</translation>
+        <translation>Синхронизация достижений</translation>
     </message>
     <message numerus="yes">
         <location filename="../../core/android_strings.h" line="1434"/>
         <source>Synchronizing %n offline unlocks with the server.</source>
         <comment>Synchronizing Unlocks</comment>
         <translation>
-            <numerusform>Синхронизация %n достижения, полученного в автономном режиме, с сервером.</numerusform>
-            <numerusform>Синхронизация %n достижений, полученных в автономном режиме, с сервером.</numerusform>
-            <numerusform>Синхронизация %n достижений, полученных в автономном режиме, с сервером.</numerusform>
+            <numerusform>Синхронизация %n офлайн-достижения с сервером.</numerusform>
+            <numerusform>Синхронизация %n офлайн-достижений с сервером.</numerusform>
+            <numerusform>Синхронизация %n офлайн-достижений с сервером.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1435"/>
         <source>No offline achievement data is available for this game.</source>
-        <translation>Для этой игры нет данных о достижениях для автономного режима.</translation>
+        <translation>Нет данных об офлайн-достижениях для этой игры.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1436"/>
         <source>Failed to parse offline achievement data.</source>
-        <translation>Не удалось обработать данные о достижениях для автономного режима.</translation>
+        <translation>Не удалось обработать данные офлайн-достижений.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="1357"/>
         <source>Achievements Unlocked</source>
         <comment>Pause Menu</comment>
-        <translation>Достижения разблокированы</translation>
+        <translation>Разблокированные достижения</translation>
     </message>
     <message numerus="yes">
         <location filename="../../core/fullscreenui_achievements.cpp" line="1395"/>
         <source>%n unlocks have not been confirmed by the server.</source>
         <comment>Pause Menu</comment>
         <translation>
-            <numerusform>Сервер не подтвердил %n разблокировку.</numerusform>
-            <numerusform>Сервер не подтвердил %n разблокировки.</numerusform>
-            <numerusform>Сервер не подтвердил %n разблокировок.</numerusform>
+            <numerusform>%n разблокировка не подтверждена сервером.</numerusform>
+            <numerusform>%n разблокировки не подтверждены сервером.</numerusform>
+            <numerusform>%n разблокировок не подтверждены сервером.</numerusform>
         </translation>
     </message>
     <message>
@@ -877,7 +874,7 @@ This session will start in offline mode.</source>
         <location filename="../../core/fullscreenui_achievements.cpp" line="1574"/>
         <source>Nearest Completion</source>
         <comment>Pause Menu</comment>
-        <translation>Ближайшая дата завершения</translation>
+        <translation>Близки к завершению</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="1590"/>
@@ -889,13 +886,13 @@ This session will start in offline mode.</source>
         <location filename="../../core/fullscreenui_achievements.cpp" line="1633"/>
         <source>Active Challenge Achievements</source>
         <comment>Pause Menu</comment>
-        <translation>Достижения активных испытаний</translation>
+        <translation>Активные испытания достижений</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="1701"/>
         <source>Active Leaderboard Attempts</source>
         <comment>Pause Menu</comment>
-        <translation>Активные попытки в рейтинге</translation>
+        <translation>Активные испытания таблиц лидеров</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="1766"/>
@@ -911,7 +908,6 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="1788"/>
         <source>Core</source>
-        <translatorcomment>*Счёт?</translatorcomment>
         <translation>Ядро</translation>
     </message>
     <message>
@@ -924,36 +920,36 @@ This session will start in offline mode.</source>
         <source>You have unlocked all achievements in this subset and earned %n points!</source>
         <comment>Point count</comment>
         <translation>
-            <numerusform>Вы разблокировали все достижения в этом подразделе и заработали %n очко!</numerusform>
-            <numerusform>Вы разблокировали все достижения в этом подразделе и заработали %n очка!</numerusform>
-            <numerusform>Вы разблокировали все достижения в этом подразделе и заработали %n очков!</numerusform>
+            <numerusform>Вы разблокировали все достижения сабсета и набрали %n очко!</numerusform>
+            <numerusform>Вы разблокировали все достижения сабсета и набрали %n очка!</numerusform>
+            <numerusform>Вы разблокировали все достижения сабсета и набрали %n очков!</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2154"/>
         <source>You have unlocked {0} of {1} achievements in this subset, earning {2} of {3} possible points.</source>
-        <translation>Вы разблокировали {0} из {1} достижений в этом подразделе, набрав {2} из {3} возможных очков.</translation>
+        <translation>Вы разблокировали {0} из {1} достижений сабсета, набрав {2} очков из {3} возможных.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2165"/>
         <source>This subset has no achievements.</source>
-        <translation>В этом подразделе нет достижений.</translation>
+        <translation>В этом сабсете нет достижений.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../core/fullscreenui_achievements.cpp" line="2195"/>
         <source>%n achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>Unsupported achievement count</comment>
         <translation>
-            <numerusform>%n достижение не поддерживается DuckStation и не будет разблокировано.</numerusform>
-            <numerusform>%n достижения не поддерживается DuckStation и не будет разблокировано.</numerusform>
-            <numerusform>%n достижений не поддерживается DuckStation и не будет разблокировано.</numerusform>
+            <numerusform>%n достижение не поддерживается DuckStation и не может быть разблокировано.</numerusform>
+            <numerusform>%n достижения не поддерживается DuckStation и не могут быть разблокированы.</numerusform>
+            <numerusform>%n достижений не поддерживается DuckStation и не могут быть разблокированы.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2595"/>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2604"/>
         <source>{:.1f}% of players have this achievement</source>
-        <translation>{:.1f}% игроков имеют это достижение</translation>
+        <translation>достижение есть у {:.1f}% игроков</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2585"/>
@@ -969,32 +965,32 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/achievements.cpp" line="2705"/>
         <source>Refresh all progress failed</source>
-        <translation>Обновить весь прогресс не удалось</translation>
+        <translation>Не удалось обновить прогресс</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2384"/>
         <source>{0} cannot be performed while hardcore mode is active. Do you want to disable hardcore mode? {0} will be cancelled if you select No.</source>
-        <translation>{0} нельзя выполнить, пока активен режим &quot;Хардкор&quot;. Вы хотите отключить режим &quot;Хардкор&quot;? {0} будет отменено, если вы выберете &quot;Нет&quot;.</translation>
+        <translation>{0}: действие недоступно в режиме хардкора. Отключить режим хардкора? При выборе «Нет» действие будет отменено.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2116"/>
         <source> (Hardcore Mode)</source>
-        <translation> (режим &quot;Хардкор&quot;)</translation>
+        <translation> (режим хардкора)</translation>
     </message>
     <message numerus="yes">
         <location filename="../../core/fullscreenui_achievements.cpp" line="2131"/>
         <source>You have unlocked all achievements and earned %n points!</source>
         <comment>Point count</comment>
         <translation>
-            <numerusform>Вы открыли все достижения и заработали %n балл!</numerusform>
-            <numerusform>Вы открыли все достижения и заработали %n балла!</numerusform>
-            <numerusform>Вы открыли все достижения и заработали %n баллов!</numerusform>
+            <numerusform>Вы разблокировали все достижения и набрали %n очко!</numerusform>
+            <numerusform>Вы разблокировали все достижения и набрали %n очка!</numerusform>
+            <numerusform>Вы разблокировали все достижения и набрали %n очков!</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="277"/>
         <source>Missable</source>
-        <translation>Можно пропустить</translation>
+        <translation>Невосполнимое</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="278"/>
@@ -1034,7 +1030,7 @@ This session will start in offline mode.</source>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2418"/>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2429"/>
         <source>View Details</source>
-        <translation>Посмотреть детали</translation>
+        <translation>Просмотр деталей</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2394"/>
@@ -1053,31 +1049,27 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/achievements.cpp" line="2093"/>
         <source>Unknown</source>
-        <translatorcomment>*Неизвестный</translatorcomment>
-        <translation>Неизвестно</translation>
+        <translation>Неизвестные</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2094"/>
         <source>Locked</source>
-        <translatorcomment>*Заблокирован *Блокировка</translatorcomment>
-        <translation>Заблокировано</translation>
+        <translation>Закрытые</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2095"/>
         <source>Unlocked</source>
-        <translatorcomment>*Разблокирован</translatorcomment>
-        <translation>Разблокировано</translation>
+        <translation>Открытые</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2096"/>
         <source>Unsupported</source>
-        <translation>Не поддерживается</translation>
+        <translation>Неподдерживаемые</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2098"/>
         <source>Recently Unlocked</source>
-        <translatorcomment>*Разблокирован</translatorcomment>
-        <translation>Недавно разблокировано</translation>
+        <translation>Разблокированные недавно</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2099"/>
@@ -1100,7 +1092,7 @@ This session will start in offline mode.</source>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3034"/>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3052"/>
         <source>Change Subset</source>
-        <translation>Изменить подраздел</translation>
+        <translation>Сменить сабсет</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2389"/>
@@ -1112,7 +1104,7 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2480"/>
         <source>XXX points</source>
-        <translation>ХХХ баллов</translation>
+        <translation>ХХХ очков</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1372"/>
@@ -1123,7 +1115,6 @@ This session will start in offline mode.</source>
         <location filename="../../core/achievements.cpp" line="1373"/>
         <source>You have unlocked {} of %n achievements</source>
         <comment>Achievement popup</comment>
-        <translatorcomment>**открыли</translatorcomment>
         <translation>
             <numerusform>Вы разблокировали {} достижение из %n</numerusform>
             <numerusform>Вы разблокировали {} достижения из %n</numerusform>
@@ -1153,61 +1144,60 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3324"/>
         <source>Loading...</source>
-        <translatorcomment>*Загружается</translatorcomment>
         <translation>Загрузка...</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3212"/>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3220"/>
         <source>Change Page</source>
-        <translation>Изменить страницу</translation>
+        <translation>Сменить страницу</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="2102"/>
         <source>Unlocked in Casual</source>
-        <translation>Разблокировано в обычном режиме</translation>
+        <translation>Открытые в обычном режиме</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2777"/>
         <source>Leaderboards are not available.</source>
-        <translation>Списки лидеров недоступны.</translation>
+        <translation>Таблицы лидеров недоступны.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2779"/>
         <source>This game has no leaderboards.</source>
-        <translation>В этой игре нет списков лидеров.</translation>
+        <translation>В этой игре нет таблиц лидеров.</translation>
     </message>
     <message numerus="yes">
         <location filename="../../core/fullscreenui_achievements.cpp" line="2909"/>
         <source>This subset has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
-            <numerusform>В этом подразделе %n список лидеров.</numerusform>
-            <numerusform>В этом подразделе %n списка лидеров.</numerusform>
-            <numerusform>В этом подразделе %n списков лидеров.</numerusform>
+            <numerusform>В этом сабсете %n таблица лидеров.</numerusform>
+            <numerusform>В этом сабсете %n таблицы лидеров.</numerusform>
+            <numerusform>В этом сабсете %n таблиц лидеров.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3214"/>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3222"/>
         <source>View Profile</source>
-        <translation>Посмотреть профиль</translation>
+        <translation>Открыть профиль</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3402"/>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3425"/>
         <source>Leaderboard download failed</source>
-        <translation>Загрузка списка лидеров не удалась</translation>
+        <translation>Не удалось загрузить таблицу лидеров</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1385"/>
         <source>Hardcore mode is enabled. Cheats and save states are unavailable.</source>
-        <translation>Включён режим &quot;Хардкор&quot;. Читы и сохранения недоступны.</translation>
+        <translation>Включен режим хардкора. Чит-коды и сохранения состояний недоступны.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1389"/>
         <source>Hardcore mode is disabled. Leaderboards will not be tracked.</source>
-        <translation>Режим &quot;Хардкор&quot; отключён. Лидеры не будут отслеживаться.</translation>
+        <translation>Режим хардкора отключен. Таблицы лидеров не отслеживаются.</translation>
     </message>
     <message>
         <location filename="../../core/achievements.cpp" line="1394"/>
@@ -1225,7 +1215,6 @@ This session will start in offline mode.</source>
         <location filename="../../core/achievements.cpp" line="1410"/>
         <source>%n achievements are not supported by DuckStation.</source>
         <comment>Achievement popup</comment>
-        <translatorcomment>*поддерживаются</translatorcomment>
         <translation>
             <numerusform>%n достижение не поддерживается DuckStation.</numerusform>
             <numerusform>%n достижения не поддерживаются DuckStation.</numerusform>
@@ -1246,22 +1235,22 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2137"/>
         <source>You have unlocked {0} of {1} achievements, earning {2} of {3} possible points.</source>
-        <translation>Вы разблокировали {0} достижений из {1} и заработали {2} из {3} возможных баллов.</translation>
+        <translation>Вы разблокировали {0} достижений из {1}, набрав {2} очков из {3} возможных.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2179"/>
         <source>You have unlocked {0} of {1} unpromoted achievements, earning {2} of {3} possible points.</source>
-        <translation>Вы открыли {0} из {1} неутверждённых достижений, заработав {2} очков из {3} возможных.</translation>
+        <translation>Вы разблокировали {0} из {1} неутверждённых достижений, набрав {2} очков из {3} возможных.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2220"/>
         <source>Game was beaten {0}, and completed {1}.</source>
-        <translation>Игра пройдена {0}, а завершена {1}.</translation>
+        <translation>Игра пройдена {0} и завершена {1}.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2225"/>
         <source>Subset was beaten {0}, and completed {1}.</source>
-        <translation>Подраздел пройден {0}, а завершён {1}.</translation>
+        <translation>Сабсет пройден {0} и завершён {1}.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2232"/>
@@ -1271,7 +1260,7 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2234"/>
         <source>Subset was beaten {0}.</source>
-        <translation>Подраздел пройден {0}.</translation>
+        <translation>Сабсет пройден {0}.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2241"/>
@@ -1281,7 +1270,7 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2243"/>
         <source>Subset was completed {0}.</source>
-        <translation>Подраздел завершён {0}.</translation>
+        <translation>Сабсет завершён {0}.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2589"/>
@@ -1291,7 +1280,7 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="2927"/>
         <source>Submitting scores is disabled because hardcore mode is off. Leaderboards are read-only.</source>
-        <translation>Отправка результатов отключена, так как режим «Хардкор» выключен. Список лидеров доступен только для чтения.</translation>
+        <translation>Отправка результатов отключена, так как режим хардкора не активен. Таблицы лидеров доступны только для просмотра.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3102"/>
@@ -1301,7 +1290,7 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3108"/>
         <source>Name</source>
-        <translation>Имя</translation>
+        <translation>Название</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3113"/>
@@ -1311,8 +1300,7 @@ This session will start in offline mode.</source>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3114"/>
         <source>Score</source>
-        <translatorcomment>*Показатель *Счет</translatorcomment>
-        <translation>Результат</translation>
+        <translation>Счёт</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_achievements.cpp" line="3115"/>
@@ -4435,7 +4423,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="116"/>
         <source>Selects which location on the screen messages are displayed.</source>
         <comment>settings_summary_osd_message_location</comment>
-        <translation>Выбор области экрана для отображения сообщений.</translation>
+        <translation>Выбор области экрана для вывода сообщений.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="117"/>
@@ -4471,7 +4459,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="122"/>
         <source>Determines how long error messages are displayed on screen.</source>
         <comment>settings_summary_osd_error_duration</comment>
-        <translation>Определяет время отображения сообщений об ошибках.</translation>
+        <translation>Определяет длительность сообщений об ошибках.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="123"/>
@@ -4483,7 +4471,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="124"/>
         <source>Determines how long warning messages are displayed on screen.</source>
         <comment>settings_summary_osd_warning_duration</comment>
-        <translation>Определяет время отображения предупреждающих сообщений.</translation>
+        <translation>Определяет длительность предупреждающих сообщений.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="125"/>
@@ -4495,7 +4483,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="126"/>
         <source>Determines how long information messages are displayed on screen.</source>
         <comment>settings_summary_osd_info_duration</comment>
-        <translation>Определяет время отображения информационных сообщений.</translation>
+        <translation>Определяет длительность информационных сообщений.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="127"/>
@@ -4507,7 +4495,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="128"/>
         <source>Determines how long messages for quick actions, such as saving or loading states, are displayed on screen.</source>
         <comment>settings_summary_osd_quick_duration</comment>
-        <translation>Определяет время отображения сообщений о быстрых действиях, таких как создание или загрузка сохранений.</translation>
+        <translation>Определяет длительность сообщений о быстрых действиях, таких как создание или загрузка сохранений.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="129"/>
@@ -4615,7 +4603,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="212"/>
         <source>Show Grid Captions</source>
         <comment>settings_show_grid_captions</comment>
-        <translation>Подписи в сетке</translation>
+        <translation>Названия в сетке</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="213"/>
@@ -4741,7 +4729,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="256"/>
         <source>Controls how long achievement notifications stay on screen, in seconds.</source>
         <comment>settings_summary_notifications_duration</comment>
-        <translation>Определяет время отображения уведомлений о достижениях.</translation>
+        <translation>Определяет длительность уведомлений о достижениях.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="257"/>
@@ -4753,7 +4741,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="258"/>
         <source>Controls how long leaderboard notifications stay on screen, in seconds.</source>
         <comment>settings_summary_leaderboards_duration</comment>
-        <translation>Определяет время отображения уведомлений таблиц лидеров.</translation>
+        <translation>Определяет длительность уведомлений таблиц лидеров.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="259"/>
@@ -4837,7 +4825,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="272"/>
         <source>Shows a notification or icons in the selected location when a challenge/primed achievement is active.</source>
         <comment>settings_summary_challenge_indicator_mode</comment>
-        <translation>Показывает в выбранной области экрана уведомление или значки для активных испытаний и выполняемых достижений.</translation>
+        <translation>Показывает в выбранной области экрана уведомление или значки активных испытаний и выполняемых достижений.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="273"/>
@@ -4885,7 +4873,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="280"/>
         <source>Downloads all locked achievement badges when starting the game, reducing delays when showing unlock images.</source>
         <comment>settings_summary_prefetch_badges</comment>
-        <translation>При запуске игры скачивает значки всех закрытых достижений, чтобы уменьшить задержку отображения при разблокировке.</translation>
+        <translation>При запуске игры скачивает значки для всех закрытых достижений, чтобы уменьшить задержку отображения при разблокировке.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="283"/>
@@ -4897,7 +4885,7 @@ Current Binding: %s</source>
         <location filename="../../core/android_strings.h" line="284"/>
         <source>Forces all RetroAchievements server calls to fail, useful for testing offline mode.</source>
         <comment>settings_summary_test_offline_mode</comment>
-        <translation>Принудительно отклоняет все запросы к RetroAchievements для тестирования автономного режима.</translation>
+        <translation>Принудительно отклоняет все запросы к RetroAchievements для тестирования офлайн-режима.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="285"/>
@@ -6718,7 +6706,7 @@ Are you sure you want to continue?</source>
         <location filename="../../core/android_strings.h" line="1067"/>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
         <comment>settings_summary_fast_forward_access</comment>
-        <translation>Ускоряет эмуляцию при сохранении и загрузке. Снижает время ожидания в играх с частым обращением к карте памяти.</translation>
+        <translation>Ускоряет эмуляцию во время сохранения и загрузки. Снижает время ожидания в играх с частым обращением к карте памяти.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1068"/>
@@ -6742,7 +6730,7 @@ Are you sure you want to continue?</source>
         <location filename="../../core/android_strings.h" line="1079"/>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
         <comment>settings_summary_load_image_to_ram</comment>
-        <translation>Загружает образ игры в оперативную память. Помогает избежать задержек при нестабильной скорости чтения с накопителя или по сети.</translation>
+        <translation>Загружает образ игры в оперативную память. Помогает избежать задержек при нестабильной скорости накопителя или чтении по сети.</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1080"/>
@@ -10534,7 +10522,7 @@ ${serial}: Serial of the game.</translation>
         <location filename="../../core/android_strings.h" line="1070"/>
         <source>Installed RAM</source>
         <comment>settings_ram_size</comment>
-        <translation>Установленный объём ОЗУ</translation>
+        <translation>Объём ОЗУ</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1097"/>
@@ -12008,27 +11996,27 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 <context>
     <name>Cheats</name>
     <message>
-        <location filename="../../core/cheats.cpp" line="324"/>
+        <location filename="../../core/cheats.cpp" line="327"/>
         <source>Gameshark</source>
         <translation>Gameshark</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="324"/>
+        <location filename="../../core/cheats.cpp" line="327"/>
         <source>Assembly</source>
         <translation>Ассемблер</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="353"/>
+        <location filename="../../core/cheats.cpp" line="356"/>
         <source>Manual</source>
         <translation>Вручную</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="354"/>
+        <location filename="../../core/cheats.cpp" line="357"/>
         <source>Automatic (Frame End)</source>
         <translation>Автоматически (в конце кадра)</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../core/cheats.cpp" line="1190"/>
+        <location filename="../../core/cheats.cpp" line="1213"/>
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -12038,7 +12026,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../core/cheats.cpp" line="1197"/>
+        <location filename="../../core/cheats.cpp" line="1220"/>
         <source>%n cheats are enabled.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -12048,17 +12036,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         </translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="1198"/>
+        <location filename="../../core/cheats.cpp" line="1221"/>
         <source>This may crash games.</source>
         <translation>Это может привести к сбоям в играх.</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="1204"/>
+        <location filename="../../core/cheats.cpp" line="1227"/>
         <source>No cheats/patches are found or enabled.</source>
         <translation>Чит-коды/патчи не найдены или не включены.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../core/cheats.cpp" line="1224"/>
+        <location filename="../../core/cheats.cpp" line="1247"/>
         <source>%n cheats</source>
         <comment>Cheats blocked by hardcore mode</comment>
         <translation>
@@ -12068,7 +12056,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../core/cheats.cpp" line="1226"/>
+        <location filename="../../core/cheats.cpp" line="1249"/>
         <source>%n patches</source>
         <comment>Patches blocked by hardcore mode</comment>
         <translation>
@@ -12078,27 +12066,27 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         </translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="1229"/>
+        <location filename="../../core/cheats.cpp" line="1252"/>
         <source>{0} and {1} disabled by achievements hardcore mode/safe mode.</source>
         <translation>{0} и {1} отключены режимом хардкора достижений/безопасным режимом.</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="1231"/>
+        <location filename="../../core/cheats.cpp" line="1254"/>
         <source>{} disabled by achievements hardcore mode/safe mode.</source>
         <translation>{} отключены режимом хардкора достижений/безопасным режимом.</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="1331"/>
+        <location filename="../../core/cheats.cpp" line="1354"/>
         <source>Cheat &apos;{}&apos; applied.</source>
         <translation>Чит-код &apos;{}&apos; применён.</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="1641"/>
+        <location filename="../../core/cheats.cpp" line="1660"/>
         <source>Failed to parse cheat code</source>
         <translation>Не удалось обработать чит-код</translation>
     </message>
     <message>
-        <location filename="../../core/cheats.cpp" line="355"/>
+        <location filename="../../core/cheats.cpp" line="358"/>
         <source>Automatic (Frame Start)</source>
         <translation>Автоматически (в начале кадра)</translation>
     </message>
@@ -12563,7 +12551,7 @@ Select a controller type above to connect one.</source>
     <message>
         <location filename="../controllerbindingwidget_analog_controller.ui" line="200"/>
         <source>Left Analog</source>
-        <translation type="unfinished">Левый аналоговый стик</translation>
+        <translation>Левый аналоговый стик</translation>
     </message>
     <message>
         <location filename="../controllerbindingwidget_analog_controller.ui" line="357"/>
@@ -12628,7 +12616,7 @@ Select a controller type above to connect one.</source>
     <message>
         <location filename="../controllerbindingwidget_analog_controller.ui" line="752"/>
         <source>Right Analog</source>
-        <translation type="unfinished">Правый аналоговый стик</translation>
+        <translation>Правый аналоговый стик</translation>
     </message>
     <message>
         <location filename="../controllerbindingwidget_analog_controller.ui" line="909"/>
@@ -12648,7 +12636,7 @@ Select a controller type above to connect one.</source>
     <message>
         <location filename="../controllerbindingwidget_analog_controller.ui" line="1040"/>
         <source>Analog</source>
-        <translation type="unfinished">Analog</translation>
+        <translation>Analog</translation>
     </message>
     <message>
         <location filename="../controllerbindingwidget_analog_controller.ui" line="1009"/>
@@ -15137,156 +15125,161 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
 <context>
     <name>DebuggingSettingsWidget</name>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="145"/>
+        <location filename="../debuggingsettingswidget.cpp" line="127"/>
         <source>Select folder for %1</source>
         <translation>Выберите папку для %1</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="184"/>
+        <location filename="../debuggingsettingswidget.cpp" line="157"/>
         <source>Apply Game Settings</source>
         <translation>Применять настройки игр</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="188"/>
+        <location filename="../debuggingsettingswidget.cpp" line="161"/>
         <source>Apply Compatibility Settings</source>
         <translation>Применять настройки совместимости</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="190"/>
+        <location filename="../debuggingsettingswidget.cpp" line="163"/>
         <source>Load Devices From Save States</source>
         <translation>Загрузить устройства из сохраненных состояний</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="192"/>
+        <location filename="../debuggingsettingswidget.cpp" line="165"/>
         <source>Pause On Start</source>
         <translation>Пауза при запуске</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="194"/>
+        <location filename="../debuggingsettingswidget.cpp" line="167"/>
         <source>Save State Compression</source>
         <translation>Сжатие сохранений состояния</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="202"/>
+        <location filename="../debuggingsettingswidget.cpp" line="175"/>
         <source>Display Active Start Offset</source>
         <translation>Смещение начала активной области экрана</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="204"/>
+        <location filename="../debuggingsettingswidget.cpp" line="177"/>
         <source>Display Active End Offset</source>
         <translation>Смещение конца активной области экрана</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="206"/>
+        <location filename="../debuggingsettingswidget.cpp" line="179"/>
         <source>Display Line Start Offset</source>
         <translation>Смещение начала строки экрана</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="208"/>
+        <location filename="../debuggingsettingswidget.cpp" line="181"/>
         <source>Display Line End Offset</source>
         <translation>Смещение конца строки экрана</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="213"/>
-        <location filename="../debuggingsettingswidget.cpp" line="215"/>
-        <location filename="../debuggingsettingswidget.cpp" line="217"/>
-        <location filename="../debuggingsettingswidget.cpp" line="236"/>
-        <location filename="../debuggingsettingswidget.cpp" line="239"/>
+        <location filename="../debuggingsettingswidget.cpp" line="186"/>
+        <location filename="../debuggingsettingswidget.cpp" line="188"/>
+        <location filename="../debuggingsettingswidget.cpp" line="190"/>
+        <location filename="../debuggingsettingswidget.cpp" line="211"/>
+        <location filename="../debuggingsettingswidget.cpp" line="214"/>
         <source> cycles</source>
         <translation> циклов</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="219"/>
+        <location filename="../debuggingsettingswidget.cpp" line="192"/>
         <source>Enable Recompiler Memory Exceptions</source>
         <translation>Исключения памяти в рекомпиляторе</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="221"/>
+        <location filename="../debuggingsettingswidget.cpp" line="194"/>
         <source>Enable Recompiler Block Linking</source>
         <translation>Связывание блоков в рекомпиляторе</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="223"/>
+        <location filename="../debuggingsettingswidget.cpp" line="196"/>
         <source>Enable Recompiler Fast Memory Access</source>
         <translation>Быстрый доступ к памяти в рекомпиляторе</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="227"/>
+        <location filename="../debuggingsettingswidget.cpp" line="200"/>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <translation>Ускорение циклов простоя в рекомпиляторе</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="230"/>
+        <location filename="../debuggingsettingswidget.cpp" line="202"/>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Автоприменение патчей PGXP</translation>
+    </message>
+    <message>
+        <location filename="../debuggingsettingswidget.cpp" line="205"/>
         <source>CD-ROM Mechacon Version</source>
         <translation>Версия Мехакона дисковода</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="234"/>
+        <location filename="../debuggingsettingswidget.cpp" line="209"/>
         <source>CD-ROM Max Read Speedup Cycles</source>
         <translation>Максимальное ускорение циклов чтения дисковода</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="237"/>
+        <location filename="../debuggingsettingswidget.cpp" line="212"/>
         <source>CD-ROM Max Seek Speedup Cycles</source>
         <translation>Максимальное количество циклов ускорения поиска на дисководе</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="240"/>
+        <location filename="../debuggingsettingswidget.cpp" line="215"/>
         <source>CD-ROM Disable Speedup on MDEC</source>
         <translation>Отключить ускорение MDEC дисковода</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="242"/>
+        <location filename="../debuggingsettingswidget.cpp" line="217"/>
         <source>CD-ROM Region Check</source>
         <translation>Проверка региона дисковода</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="244"/>
+        <location filename="../debuggingsettingswidget.cpp" line="219"/>
         <source>CD-ROM SubQ Skew</source>
         <translation>Смещение SubQ CD-ROM</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="246"/>
+        <location filename="../debuggingsettingswidget.cpp" line="221"/>
         <source>Allow Booting Without SBI File</source>
         <translation>Разрешить запуск без файла SBI</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="249"/>
+        <location filename="../debuggingsettingswidget.cpp" line="224"/>
         <source>Enable GDB Server</source>
         <translation>Включить сервер GDB</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="251"/>
+        <location filename="../debuggingsettingswidget.cpp" line="226"/>
         <source>GDB Server Port</source>
         <translation>Порт сервера GDB</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="254"/>
+        <location filename="../debuggingsettingswidget.cpp" line="229"/>
         <source>Enable PCSX Expansion Region</source>
         <translation>Включить область расширения PCSX</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="256"/>
+        <location filename="../debuggingsettingswidget.cpp" line="231"/>
         <source>Export Shared Memory</source>
         <translation>Экспорт общей памяти</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="258"/>
+        <location filename="../debuggingsettingswidget.cpp" line="233"/>
         <source>Redirect SIO to TTY</source>
         <translation>Перенаправление SIO на TTY</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="260"/>
+        <location filename="../debuggingsettingswidget.cpp" line="235"/>
         <source>Enable PCDrv</source>
         <translation>Включить PCDrv</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="262"/>
+        <location filename="../debuggingsettingswidget.cpp" line="237"/>
         <source>Enable PCDrv Writes</source>
         <translation>Включить запись PCDrv</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="264"/>
+        <location filename="../debuggingsettingswidget.cpp" line="239"/>
         <source>PCDrv Root Directory</source>
         <translation>Корневой каталог PCDrv</translation>
     </message>
@@ -15311,17 +15304,17 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Значение</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="212"/>
+        <location filename="../debuggingsettingswidget.cpp" line="185"/>
         <source>DMA Max Slice Cycles</source>
         <translation>Макс. циклы порции DMA</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="214"/>
+        <location filename="../debuggingsettingswidget.cpp" line="187"/>
         <source>DMA Halt Cycles</source>
         <translation>Циклы приостановки DMA</translation>
     </message>
     <message>
-        <location filename="../debuggingsettingswidget.cpp" line="216"/>
+        <location filename="../debuggingsettingswidget.cpp" line="189"/>
         <source>GPU Max Runahead Cycles</source>
         <translation>Макс. циклы упреждения GPU</translation>
     </message>
@@ -15469,12 +15462,12 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <location filename="../emulationsettingswidget.ui" line="42"/>
         <source>Fast Forward Speed:</source>
-        <translation>Скорость перемотки:</translation>
+        <translation>Ускоренная перемотка:</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="49"/>
         <source>Turbo Speed:</source>
-        <translation>Ускорение:</translation>
+        <translation>Турбо-скорость:</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="68"/>
@@ -15497,19 +15490,19 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <location filename="../emulationsettingswidget.ui" line="88"/>
         <location filename="../emulationsettingswidget.cpp" line="114"/>
         <source>Optimal Frame Pacing</source>
-        <translation>Оптимальная частота кадров</translation>
+        <translation>Оптимальный темп кадров</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="95"/>
         <location filename="../emulationsettingswidget.cpp" line="120"/>
         <source>Reduce Input Latency</source>
-        <translation>Уменьшить задержку ввода</translation>
+        <translation>Снижение задержки ввода</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="102"/>
         <location filename="../emulationsettingswidget.cpp" line="129"/>
         <source>Skip Duplicate Frame Display</source>
-        <translation>Пропустить отображение дубликатов кадров</translation>
+        <translation>Пропуск идентичных кадров</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="117"/>
@@ -15529,7 +15522,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <location filename="../emulationsettingswidget.ui" line="195"/>
         <source>Enable Rewinding</source>
-        <translation>Включить перемотку назад</translation>
+        <translation>Включить обратную перемотку</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="148"/>
@@ -15554,7 +15547,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <location filename="../emulationsettingswidget.ui" line="142"/>
         <source>Rewind</source>
-        <translation>Перемотка назад</translation>
+        <translation>Обратная перемотка</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="155"/>
@@ -15565,18 +15558,18 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <location filename="../emulationsettingswidget.ui" line="202"/>
         <location filename="../emulationsettingswidget.cpp" line="140"/>
         <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Использовать программную отрисовку (экономия видеопамяти)</translation>
+        <translation>Программный рендерер (режим низкой VRAM)</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="218"/>
         <source>Runahead:</source>
-        <translation>Опережение:</translation>
+        <translation>Упреждение ввода:</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="226"/>
         <location filename="../emulationsettingswidget.cpp" line="147"/>
         <source>Disabled</source>
-        <translation>Отключено</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.ui" line="231"/>
@@ -15647,7 +15640,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <location filename="../emulationsettingswidget.cpp" line="96"/>
         <source>Fast Forward Speed</source>
-        <translation>Скорость перемотки</translation>
+        <translation>Ускоренная перемотка</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.cpp" line="96"/>
@@ -15663,7 +15656,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <location filename="../emulationsettingswidget.cpp" line="99"/>
         <source>Turbo Speed</source>
-        <translation>Ускорение</translation>
+        <translation>Турбо-скорость</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.cpp" line="100"/>
@@ -15784,7 +15777,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <location filename="../emulationsettingswidget.ui" line="212"/>
         <location filename="../emulationsettingswidget.cpp" line="147"/>
         <source>Runahead</source>
-        <translation>Опережение</translation>
+        <translation>Упреждение ввода</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.cpp" line="148"/>
@@ -15799,7 +15792,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <location filename="../emulationsettingswidget.cpp" line="30"/>
         <source>Unlimited</source>
-        <translation>Не ограничена</translation>
+        <translation>Без ограничения</translation>
     </message>
     <message>
         <location filename="../emulationsettingswidget.cpp" line="258"/>
@@ -16634,7 +16627,7 @@ You cannot undo this action.</source>
     <message>
         <location filename="../../core/fullscreenui_strings.h" line="161"/>
         <source>Changes the amount of video RAM installed in the emulated console. Retail games do not use extra VRAM.</source>
-        <translation>Изменяет объём видеопамяти эмулируемой консоли. Коммерческие игры не используют расширенную видеопамять.</translation>
+        <translation>Изменяет объём VRAM эмулируемой консоли. Коммерческие игры не используют расширенную видеопамять.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_strings.h" line="162"/>
@@ -17164,7 +17157,7 @@ You cannot undo this action.</source>
     <message>
         <location filename="../../core/fullscreenui_strings.h" line="303"/>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
-        <translation>При запуске игры загружаются все значки заблокированных достижений. Это позволит сократить задержки при отображении изображений при разблокировке достижений.</translation>
+        <translation>При запуске игры скачивает значки для всех закрытых достижений. Это снижает задержку вывода изображений при разблокировке.</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_strings.h" line="304"/>
@@ -19104,7 +19097,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <location filename="../../core/fullscreenui_strings.h" line="475"/>
         <source>Latency Control</source>
-        <translatorcomment>(Эмуляция)</translatorcomment>
         <translation>Управление задержкой</translation>
     </message>
     <message>
@@ -19125,8 +19117,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <location filename="../../core/fullscreenui_strings.h" line="482"/>
         <source>Leaderboards</source>
-        <translatorcomment>Таблица-Таблицы список-списки</translatorcomment>
-        <translation>Список лидеров</translation>
+        <translation>Таблицы лидеров</translation>
     </message>
     <message>
         <location filename="../../core/fullscreenui_strings.h" line="485"/>
@@ -21263,7 +21254,7 @@ Do you want to {0} anyway?</source>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="1200"/>
         <source>Compiling Shaders...</source>
-        <translation type="unfinished">Компиляция шейдеров...</translation>
+        <translation>Компиляция шейдеров...</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="1201"/>
@@ -21283,12 +21274,12 @@ Do you want to {0} anyway?</source>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="624"/>
         <source>Multisample anti-aliasing set to {}x (SSAA).</source>
-        <translation type="unfinished">Мультисэмплинг установлен на {}x (SSAA).</translation>
+        <translation>Мультисэмплинг установлен на {}x (SSAA).</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="630"/>
         <source>Multisample anti-aliasing set to {}x.</source>
-        <translation type="unfinished">Мультисэмплинг установлен на {}x.</translation>
+        <translation>Мультисэмплинг установлен на {}x.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="762"/>
@@ -21303,49 +21294,48 @@ Do you want to {0} anyway?</source>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="780"/>
         <source>Texture filter &apos;{}/{}&apos; is not supported with the current renderer.</source>
-        <translatorcomment>*Отрисовки *Рендером</translatorcomment>
-        <translation type="unfinished">Фильтрация текстур &apos;{}/{}&apos; не поддерживается текущим рендерером.</translation>
+        <translation>Фильтрация текстур &apos;{}/{}&apos; не поддерживается текущим рендерером.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="794"/>
         <source>Shader blending is not supported by your current GPU.</source>
-        <translation type="unfinished">Смешивание в шейдере не поддерживается вашим GPU.</translation>
+        <translation>Смешивание в шейдере не поддерживается текущим GPU.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="795"/>
         <location filename="../../core/gpu_hw.cpp" line="812"/>
         <source>It requires framebuffer fetch, feedback loops, or rasterizer order views.</source>
-        <translation type="unfinished">Для этого требуется выборка из кадрового буфера, циклы обратной связи или порядок просмотра растеризатора.</translation>
+        <translation>Для этого требуются выборка из буфера кадра, циклы обратной связи или представления порядка растеризации.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="811"/>
         <source>PGXP depth buffer is not supported by your current GPU or renderer.</source>
-        <translation type="unfinished">Буфер глубины PGXP не поддерживается вашим GPU или рендерером.</translation>
+        <translation>Буфер глубины PGXP не поддерживается текущим GPU или рендерером.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="803"/>
         <source>Multisample anti-aliasing is not supported when using shader blending.</source>
-        <translation type="unfinished">Мультисэмплинг не поддерживается при использовании смешивания в шейдере.</translation>
+        <translation>Мультисэмплинг не поддерживается при использовании смешивания в шейдере.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="823"/>
         <source>Geometry shaders are not supported by your GPU, and are required for wireframe rendering.</source>
-        <translation type="unfinished">Шейдеры геометрии не поддерживаются вашим GPU и необходимы для каркасной отрисовки.</translation>
+        <translation>Геометрические шейдеры не поддерживаются вашим GPU и необходимы для каркасной отрисовки.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="838"/>
         <source>Resolution scale {0}x is not divisible by downsample scale {1}x, downsampling disabled.</source>
-        <translation type="unfinished">Масштаб разрешения {0}x не делится на масштаб даунсэмплинга {1}x, даунсэмплинг отключен.</translation>
+        <translation>Масштаб разрешения {0}x не делится на масштаб даунсэмплинга {1}x, даунсэмплинг отключен.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="846"/>
         <source>Resolution scale {0}x is not divisible by downsample scale {1}x, using {2}x instead.</source>
-        <translation type="unfinished">Масштаб разрешения {0}x не делится на масштаб даунсэмплинга {1}x, вместо этого используется {2}x.</translation>
+        <translation>Масштаб разрешения {0}x не делится на масштаб даунсэмплинга {1}x, переключение на {2}x.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw.cpp" line="871"/>
         <source>Resolution scale {0}x not supported for adaptive downsampling, using {1}x.</source>
-        <translation type="unfinished">Масштаб разрешения {0}x не поддерживается для адаптивного даунсэмплинга, используется {1}x.</translation>
+        <translation>Масштаб разрешения {0}x не поддерживается адаптивным даунсэмплингом, переключение на {1}x.</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw_texture_cache.cpp" line="1482"/>
@@ -21357,7 +21347,7 @@ Do you want to {0} anyway?</source>
     <message>
         <location filename="../../core/gpu_hw_texture_cache.cpp" line="3488"/>
         <source>Preloading replacement textures...</source>
-        <translation type="unfinished">Предзагрузка внешних текстур...</translation>
+        <translation>Предзагрузка замен текстур...</translation>
     </message>
     <message>
         <location filename="../../core/gpu_hw_texture_cache.cpp" line="3489"/>
@@ -21368,7 +21358,7 @@ Do you want to {0} anyway?</source>
         <location filename="../../core/gpu_hw_texture_cache.cpp" line="3763"/>
         <source>%n replacement textures found.</source>
         <comment>Replacement texture count</comment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Найдена %n замена текстур.</numerusform>
             <numerusform>Найдено %n замены текстур.</numerusform>
             <numerusform>Найдено %n замен текстур.</numerusform>
@@ -21377,7 +21367,7 @@ Do you want to {0} anyway?</source>
     <message>
         <location filename="../../core/gpu_hw_texture_cache.cpp" line="3765"/>
         <source>No replacement textures found.</source>
-        <translation type="unfinished">Замены текстур не найдены.</translation>
+        <translation>Замены текстур не найдены.</translation>
     </message>
 </context>
 <context>
@@ -22396,13 +22386,13 @@ Are you sure you want to continue?</source>
         <location filename="../../core/game_list.cpp" line="269"/>
         <source>Disc</source>
         <comment>EntryType</comment>
-        <translation>Диск</translation>
+        <translation>Диски</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="270"/>
         <source>Disc Set</source>
         <comment>EntryType</comment>
-        <translation>Сет дисков</translation>
+        <translation>Сеты дисков</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="271"/>
@@ -22420,7 +22410,7 @@ Are you sure you want to continue?</source>
         <location filename="../../core/game_list.cpp" line="273"/>
         <source>Playlist</source>
         <comment>EntryType</comment>
-        <translation>Плейлист</translation>
+        <translation>Плейлисты</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="274"/>
@@ -22444,7 +22434,7 @@ Are you sure you want to continue?</source>
         <location filename="../../core/game_list.cpp" line="301"/>
         <source>Title</source>
         <comment>Column</comment>
-        <translation>Заголовок</translation>
+        <translation>Название</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="302"/>
@@ -22504,7 +22494,7 @@ Are you sure you want to continue?</source>
         <location filename="../../core/game_list.cpp" line="311"/>
         <source>Data Size</source>
         <comment>Column</comment>
-        <translation>Размер данных</translation>
+        <translation>Объём данных</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="312"/>
@@ -22527,7 +22517,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../../core/game_list.cpp" line="896"/>
         <source>Scanning directory &apos;{}&apos;...</source>
-        <translation>Сканирование каталога &apos;{}&apos;...</translation>
+        <translation>Сканирование папки &apos;{}&apos;...</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="946"/>
@@ -22537,18 +22527,18 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../../core/game_list.cpp" line="2065"/>
         <source>URL template must contain at least one of ${title}, ${localizedtitle}, ${savetitle}, ${filetitle}, or ${serial}.</source>
-        <translation>Шаблон URL должен содержать хотя бы один из следующих элементов: ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} или ${serial}.</translation>
+        <translation>Шаблон адреса должен содержать хотя бы одну переменную ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} или ${serial}.</translation>
     </message>
     <message>
         <location filename="../gamelistwidget.cpp" line="326"/>
         <location filename="../../core/game_list.cpp" line="241"/>
         <source>Unknown</source>
-        <translation>Неизвестный</translation>
+        <translation>Неизвестно</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="2099"/>
         <source>No URLs to download enumerated.</source>
-        <translation>URL-адреса для загрузки не перечислены.</translation>
+        <translation>Адреса для загрузки не указаны.</translation>
     </message>
     <message>
         <location filename="../../core/game_list.cpp" line="349"/>
@@ -22578,7 +22568,7 @@ Are you sure you want to continue?</source>
         <location filename="../../core/android_strings.h" line="1456"/>
         <source>Automatic</source>
         <comment>IconSource</comment>
-        <translation>Автоматически</translation>
+        <translation>Авто</translation>
     </message>
 </context>
 <context>
@@ -22622,7 +22612,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="31"/>
         <source>Search Directories (will be scanned for games)</source>
-        <translation type="unfinished">Папки поиска (будут сканироваться на наличие игр)</translation>
+        <translation>Папки поиска (будут сканироваться на наличие игр)</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="57"/>
@@ -22640,19 +22630,19 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="123"/>
         <source>Excluded Paths (will not be scanned)</source>
-        <translation type="unfinished">Скрытые пути (не будут сканироваться)</translation>
+        <translation>Скрытые пути (не сканируются)</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="242"/>
         <location filename="../gamelistsettingswidget.cpp" line="368"/>
         <source>Scan For New Games</source>
-        <translation type="unfinished">Искать новые игры</translation>
+        <translation>Искать новые игры</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="259"/>
         <location filename="../gamelistsettingswidget.cpp" line="372"/>
         <source>Rescan All Games</source>
-        <translation type="unfinished">Пересканировать все игры</translation>
+        <translation>Пересканировать все игры</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="360"/>
@@ -22687,7 +22677,7 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="436"/>
         <source>Open Directory...</source>
-        <translation type="unfinished">Открыть папку...</translation>
+        <translation>Открыть папку...</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="449"/>
@@ -22697,12 +22687,12 @@ Are you sure you want to continue?</source>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="457"/>
         <source>No excluded paths. Files or folders added here will be skipped when scanning.</source>
-        <translation type="unfinished">Нет скрытых путей. Добавленные файлы или папки будут пропускаться при сканировании.</translation>
+        <translation>Нет скрытых путей. Добавленные файлы или папки не будут сканироваться.</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="470"/>
         <source>Select Search Directory</source>
-        <translation type="unfinished">Выберите папку для поиска</translation>
+        <translation>Выберите папку для поиска</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="481"/>
@@ -22714,19 +22704,19 @@ Are you sure you want to continue?</source>
         <source>Would you like to scan the directory &quot;%1&quot; recursively?
 
 Scanning recursively takes more time, but will identify files in subdirectories.</source>
-        <translation type="unfinished">Хотите рекурсивно просканировать папку &quot;%1&quot;?
+        <translation>Запустить рекурсивный поиск в папке &quot;%1&quot;?
 
 Рекурсивное сканирование занимает больше времени, но распознает файлы в подпапках.</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="509"/>
         <source>Select Path</source>
-        <translation type="unfinished">Выберите путь</translation>
+        <translation>Выберите путь</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.cpp" line="519"/>
         <source>Select Directory</source>
-        <translation type="unfinished">Выберите папку</translation>
+        <translation>Выберите папку</translation>
     </message>
     <message>
         <location filename="../gamelistsettingswidget.ui" line="149"/>
@@ -27198,7 +27188,7 @@ Shift-click to set multiple bindings.</source>
     <message>
         <location filename="../mainwindow.ui" line="1437"/>
         <source>Media Ca&amp;pture</source>
-        <translation>&amp;Запись мультимедиа</translation>
+        <translation>&amp;Захват медиа</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1440"/>
@@ -27365,7 +27355,7 @@ Shift-click to set multiple bindings.</source>
     <message>
         <location filename="../mainwindow.ui" line="1290"/>
         <source>&amp;Merge Multi-Disc Games</source>
-        <translation>&amp;Объединение многодисковых игр</translation>
+        <translation>&amp;Объединять сеты дисков</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1293"/>
@@ -28369,7 +28359,7 @@ This action cannot be undone.</source>
     <message>
         <location filename="../mainwindow.cpp" line="3639"/>
         <source>Media Capture</source>
-        <translation>Запись мультимедиа</translation>
+        <translation>Захват медиа</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="241"/>
@@ -28522,7 +28512,7 @@ This build of DuckStation requires FFmpeg v{}, with library versions:
     <message>
         <location filename="../../core/memory_card_image.cpp" line="338"/>
         <source>Insufficient free blocks, {} blocks are needed, but only have {}.</source>
-        <translation type="unfinished">Недостаточно свободных блоков. Требуется {} блоков, но доступно только {}.</translation>
+        <translation>Недостаточно свободных блоков. Требуется {} блоков, но доступно только {}.</translation>
     </message>
     <message>
         <location filename="../../core/memory_card_image.cpp" line="487"/>
@@ -28948,7 +28938,7 @@ Error: {1}</source>
     <message>
         <location filename="../memorycardrenamefiledialog.ui" line="44"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;WARNING: &lt;/span&gt;Renaming memory card files may result in saves becoming inaccessible or corrupted. Be sure to make backups first.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot;font-weight:700;&quot;&gt;ВНИМАНИЕ: &lt;/span&gt;Смена имён файлов карт памяти может привести к проблемам с доступом и повреждению сохранений. Перед изменениями убедитесь, что вы сделали резервные копии.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot;font-weight:700;&quot;&gt;ВНИМАНИЕ: &lt;/span&gt;Изменение имён файлов карт памяти может привести к проблемам с доступом и повреждению сохранений. Перед изменением убедитесь, что вы сделали резервные копии.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../memorycardrenamefiledialog.ui" line="62"/>
@@ -30033,18 +30023,18 @@ Error: {1}</source>
 <context>
     <name>OSDMessage</name>
     <message>
-        <location filename="../../core/settings.cpp" line="1122"/>
+        <location filename="../../core/settings.cpp" line="1125"/>
         <source>Disabling PCDrv because no root directory is specified.</source>
         <translation>Отключение PCDrv, поскольку не указан корневой каталог.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1132"/>
+        <location filename="../../core/settings.cpp" line="1135"/>
         <source>PGXP is incompatible with the software renderer, disabling PGXP.</source>
         <translatorcomment>*отображением *визуализацией</translatorcomment>
         <translation>PGXP несовместим с программной отрисовкой, PGXP отключен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5014"/>
+        <location filename="../../core/system.cpp" line="5023"/>
         <source>Recompiler options changed, flushing all blocks.</source>
         <translation>Параметры перекомпилятора изменились, очистка всех блоков.</translation>
     </message>
@@ -30185,76 +30175,76 @@ Error: {1}</source>
         <translation>Включён звук компакт-диска.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4403"/>
+        <location filename="../../core/system.cpp" line="4412"/>
         <source>Swapped memory card ports. Both ports have a memory card.</source>
         <translatorcomment>*Порты карт памяти поменялись местами</translatorcomment>
         <translation>Поменялись местами порты карт памяти. В оба порта устанавливается карта памяти.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4409"/>
+        <location filename="../../core/system.cpp" line="4418"/>
         <source>Swapped memory card ports. Port 2 has a memory card, Port 1 is empty.</source>
         <translation>Поменялись местами порты карт памяти. Порт 2 имеет карту памяти, порт 1 пуст.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4415"/>
+        <location filename="../../core/system.cpp" line="4424"/>
         <source>Swapped memory card ports. Port 1 has a memory card, Port 2 is empty.</source>
         <translation>Поменялись местами порты карт памяти. Порт 1 имеет карту памяти, порт 2 пуст.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4420"/>
+        <location filename="../../core/system.cpp" line="4429"/>
         <source>Swapped memory card ports. Neither port has a memory card.</source>
         <translation>Поменялись местами порты карт памяти. Ни в одном из портов нет карты памяти.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4521"/>
+        <location filename="../../core/system.cpp" line="4530"/>
         <source>Failed to open disc image &apos;{}&apos;: {}.</source>
         <translation>Не удалось открыть образ диска &apos;{}&apos;: {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4540"/>
+        <location filename="../../core/system.cpp" line="4549"/>
         <source>Inserted disc &apos;{}&apos; ({}).</source>
         <translation>Вставлен диск &apos;{}&apos; ({}).</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5075"/>
+        <location filename="../../core/system.cpp" line="5084"/>
         <source>Switching to {}{} GPU renderer.</source>
         <translation>Переключение на отрисовку с использованием GPU {}{}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6678"/>
+        <location filename="../../core/system.cpp" line="6687"/>
         <source>Widescreen rendering is now enabled, and aspect ratio is set to {}.</source>
         <translation>Включена широкоэкранная отрисовка, а соотношение сторон установлено на {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6685"/>
+        <location filename="../../core/system.cpp" line="6694"/>
         <source>Widescreen rendering is now disabled, and aspect ratio is set to {}.</source>
         <translation>Отключена широкоэкранная отрисовка, а соотношение сторон установлено на {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4976"/>
+        <location filename="../../core/system.cpp" line="4985"/>
         <source>Switching to {} audio backend.</source>
         <translation>Переключение на движок звука {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="1696"/>
+        <location filename="../../core/system.cpp" line="1705"/>
         <source>Game restarted.</source>
         <translation>Игра перезагружена.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4999"/>
+        <location filename="../../core/system.cpp" line="5008"/>
         <source>Switching to {} CPU execution mode.</source>
         <translatorcomment>*выполнения *исполнения</translatorcomment>
         <translation>Переключение режима выполнения процессора в {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5977"/>
+        <location filename="../../core/system.cpp" line="5986"/>
         <source>Failed to save undo load state:
 {}</source>
         <translation>Не удалось сохранить состояние отмены загрузки:
 {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6701"/>
+        <location filename="../../core/system.cpp" line="6710"/>
         <source>Switching to {} renderer...</source>
         <translation>Переключение отрисовки на {}...</translation>
     </message>
@@ -32007,1070 +31997,1070 @@ Do you want to create this directory?</source>
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../../core/settings.cpp" line="1286"/>
+        <location filename="../../core/settings.cpp" line="1289"/>
         <source>None</source>
         <comment>LogLevel</comment>
         <translation>Нет</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1287"/>
+        <location filename="../../core/settings.cpp" line="1290"/>
         <source>Error</source>
         <comment>LogLevel</comment>
-        <translation>Ошибка</translation>
+        <translation>Ошибки</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1288"/>
+        <location filename="../../core/settings.cpp" line="1291"/>
         <source>Warning</source>
         <comment>LogLevel</comment>
-        <translation>Предупреждение</translation>
+        <translation>Предупреждения</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1289"/>
+        <location filename="../../core/settings.cpp" line="1292"/>
         <source>Information</source>
         <comment>LogLevel</comment>
         <translation>Информация</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1290"/>
+        <location filename="../../core/settings.cpp" line="1293"/>
         <source>Verbose</source>
         <comment>LogLevel</comment>
         <translation>Подробный</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1291"/>
+        <location filename="../../core/settings.cpp" line="1294"/>
         <source>Developer</source>
         <comment>LogLevel</comment>
         <translation>Разработчик</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1292"/>
+        <location filename="../../core/settings.cpp" line="1295"/>
         <source>Debug</source>
         <comment>LogLevel</comment>
         <translation>Отладка</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1293"/>
+        <location filename="../../core/settings.cpp" line="1296"/>
         <source>Trace</source>
         <comment>LogLevel</comment>
         <translation>Трассировка</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1327"/>
+        <location filename="../../core/settings.cpp" line="1330"/>
         <source>Auto-Detect</source>
         <comment>ConsoleRegion</comment>
         <translation>Автоопределение</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1328"/>
+        <location filename="../../core/settings.cpp" line="1331"/>
         <source>NTSC-J (Japan)</source>
         <comment>ConsoleRegion</comment>
         <translation>NTSC-J (Япония)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1329"/>
+        <location filename="../../core/settings.cpp" line="1332"/>
         <source>NTSC-U/C (US, Canada)</source>
         <comment>ConsoleRegion</comment>
         <translation>NTSC-U/C (США, Канада)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1330"/>
+        <location filename="../../core/settings.cpp" line="1333"/>
         <source>PAL (Europe, Australia)</source>
         <comment>ConsoleRegion</comment>
         <translation>PAL (Европа, Австралия)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1362"/>
+        <location filename="../../core/settings.cpp" line="1365"/>
         <source>NTSC-J</source>
         <comment>DiscRegion</comment>
         <translation>NTSC-J</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1363"/>
+        <location filename="../../core/settings.cpp" line="1366"/>
         <source>NTSC-U/C</source>
         <comment>DiscRegion</comment>
         <translation>NTSC-U/C</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1364"/>
+        <location filename="../../core/settings.cpp" line="1367"/>
         <source>PAL</source>
         <comment>DiscRegion</comment>
         <translation>PAL</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1365"/>
+        <location filename="../../core/settings.cpp" line="1368"/>
         <source>Other</source>
         <comment>DiscRegion</comment>
-        <translation>Прочие</translation>
+        <translation>Другой</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1366"/>
+        <location filename="../../core/settings.cpp" line="1369"/>
         <source>Non-PS1</source>
         <comment>DiscRegion</comment>
         <translation>Не-PS1</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1397"/>
+        <location filename="../../core/settings.cpp" line="1400"/>
         <source>2MB (Standard)</source>
         <comment>CPURAMSize</comment>
         <translation>2 МБ (стандартный)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1398"/>
+        <location filename="../../core/settings.cpp" line="1401"/>
         <source>4MB</source>
         <comment>CPURAMSize</comment>
         <translation>4 МБ</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1399"/>
+        <location filename="../../core/settings.cpp" line="1402"/>
         <source>4MB (Forced)</source>
         <comment>CPURAMSize</comment>
         <translation>4 МБ (принудительно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1400"/>
+        <location filename="../../core/settings.cpp" line="1403"/>
         <source>8MB</source>
         <comment>CPURAMSize</comment>
         <translation>8 МБ</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1401"/>
+        <location filename="../../core/settings.cpp" line="1404"/>
         <source>8MB (Forced)</source>
         <comment>CPURAMSize</comment>
         <translation>8 МБ (принудительно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1402"/>
+        <location filename="../../core/settings.cpp" line="1405"/>
         <source>16MB</source>
         <comment>CPURAMSize</comment>
         <translation>16 МБ</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1403"/>
+        <location filename="../../core/settings.cpp" line="1406"/>
         <source>16MB (Forced)</source>
         <comment>CPURAMSize</comment>
         <translation>16 МБ (принудительно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1475"/>
+        <location filename="../../core/settings.cpp" line="1478"/>
         <source>1MB (Standard)</source>
         <comment>GPUVRAMSize</comment>
         <translation>1 МБ (стандартный)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1476"/>
+        <location filename="../../core/settings.cpp" line="1479"/>
         <source>2MB</source>
         <comment>GPUVRAMSize</comment>
         <translation>2 МБ</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1477"/>
+        <location filename="../../core/settings.cpp" line="1480"/>
         <source>2MB (Forced)</source>
         <comment>GPUVRAMSize</comment>
         <translation>2 МБ (принудительно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1512"/>
+        <location filename="../../core/settings.cpp" line="1515"/>
         <source>Interpreter (Slowest)</source>
         <comment>CPUExecutionMode</comment>
         <translation>Интерпретатор (самый медленный)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1513"/>
+        <location filename="../../core/settings.cpp" line="1516"/>
         <source>Cached Interpreter (Faster)</source>
         <comment>CPUExecutionMode</comment>
         <translation>Кешированный интерпретатор (быстрее)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1514"/>
+        <location filename="../../core/settings.cpp" line="1517"/>
         <source>Recompiler (Fastest)</source>
         <comment>CPUExecutionMode</comment>
         <translation>Рекомпилятор (самый быстрый)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1548"/>
+        <location filename="../../core/settings.cpp" line="1551"/>
         <source>Disabled (Slowest)</source>
         <comment>CPUFastmemMode</comment>
-        <translation>Отключено (самый медленный)</translation>
+        <translation>Откл. (самый медленный)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1549"/>
+        <location filename="../../core/settings.cpp" line="1552"/>
         <source>MMap (Fastest)</source>
         <comment>CPUFastmemMode</comment>
         <translation>MMap (самый быстрый)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1550"/>
+        <location filename="../../core/settings.cpp" line="1553"/>
         <source>LUT (Faster)</source>
         <comment>CPUFastmemMode</comment>
         <translation>LUT (быстрее)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1595"/>
+        <location filename="../../core/settings.cpp" line="1598"/>
         <source>Automatic</source>
         <comment>GPURenderer</comment>
-        <translation>Автоматический</translation>
+        <translation>Авто</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1597"/>
+        <location filename="../../core/settings.cpp" line="1600"/>
         <source>Direct3D 11</source>
         <comment>GPURenderer</comment>
         <translation>Direct3D 11</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1598"/>
+        <location filename="../../core/settings.cpp" line="1601"/>
         <source>Direct3D 12</source>
         <comment>GPURenderer</comment>
         <translation>Direct3D 12</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1601"/>
+        <location filename="../../core/settings.cpp" line="1604"/>
         <source>Metal</source>
         <comment>GPURenderer</comment>
         <translation>Metal</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1604"/>
+        <location filename="../../core/settings.cpp" line="1607"/>
         <source>Vulkan</source>
         <comment>GPURenderer</comment>
         <translation>Vulkan</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1607"/>
+        <location filename="../../core/settings.cpp" line="1610"/>
         <source>OpenGL</source>
         <comment>GPURenderer</comment>
         <translation>OpenGL</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1609"/>
+        <location filename="../../core/settings.cpp" line="1612"/>
         <source>Software</source>
         <comment>GPURenderer</comment>
         <translation>Программный</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1721"/>
+        <location filename="../../core/settings.cpp" line="1724"/>
         <source>Nearest-Neighbor</source>
         <comment>GPUTextureFilter</comment>
         <translation>Ближайший сосед</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1722"/>
+        <location filename="../../core/settings.cpp" line="1725"/>
         <source>Bilinear</source>
         <comment>GPUTextureFilter</comment>
         <translation>Билинейная</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1723"/>
+        <location filename="../../core/settings.cpp" line="1726"/>
         <source>Bilinear (No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Билинейная (без смешивания краев)</translation>
+        <translation>Билинейная (без смешивания краёв)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1724"/>
+        <location filename="../../core/settings.cpp" line="1727"/>
         <source>JINC2 (Slow)</source>
         <comment>GPUTextureFilter</comment>
         <translation>JINC2 (медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1725"/>
+        <location filename="../../core/settings.cpp" line="1728"/>
         <source>JINC2 (Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>JINC2 (медленно, без смешивания краев)</translation>
+        <translation>JINC2 (медленно, без смешивания краёв)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1726"/>
+        <location filename="../../core/settings.cpp" line="1729"/>
         <source>Monotonic Cubic (Very Slow)</source>
         <comment>GPUTextureFilter</comment>
         <translation>Монотонная кубическая (очень медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1727"/>
+        <location filename="../../core/settings.cpp" line="1730"/>
         <source>Monotonic Cubic (Very Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Монотонная кубическая (очень медленно, без смешивания краев)</translation>
+        <translation>Монотонная кубическая (очень медленно, без смешивания краёв)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1728"/>
+        <location filename="../../core/settings.cpp" line="1731"/>
         <source>Adaptive Diagonal (Slow)</source>
         <comment>GPUTextureFilter</comment>
         <translation>Адаптивная диагональная (медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1729"/>
+        <location filename="../../core/settings.cpp" line="1732"/>
         <source>Adaptive Diagonal (Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Адаптивная диагональная (медленно, без смешивания краев)</translation>
+        <translation>Адаптивная диагональная (медленно, без смешивания краёв)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1730"/>
+        <location filename="../../core/settings.cpp" line="1733"/>
         <source>DCCI (Extremely Slow)</source>
         <comment>GPUTextureFilter</comment>
         <translation>DCCI (крайне медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1731"/>
+        <location filename="../../core/settings.cpp" line="1734"/>
         <source>DCCI (Extremely Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>DCCI (крайне медленно, без смешивания краев)</translation>
+        <translation>DCCI (крайне медленно, без смешивания краёв)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1732"/>
+        <location filename="../../core/settings.cpp" line="1735"/>
         <source>xBR (Very Slow)</source>
         <comment>GPUTextureFilter</comment>
         <translation>xBR (очень медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1733"/>
+        <location filename="../../core/settings.cpp" line="1736"/>
         <source>xBR (Very Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>xBR (очень медленно, без смешивания краев)</translation>
+        <translation>xBR (очень медленно, без смешивания краёв)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1734"/>
+        <location filename="../../core/settings.cpp" line="1737"/>
         <source>Sharp Bilinear</source>
         <comment>GPUTextureFilter</comment>
         <translation>Чёткая билинейная</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1735"/>
+        <location filename="../../core/settings.cpp" line="1738"/>
         <source>Scale2x (EPX)</source>
         <comment>GPUTextureFilter</comment>
         <translation>Scale2x (EPX)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1736"/>
+        <location filename="../../core/settings.cpp" line="1739"/>
         <source>Scale3x (Slow)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Scale3x (медленный)</translation>
+        <translation>Scale3x (медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1737"/>
+        <location filename="../../core/settings.cpp" line="1740"/>
         <source>MMPX (Slow)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>MMPX (медленный)</translation>
+        <translation>MMPX (медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1738"/>
+        <location filename="../../core/settings.cpp" line="1741"/>
         <source>MMPX Enhanced (Slow)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>MMPX расширенный (медленный)</translation>
+        <translation>MMPX расширенный (медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1739"/>
+        <location filename="../../core/settings.cpp" line="1742"/>
         <source>MMPX Advanced (Very Slow)</source>
         <comment>GPUTextureFilter</comment>
         <translation>MMPX Advanced (очень медленно)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1773"/>
+        <location filename="../../core/settings.cpp" line="1776"/>
         <source>Unscaled</source>
         <comment>GPUDitheringMode</comment>
         <translation>Без масштабирования</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1774"/>
+        <location filename="../../core/settings.cpp" line="1777"/>
         <source>Unscaled (Shader Blending)</source>
         <comment>GPUDitheringMode</comment>
-        <translation>Без масштабирования (смешивание шейдеров)</translation>
+        <translation>Без масштабирования (смешивание в шейдере)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1775"/>
+        <location filename="../../core/settings.cpp" line="1778"/>
         <source>Scaled</source>
         <comment>GPUDitheringMode</comment>
-        <translation>Масштабирование</translation>
+        <translation>С масштабированием</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1776"/>
+        <location filename="../../core/settings.cpp" line="1779"/>
         <source>Scaled (Shader Blending)</source>
         <comment>GPUDitheringMode</comment>
-        <translation>Масштабирование (смешивание шейдеров)</translation>
+        <translation>С масштабированием (смешивание в шейдере)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1777"/>
+        <location filename="../../core/settings.cpp" line="1780"/>
         <source>True Color</source>
         <comment>GPUDitheringMode</comment>
         <translation>True Color</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1778"/>
+        <location filename="../../core/settings.cpp" line="1781"/>
         <source>True Color (Full)</source>
         <comment>GPUDitheringMode</comment>
-        <translation>True Color (полноцветный)</translation>
+        <translation>True Color (полный дипазон)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1853"/>
+        <location filename="../../core/settings.cpp" line="1856"/>
         <source>Disabled</source>
         <comment>GPULineDetectMode</comment>
-        <translation>Отключен</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1854"/>
+        <location filename="../../core/settings.cpp" line="1857"/>
         <source>Quads</source>
         <comment>GPULineDetectMode</comment>
-        <translation>Квадраты</translation>
+        <translation>Прямоугольники</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1855"/>
+        <location filename="../../core/settings.cpp" line="1858"/>
         <source>Triangles (Basic)</source>
         <comment>GPULineDetectMode</comment>
         <translation>Треугольники (базовый)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1856"/>
+        <location filename="../../core/settings.cpp" line="1859"/>
         <source>Triangles (Aggressive)</source>
         <comment>GPULineDetectMode</comment>
         <translation>Треугольники (агрессивный)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1886"/>
+        <location filename="../../core/settings.cpp" line="1889"/>
         <source>Disabled</source>
         <comment>GPUDownsampleMode</comment>
-        <translation>Отключен</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1887"/>
+        <location filename="../../core/settings.cpp" line="1890"/>
         <source>Box (Downsample 3D/Smooth All)</source>
         <comment>GPUDownsampleMode</comment>
-        <translation>Квадрат (понижение разрешения 3D/сгладить все)</translation>
+        <translation>Блочный (понижает 3D/сглаживает всё)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1888"/>
+        <location filename="../../core/settings.cpp" line="1891"/>
         <source>Adaptive (Preserve 3D/Smooth 2D)</source>
         <comment>GPUDownsampleMode</comment>
-        <translation>Адаптивный (сохранение 3D/сглаживание 2D)</translation>
+        <translation>Адаптивный (сохраняет 3D/сглаживает 2D)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1917"/>
+        <location filename="../../core/settings.cpp" line="1920"/>
         <source>Disabled</source>
         <comment>GPUWireframeMode</comment>
-        <translation>Отключен</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1918"/>
+        <location filename="../../core/settings.cpp" line="1921"/>
         <source>Overlay Wireframe</source>
         <comment>GPUWireframeMode</comment>
         <translation>Наложение каркаса</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1919"/>
+        <location filename="../../core/settings.cpp" line="1922"/>
         <source>Only Wireframe</source>
         <comment>GPUWireframeMode</comment>
         <translation>Только каркас</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1949"/>
+        <location filename="../../core/settings.cpp" line="1952"/>
         <source>Disabled</source>
         <comment>GPUDumpCompressionMode</comment>
-        <translation>Отключено</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1950"/>
+        <location filename="../../core/settings.cpp" line="1953"/>
         <source>Zstandard (Low)</source>
         <comment>GPUDumpCompressionMode</comment>
         <translation>Zstandard (низкая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1951"/>
+        <location filename="../../core/settings.cpp" line="1954"/>
         <source>Zstandard (Default)</source>
         <comment>GPUDumpCompressionMode</comment>
         <translation>Zstandard (по умолчанию)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1952"/>
+        <location filename="../../core/settings.cpp" line="1955"/>
         <source>Zstandard (High)</source>
         <comment>GPUDumpCompressionMode</comment>
         <translation>Zstandard (высокая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1953"/>
+        <location filename="../../core/settings.cpp" line="1956"/>
         <source>XZ (Low)</source>
         <comment>GPUDumpCompressionMode</comment>
         <translation>XZ (низкая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1954"/>
+        <location filename="../../core/settings.cpp" line="1957"/>
         <source>XZ (Default)</source>
         <comment>GPUDumpCompressionMode</comment>
         <translation>XZ (по умолчанию)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1955"/>
+        <location filename="../../core/settings.cpp" line="1958"/>
         <source>XZ (High)</source>
         <comment>GPUDumpCompressionMode</comment>
         <translation>XZ (высокая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1990"/>
+        <location filename="../../core/settings.cpp" line="1993"/>
         <source>Disabled (Flickering)</source>
         <comment>DisplayDeinterlacingMode</comment>
-        <translation>Отключено (мерцание)</translation>
+        <translation>Откл. (мерцание)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1991"/>
+        <location filename="../../core/settings.cpp" line="1994"/>
         <source>Weave (Combing)</source>
         <comment>DisplayDeinterlacingMode</comment>
         <translatorcomment>*Смешивание ?</translatorcomment>
-        <translation>Волновой (расчесывание)</translation>
+        <translation>Слияние (эффект гребёнки)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1992"/>
+        <location filename="../../core/settings.cpp" line="1995"/>
         <source>Blend (Blur)</source>
         <comment>DisplayDeinterlacingMode</comment>
         <translation>Смешивание (размытие)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1993"/>
+        <location filename="../../core/settings.cpp" line="1996"/>
         <source>Adaptive (FastMAD)</source>
         <comment>DisplayDeinterlacingMode</comment>
         <translation>Адаптивный (FastMAD)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1994"/>
+        <location filename="../../core/settings.cpp" line="1997"/>
         <source>Progressive (Optimal)</source>
         <comment>DisplayDeinterlacingMode</comment>
-        <translation>Прогрессивный (оптимальный)</translation>
+        <translation>Прогрессивный (оптимально)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2026"/>
+        <location filename="../../core/settings.cpp" line="2029"/>
         <source>None</source>
         <comment>DisplayCropMode</comment>
         <translation>Нет</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2027"/>
+        <location filename="../../core/settings.cpp" line="2030"/>
         <source>Only Overscan Area</source>
         <comment>DisplayCropMode</comment>
-        <translation>Только нерабочая область экрана</translation>
+        <translation>Только область оверскана</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2028"/>
+        <location filename="../../core/settings.cpp" line="2031"/>
         <source>Only Overscan Area (Aspect Uncorrected)</source>
         <comment>DisplayCropMode</comment>
-        <translation>Только нерабочая область экрана (пропорции не скорректированы)</translation>
+        <translation>Только область оверскана (без коррекции пропорций)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2029"/>
+        <location filename="../../core/settings.cpp" line="2032"/>
         <source>All Borders</source>
         <comment>DisplayCropMode</comment>
         <translation>Все границы</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2030"/>
+        <location filename="../../core/settings.cpp" line="2033"/>
         <source>All Borders (Aspect Uncorrected)</source>
         <comment>DisplayCropMode</comment>
-        <translation>Все границы (пропорции не скорректированы)</translation>
+        <translation>Все границы (без коррекции пропорций)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2065"/>
+        <location filename="../../core/settings.cpp" line="2068"/>
         <source>None</source>
         <comment>DisplayFineCropMode</comment>
         <translation>Нет</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2066"/>
+        <location filename="../../core/settings.cpp" line="2069"/>
         <source>Video Resolution</source>
         <comment>DisplayFineCropMode</comment>
         <translation>Разрешение видео</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2067"/>
+        <location filename="../../core/settings.cpp" line="2070"/>
         <source>Internal Resolution</source>
         <comment>DisplayFineCropMode</comment>
         <translation>Внутреннее разрешение</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2068"/>
+        <location filename="../../core/settings.cpp" line="2071"/>
         <source>Window Resolution</source>
         <comment>DisplayFineCropMode</comment>
         <translation>Разрешение окна</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2099"/>
+        <location filename="../../core/settings.cpp" line="2102"/>
         <source>Auto (Game Native)</source>
         <comment>DisplayAspectRatio</comment>
-        <translation>Автоматически (нативно игре)</translation>
+        <translation>Авто (пропорции игры)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2101"/>
+        <location filename="../../core/settings.cpp" line="2104"/>
         <source>Stretch To Fill</source>
         <comment>DisplayAspectRatio</comment>
-        <translation>Растянуть до заполнения</translation>
+        <translation>На весь экран</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2103"/>
+        <location filename="../../core/settings.cpp" line="2106"/>
         <source>PAR 1:1</source>
         <comment>DisplayAspectRatio</comment>
         <translation>PAR 1:1</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2184"/>
+        <location filename="../../core/settings.cpp" line="2187"/>
         <source>Left / Top</source>
         <comment>DisplayAlignment</comment>
         <translation>Слева / сверху</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2185"/>
+        <location filename="../../core/settings.cpp" line="2188"/>
         <source>Center</source>
         <comment>DisplayAlignment</comment>
         <translation>По центру</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2186"/>
+        <location filename="../../core/settings.cpp" line="2189"/>
         <source>Right / Bottom</source>
         <comment>DisplayAlignment</comment>
         <translation>Справа / снизу</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2216"/>
+        <location filename="../../core/settings.cpp" line="2219"/>
         <source>No Rotation</source>
         <comment>DisplayRotation</comment>
-        <translation>Без поворота</translation>
+        <translation>Без вращения</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2217"/>
+        <location filename="../../core/settings.cpp" line="2220"/>
         <source>Rotate 90° (Clockwise)</source>
         <comment>DisplayRotation</comment>
         <translation>Поворот на 90° (по часовой стрелке)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2218"/>
+        <location filename="../../core/settings.cpp" line="2221"/>
         <source>Rotate 180° (Vertical Flip)</source>
         <comment>DisplayRotation</comment>
-        <translation>Поворот на 180° (вертикальный поворот)</translation>
+        <translation>Поворот на 180° (развернуть по вертикали)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2219"/>
+        <location filename="../../core/settings.cpp" line="2222"/>
         <source>Rotate 270° (Clockwise)</source>
         <comment>DisplayRotation</comment>
         <translation>Поворот на 270° (по часовой стрелке)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2254"/>
+        <location filename="../../core/settings.cpp" line="2257"/>
         <source>Auto-Detect</source>
         <comment>ForceVideoTiming</comment>
         <translation>Автоопределение</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2255"/>
+        <location filename="../../core/settings.cpp" line="2258"/>
         <source>NTSC (60 Hz)</source>
         <comment>ForceVideoTiming</comment>
         <translation>NTSC (60 Гц)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2256"/>
+        <location filename="../../core/settings.cpp" line="2259"/>
         <source>PAL (50 Hz)</source>
         <comment>ForceVideoTiming</comment>
         <translation>PAL (50 Гц)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2288"/>
+        <location filename="../../core/settings.cpp" line="2291"/>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Ближайший сосед</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2289"/>
+        <location filename="../../core/settings.cpp" line="2292"/>
         <source>Nearest-Neighbor (Integer)</source>
         <comment>DisplayScalingMode</comment>
-        <translation>Ближайший сосед (целочисленный)</translation>
-    </message>
-    <message>
-        <location filename="../../core/settings.cpp" line="2290"/>
-        <source>Bilinear (Smooth)</source>
-        <comment>DisplayScalingMode</comment>
-        <translation>Билинейный (мягкий)</translation>
-    </message>
-    <message>
-        <location filename="../../core/settings.cpp" line="2291"/>
-        <source>Bilinear (Hybrid)</source>
-        <comment>DisplayScalingMode</comment>
-        <translation>Билинейный (смешанный)</translation>
-    </message>
-    <message>
-        <location filename="../../core/settings.cpp" line="2292"/>
-        <source>Bilinear (Sharp)</source>
-        <comment>DisplayScalingMode</comment>
-        <translation>Билинейный (резкий)</translation>
+        <translation>Ближайший сосед (целочисленное)</translation>
     </message>
     <message>
         <location filename="../../core/settings.cpp" line="2293"/>
-        <source>Bilinear (Integer)</source>
+        <source>Bilinear (Smooth)</source>
         <comment>DisplayScalingMode</comment>
-        <translation>Билинейный (целочисленный)</translation>
+        <translation>Билинейное (сглаженное)</translation>
     </message>
     <message>
         <location filename="../../core/settings.cpp" line="2294"/>
+        <source>Bilinear (Hybrid)</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Билинейное (гибридное)</translation>
+    </message>
+    <message>
+        <location filename="../../core/settings.cpp" line="2295"/>
+        <source>Bilinear (Sharp)</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Билинейное (чёткое)</translation>
+    </message>
+    <message>
+        <location filename="../../core/settings.cpp" line="2296"/>
+        <source>Bilinear (Integer)</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Билинейное (целочисленное)</translation>
+    </message>
+    <message>
+        <location filename="../../core/settings.cpp" line="2297"/>
         <source>Lanczos (Sharp)</source>
         <comment>DisplayScalingMode</comment>
-        <translation>Ланцош (резкий)</translation>
+        <translation>Ланцош (чёткое)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2364"/>
+        <location filename="../../core/settings.cpp" line="2367"/>
         <source>Automatic</source>
         <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Автоматический</translation>
+        <translation>Авто</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2365"/>
+        <location filename="../../core/settings.cpp" line="2368"/>
         <source>Disallowed</source>
         <comment>DisplayExclusiveFullscreenControl</comment>
         <translation>Запрещено</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2366"/>
+        <location filename="../../core/settings.cpp" line="2369"/>
         <source>Allowed</source>
         <comment>DisplayExclusiveFullscreenControl</comment>
         <translation>Разрешено</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2401"/>
+        <location filename="../../core/settings.cpp" line="2404"/>
         <source>Screen Resolution</source>
         <comment>DisplayScreenshotMode</comment>
         <translation>Разрешение экрана</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2402"/>
+        <location filename="../../core/settings.cpp" line="2405"/>
         <source>Internal Resolution</source>
         <comment>DisplayScreenshotMode</comment>
         <translation>Внутреннее разрешение</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2403"/>
+        <location filename="../../core/settings.cpp" line="2406"/>
         <source>Internal Resolution (Aspect Uncorrected)</source>
         <comment>DisplayScreenshotMode</comment>
-        <translation>Внутреннее разрешение (без коррекции соотношения сторон)</translation>
+        <translation>Внутреннее разрешение (без коррекции пропорций)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2437"/>
+        <location filename="../../core/settings.cpp" line="2440"/>
         <source>PNG</source>
         <comment>DisplayScreenshotFormat</comment>
         <translation>PNG</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2438"/>
+        <location filename="../../core/settings.cpp" line="2441"/>
         <source>JPEG</source>
         <comment>DisplayScreenshotFormat</comment>
         <translation>JPEG</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2439"/>
+        <location filename="../../core/settings.cpp" line="2442"/>
         <source>WebP</source>
         <comment>DisplayScreenshotFormat</comment>
         <translation>WebP</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2500"/>
+        <location filename="../../core/settings.cpp" line="2503"/>
         <source>Timestamp</source>
         <comment>CaptureFileNameFormat</comment>
         <translation>Метка времени</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2501"/>
+        <location filename="../../core/settings.cpp" line="2504"/>
         <source>Game and Timestamp</source>
         <comment>CaptureFileNameFormat</comment>
         <translation>Игра и метка времени</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2502"/>
+        <location filename="../../core/settings.cpp" line="2505"/>
         <source>Timestamp in Game Folder</source>
         <comment>CaptureFileNameFormat</comment>
         <translation>Метка времени в папке с игрой</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2503"/>
+        <location filename="../../core/settings.cpp" line="2506"/>
         <source>Game and Timestamp in Game Folder</source>
         <comment>CaptureFileNameFormat</comment>
         <translation>Игра и метка времени в папке с игрой</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2547"/>
+        <location filename="../../core/settings.cpp" line="2550"/>
         <source>Top Left</source>
         <comment>NotificationLocation</comment>
         <translation>Вверху слева</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2548"/>
+        <location filename="../../core/settings.cpp" line="2551"/>
         <source>Top Center</source>
         <comment>NotificationLocation</comment>
         <translation>Вверху по центру</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2549"/>
+        <location filename="../../core/settings.cpp" line="2552"/>
         <source>Top Right</source>
         <comment>NotificationLocation</comment>
         <translation>Вверху справа</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2550"/>
+        <location filename="../../core/settings.cpp" line="2553"/>
         <source>Bottom Left</source>
         <comment>NotificationLocation</comment>
         <translation>Внизу слева</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2551"/>
+        <location filename="../../core/settings.cpp" line="2554"/>
         <source>Bottom Center</source>
         <comment>NotificationLocation</comment>
         <translation>Внизу по центру</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2552"/>
+        <location filename="../../core/settings.cpp" line="2555"/>
         <source>Bottom Right</source>
         <comment>NotificationLocation</comment>
         <translation>Внизу справа</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2590"/>
+        <location filename="../../core/settings.cpp" line="2593"/>
         <source>Disabled</source>
         <comment>AchievementChallengeIndicatorMode</comment>
-        <translation>Отключён</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2591"/>
+        <location filename="../../core/settings.cpp" line="2594"/>
         <source>Show Persistent Icons</source>
         <comment>AchievementChallengeIndicatorMode</comment>
         <translation>Показывать постоянные значки</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2592"/>
+        <location filename="../../core/settings.cpp" line="2595"/>
         <source>Show Temporary Icons</source>
         <comment>AchievementChallengeIndicatorMode</comment>
-        <translation>Показать временные значки</translation>
+        <translation>Показывать временные значки</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2593"/>
+        <location filename="../../core/settings.cpp" line="2596"/>
         <source>Show Notifications</source>
         <comment>AchievementChallengeIndicatorMode</comment>
-        <translation>Показать уведомления</translation>
+        <translation>Показывать уведомления</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2632"/>
+        <location filename="../../core/settings.cpp" line="2635"/>
         <source>Disabled</source>
         <comment>AchievementProgressIndicatorMode</comment>
-        <translation>Отключён</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2633"/>
+        <location filename="../../core/settings.cpp" line="2636"/>
         <source>Show Icon</source>
         <comment>AchievementProgressIndicatorMode</comment>
-        <translation>Показать значок</translation>
+        <translation>Показывать значок</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2634"/>
+        <location filename="../../core/settings.cpp" line="2637"/>
         <source>Show Icon and Title</source>
         <comment>AchievementProgressIndicatorMode</comment>
-        <translation>Показать значок и название</translation>
+        <translation>Показывать значок и название</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2669"/>
+        <location filename="../../core/settings.cpp" line="2672"/>
         <source>No Memory Card</source>
         <comment>MemoryCardType</comment>
         <translation>Без карты памяти</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2670"/>
+        <location filename="../../core/settings.cpp" line="2673"/>
         <source>Shared Between All Games</source>
         <comment>MemoryCardType</comment>
         <translation>Общая для всех игр</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2671"/>
+        <location filename="../../core/settings.cpp" line="2674"/>
         <source>Separate Card Per Game (Serial)</source>
         <comment>MemoryCardType</comment>
-        <translation>Отдельная карта для каждой игры (серийный номер)</translation>
+        <translation>Своя для каждой игры (серийный номер)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2672"/>
+        <location filename="../../core/settings.cpp" line="2675"/>
         <source>Separate Card Per Game (Title)</source>
         <comment>MemoryCardType</comment>
-        <translation>Отдельная карта на игру (название)</translation>
+        <translation>Своя для каждой игры (название)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2673"/>
+        <location filename="../../core/settings.cpp" line="2676"/>
         <source>Separate Card Per Game (File Title)</source>
         <comment>MemoryCardType</comment>
-        <translation>Отдельная карта для каждой игры (название файла)</translation>
+        <translation>Своя для каждой игры (имя файла)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2674"/>
+        <location filename="../../core/settings.cpp" line="2677"/>
         <source>Non-Persistent Card (Do Not Save)</source>
         <comment>MemoryCardType</comment>
-        <translation>Непостоянная карта (не сохранять)</translation>
-    </message>
-    <message>
-        <location filename="../../core/settings.cpp" line="2743"/>
-        <source>Disabled</source>
-        <comment>MultitapMode</comment>
-        <translation>Отключен</translation>
-    </message>
-    <message>
-        <location filename="../../core/settings.cpp" line="2744"/>
-        <source>Enable on Port 1 Only</source>
-        <comment>MultitapMode</comment>
-        <translation>Включить только на порту 1</translation>
-    </message>
-    <message>
-        <location filename="../../core/settings.cpp" line="2745"/>
-        <source>Enable on Port 2 Only</source>
-        <comment>MultitapMode</comment>
-        <translation>Включить только на порту 2</translation>
+        <translation>Временная карта (без сохранения)</translation>
     </message>
     <message>
         <location filename="../../core/settings.cpp" line="2746"/>
-        <source>Enable on Ports 1 and 2</source>
+        <source>Disabled</source>
         <comment>MultitapMode</comment>
-        <translation>Включить на портах 1 и 2</translation>
+        <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2807"/>
+        <location filename="../../core/settings.cpp" line="2747"/>
+        <source>Enable on Port 1 Only</source>
+        <comment>MultitapMode</comment>
+        <translation>Подключен в порт 1</translation>
+    </message>
+    <message>
+        <location filename="../../core/settings.cpp" line="2748"/>
+        <source>Enable on Port 2 Only</source>
+        <comment>MultitapMode</comment>
+        <translation>Подключен в порт 2</translation>
+    </message>
+    <message>
+        <location filename="../../core/settings.cpp" line="2749"/>
+        <source>Enable on Ports 1 and 2</source>
+        <comment>MultitapMode</comment>
+        <translation>Подключен в порты 1 и 2</translation>
+    </message>
+    <message>
+        <location filename="../../core/settings.cpp" line="2810"/>
         <source>Maximum (Safer)</source>
         <comment>CDROMReadSpeedup</comment>
         <translation>Максимум (безопасней)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2808"/>
+        <location filename="../../core/settings.cpp" line="2811"/>
         <source>None (Double Speed)</source>
         <comment>CDROMReadSpeedup</comment>
         <translation>Нет (двойная скорость)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2809"/>
+        <location filename="../../core/settings.cpp" line="2812"/>
         <source>2x (Quad Speed)</source>
         <comment>CDROMReadSpeedup</comment>
         <translation>2x (скорость 4x)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2810"/>
+        <location filename="../../core/settings.cpp" line="2813"/>
         <source>3x (6x Speed)</source>
         <comment>CDROMReadSpeedup</comment>
         <translation>3x (скорость 6x)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2811"/>
+        <location filename="../../core/settings.cpp" line="2814"/>
         <source>4x (8x Speed)</source>
         <comment>CDROMReadSpeedup</comment>
         <translation>4x (скорость 8x)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2812"/>
+        <location filename="../../core/settings.cpp" line="2815"/>
         <source>5x (10x Speed)</source>
         <comment>CDROMReadSpeedup</comment>
         <translation>5x (скорость 10x)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2813"/>
+        <location filename="../../core/settings.cpp" line="2816"/>
         <source>6x (12x Speed)</source>
         <comment>CDROMReadSpeedup</comment>
         <translation>6x (скорость 12x)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2816"/>
+        <location filename="../../core/settings.cpp" line="2819"/>
         <source>Maximum (Safer)</source>
         <comment>CDROMSeekSpeedup</comment>
         <translation>Максимум (безопаснее)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2817"/>
+        <location filename="../../core/settings.cpp" line="2820"/>
         <source>None (Normal Speed)</source>
         <comment>CDROMSeekSpeedup</comment>
         <translation>Нет (обычная скорость)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2818"/>
+        <location filename="../../core/settings.cpp" line="2821"/>
         <source>2x</source>
         <comment>CDROMSeekSpeedup</comment>
         <translation>2x</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2819"/>
+        <location filename="../../core/settings.cpp" line="2822"/>
         <source>3x</source>
         <comment>CDROMSeekSpeedup</comment>
         <translation>3x</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2820"/>
+        <location filename="../../core/settings.cpp" line="2823"/>
         <source>4x</source>
         <comment>CDROMSeekSpeedup</comment>
         <translation>4x</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2821"/>
+        <location filename="../../core/settings.cpp" line="2824"/>
         <source>5x</source>
         <comment>CDROMSeekSpeedup</comment>
         <translation>5x</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2822"/>
+        <location filename="../../core/settings.cpp" line="2825"/>
         <source>6x</source>
         <comment>CDROMSeekSpeedup</comment>
         <translation>6x</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2849"/>
+        <location filename="../../core/settings.cpp" line="2852"/>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
-        <translation>Несжатый</translation>
+        <translation>Без сжатия</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2850"/>
+        <location filename="../../core/settings.cpp" line="2853"/>
         <source>Deflate (Low)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Deflate (низкая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2851"/>
+        <location filename="../../core/settings.cpp" line="2854"/>
         <source>Deflate (Default)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Deflate (по умолчанию)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2852"/>
+        <location filename="../../core/settings.cpp" line="2855"/>
         <source>Deflate (High)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Deflate (высокая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2853"/>
+        <location filename="../../core/settings.cpp" line="2856"/>
         <source>Zstandard (Low)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Zstandard (низкая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2854"/>
+        <location filename="../../core/settings.cpp" line="2857"/>
         <source>Zstandard (Default)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Zstandard (по умолчанию)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2855"/>
+        <location filename="../../core/settings.cpp" line="2858"/>
         <source>Zstandard (High)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Zstandard (высокая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2856"/>
+        <location filename="../../core/settings.cpp" line="2859"/>
         <source>XZ (Low)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>XZ (низкая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2857"/>
+        <location filename="../../core/settings.cpp" line="2860"/>
         <source>XZ (Default)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>XZ (по умолчанию)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2858"/>
+        <location filename="../../core/settings.cpp" line="2861"/>
         <source>XZ (High)</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>XZ (высокая)</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2894"/>
+        <location filename="../../core/settings.cpp" line="2897"/>
         <source>None</source>
         <comment>PIODeviceType</comment>
         <translation>Нет</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2895"/>
+        <location filename="../../core/settings.cpp" line="2898"/>
         <source>Xplorer/Xploder Cartridge</source>
         <comment>PIODeviceType</comment>
         <translation>Картридж Xplorer/Xploder</translation>
@@ -33079,7 +33069,7 @@ Do you want to create this directory?</source>
         <location filename="../../util/audio_stream.cpp" line="36"/>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
-        <translation>Не использовать (без вывода)</translation>
+        <translation>Пусто (без вывода)</translation>
     </message>
     <message>
         <location filename="../../util/audio_stream.cpp" line="37"/>
@@ -33103,19 +33093,19 @@ Do you want to create this directory?</source>
         <location filename="../../util/core_audio_stream.cpp" line="133"/>
         <source>Off (Noisy)</source>
         <comment>AudioStretchMode</comment>
-        <translation>Выключен (шумно)</translation>
+        <translation>Откл. (шумно)</translation>
     </message>
     <message>
         <location filename="../../util/core_audio_stream.cpp" line="134"/>
         <source>Resampling (Pitch Shift)</source>
         <comment>AudioStretchMode</comment>
-        <translation>Передискретизация (сдвиг высоты тона)</translation>
+        <translation>Ресэмплинг (сдвиг высоты тона)</translation>
     </message>
     <message>
         <location filename="../../util/core_audio_stream.cpp" line="135"/>
         <source>Time Stretch (Tempo Change, Best Sound)</source>
         <comment>AudioStretchMode</comment>
-        <translation>Растяжение времени (изменение темпа, лучший звук)</translation>
+        <translation>Растяжение по времени (изменение темпа, лучшее звучание)</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1457"/>
@@ -33127,52 +33117,52 @@ Do you want to create this directory?</source>
         <location filename="../../core/android_strings.h" line="1458"/>
         <source>Resampling</source>
         <comment>AudioStretchMode</comment>
-        <translation>Передискретизация</translation>
+        <translation>Ресэмплинг</translation>
     </message>
     <message>
         <location filename="../../core/android_strings.h" line="1459"/>
         <source>Time Stretch</source>
         <comment>AudioStretchMode</comment>
-        <translation>Растяжение времени</translation>
+        <translation>Растяжение по времени</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1815"/>
+        <location filename="../../core/settings.cpp" line="1818"/>
         <source>Automatic</source>
         <comment>GPUPGXPDepthNormalization</comment>
-        <translation>Автоматически</translation>
+        <translation>Авто</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1816"/>
+        <location filename="../../core/settings.cpp" line="1819"/>
         <source>Disabled</source>
         <comment>GPUPGXPDepthNormalization</comment>
         <translation>Откл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1817"/>
+        <location filename="../../core/settings.cpp" line="1820"/>
         <source>Depth Buffer Only</source>
         <comment>GPUPGXPDepthNormalization</comment>
         <translation>Только буфер глубины</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1818"/>
+        <location filename="../../core/settings.cpp" line="1821"/>
         <source>Depth Buffer and Texture Correction</source>
         <comment>GPUPGXPDepthNormalization</comment>
         <translation>Буфер глубины и коррекция текстур</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2328"/>
+        <location filename="../../core/settings.cpp" line="2331"/>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
-        <translation>Автоматически</translation>
+        <translation>Авто</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2329"/>
+        <location filename="../../core/settings.cpp" line="2332"/>
         <source>Enabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Вкл.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="2330"/>
+        <location filename="../../core/settings.cpp" line="2333"/>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Откл.</translation>
@@ -33278,7 +33268,7 @@ Do you want to create this directory?</source>
     <message>
         <location filename="../settingswindow.cpp" line="144"/>
         <source>Cheats</source>
-        <translation>Читы</translation>
+        <translation>Чит-коды</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="146"/>
@@ -33314,7 +33304,7 @@ Do you want to create this directory?</source>
     <message>
         <location filename="../settingswindow.cpp" line="181"/>
         <source>&lt;strong&gt;Achievement Settings&lt;/strong&gt;&lt;hr&gt;DuckStation uses RetroAchievements as an achievement database and for tracking progress. To use achievements, please sign up for an account at &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. To view the achievement list in-game, press the hotkey for &lt;strong&gt;Open Pause Menu&lt;/strong&gt; and select &lt;strong&gt;Achievements&lt;/strong&gt; from the menu. Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Настройки достижений&lt;/strong&gt;&lt;hr&gt;DuckStation использует RetroAchievements в качестве базы данных достижений и для отслеживания прогресса. Чтобы использовать достижения, пожалуйста, зарегистрируйте аккаунт на сайте &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. Чтобы просмотреть список достижений в игре, нажмите горячую клавишу &lt;strong&gt;Открыть меню паузы&lt;/strong&gt; и выберите &lt;strong&gt;Достижения&lt;/strong&gt; из меню. Наведите курсор на опцию для получения дополнительной информации, а для прокрутки этой панели используйте Shift+колесо.</translation>
+        <translation>&lt;strong&gt;Настройки достижений&lt;/strong&gt;&lt;hr&gt;DuckStation использует RetroAchievements в качестве базы данных достижений и для отслеживания прогресса. Чтобы использовать достижения, создайте учётную запись на сайте &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. Для просмотра списка достижений во время игры нажмите горячую клавишу, заданную для действия &lt;strong&gt;«Открыть меню паузы»&lt;/strong&gt;, и выберите пункт меню &lt;strong&gt;«Достижения»&lt;/strong&gt;. Наведите курсор мыши на опцию для получения дополнительной информации, используйте Shift+колёсико мыши для прокрутки этой панели.</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="187"/>
@@ -33356,9 +33346,9 @@ Do you want to create this directory?</source>
         <source>Are you sure you want to restore the default settings? Any preferences will be lost.
 
 You cannot undo this action.</source>
-        <translation>Вы уверены, что хотите восстановить настройки по умолчанию? Любые предпочтения будут потеряны.
+        <translation>Вы действительно хотите восстановить настройки по умолчанию? Любые изменения будут утеряны.
 
-Отменить это действие нельзя.</translation>
+Это действие нельзя отменить.</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="379"/>
@@ -33433,17 +33423,17 @@ You cannot undo this action.</source>
     <message>
         <location filename="../settingswindow.cpp" line="218"/>
         <source>Disables all enhancement options, simulating the system as accurately as possible. Use to quickly determine whether an enhancement is responsible for game bugs.</source>
-        <translation>Отключение всех параметров улучшений, максимально точно моделируя систему. Используйте, чтобы быстро определить, является ли улучшение причиной ошибок в игре.</translation>
+        <translation>Отключает все опции улучшений для максимально точной имитации работы системы. Используйте для быстрого выявления проблем в играх, вызванных улучшениями.</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="350"/>
         <source>Confirm Restore Defaults</source>
-        <translation>Подтвердите восстановление настроек по умолчанию</translation>
+        <translation>Подтвердите сброк настроек</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="416"/>
         <source>Per-game configuration copied from global settings.</source>
-        <translation>Конфигурация каждой игры скопирована из глобальных настроек.</translation>
+        <translation>Скопированы глобальные настройки для конфигурации игры.</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="426"/>
@@ -33452,16 +33442,16 @@ You cannot undo this action.</source>
 Any current setting values will be lost.
 
 Do you want to continue?</source>
-        <translation>Конфигурация этой игры будет очищена.
+        <translation>Будет удалена конфигурация для этой игры.
 
-Любые текущие значения настроек будут потеряны.
+Все изменения настроек будут утеряны.
 
-Вы хотите продолжить?</translation>
+Продолжить?</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="438"/>
         <source>Per-game configuration cleared.</source>
-        <translation>Конфигурация для каждой игры удалена.</translation>
+        <translation>Конфигурация игры удалена.</translation>
     </message>
     <message>
         <location filename="../settingswindow.cpp" line="465"/>
@@ -34022,7 +34012,7 @@ Token generated %2</source>
     <message>
         <location filename="../qthost.cpp" line="1158"/>
         <location filename="../../core/fullscreenui.cpp" line="818"/>
-        <location filename="../../core/system.cpp" line="5895"/>
+        <location filename="../../core/system.cpp" line="5904"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
@@ -34033,12 +34023,12 @@ Token generated %2</source>
         <translation>Хотите установить файл BIOS сейчас?</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5587"/>
+        <location filename="../../core/system.cpp" line="5596"/>
         <source>Compatibility settings are not enabled. Some games may not function correctly.</source>
-        <translation>Настройки совместимости не включены. Некоторые игры могут работать некорректно.</translation>
+        <translation>Настройки совместимости отключены. Некоторые игры могут работать некорректно.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="1955"/>
+        <location filename="../../core/system.cpp" line="1964"/>
         <source>You are attempting to run a libcrypt protected game without an SBI file:
 
 {0}: {1}
@@ -34086,7 +34076,7 @@ Do you wish to continue?</source>
         <location filename="../../core/system.cpp" line="469"/>
         <source>Cheats</source>
         <comment>Taint</comment>
-        <translation>Читы</translation>
+        <translation>Чит-коды</translation>
     </message>
     <message>
         <location filename="../../core/system.cpp" line="470"/>
@@ -34101,13 +34091,13 @@ Do you wish to continue?</source>
         <translation>Запуск отменен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3210"/>
-        <location filename="../../core/system.cpp" line="3541"/>
+        <location filename="../../core/system.cpp" line="3219"/>
+        <location filename="../../core/system.cpp" line="3550"/>
         <source>System is not in correct state.</source>
         <translation>Система находится в неправильном состоянии.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4783"/>
+        <location filename="../../core/system.cpp" line="4792"/>
         <source>You are attempting to run a libcrypt protected game without an SBI file:
 
 {0}: {1}
@@ -34124,109 +34114,109 @@ The name of the SBI file must match the name of the disc image.</source>
 Имя файла SBI должно совпадать с именем образа диска.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4533"/>
+        <location filename="../../core/system.cpp" line="4542"/>
         <source>Switched to sub-image {} ({}) in &apos;{}&apos;.</source>
         <translation>Переключено на подобраз {} ({}) в &apos;{}&apos;.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5530"/>
+        <location filename="../../core/system.cpp" line="5539"/>
         <source>CPU clock speed is set to {}% ({} / {}). This may crash games.</source>
         <translation>Тактовая частота процессора установлена на {}% ({} / {}). Это может привести к сбою игр.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5545"/>
+        <location filename="../../core/system.cpp" line="5554"/>
         <source>Multisample anti-aliasing is enabled, some games may not render correctly.</source>
         <translation>Включено мультисэмпловое сглаживание, некоторые игры могут отображаться некорректно.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5550"/>
+        <location filename="../../core/system.cpp" line="5559"/>
         <source>Round upscaled texture coordinates is enabled. This may cause rendering errors.</source>
         <translation>Округление координат масштабированных текстур включено. Это может привести к ошибкам отрисовки.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5896"/>
+        <location filename="../../core/system.cpp" line="5905"/>
         <source>Failed to save resume state: {}</source>
         <translation>Не удалось сохранить состояние для возобновления: {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3546"/>
+        <location filename="../../core/system.cpp" line="3555"/>
         <source>Cannot save state while memory card is being saved.</source>
         <translation>Невозможно сохранить состояние во время сохранения карты памяти.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="2740"/>
+        <location filename="../../core/system.cpp" line="2749"/>
         <source>This save state was created with a different BIOS. This may cause stability issues.</source>
         <translation>Это состояние сохранения было создано с использованием другого BIOS. Это может вызвать проблемы со стабильностью.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3380"/>
+        <location filename="../../core/system.cpp" line="3389"/>
         <source>Save state is incompatible: minimum version is {0} but state is version {1}.</source>
         <translation>Сохранённое состояние несовместимо: минимальная версия - {0}, но состояние - версия {1}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3388"/>
+        <location filename="../../core/system.cpp" line="3397"/>
         <source>Save state is incompatible: maximum version is {0} but state is version {1}.</source>
         <translation>Сохранённое состояние несовместимо: максимальная версия - {0}, но состояние - версия {1}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3284"/>
+        <location filename="../../core/system.cpp" line="3293"/>
         <source>Failed to open CD image &apos;{}&apos; used by save state:
 </source>
         <translation>Не удалось открыть образ компакт-диска &apos;{}&apos;, используемый в сохранении состояния:
 </translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6580"/>
+        <location filename="../../core/system.cpp" line="6589"/>
         <source>Using disc-specific memory card &apos;{}&apos; instead of per-game card.</source>
         <translation>Использование карты памяти &apos;{}&apos; для конкретного диска вместо карты для каждой игры.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5537"/>
+        <location filename="../../core/system.cpp" line="5546"/>
         <source>CD-ROM read/seek speedup is enabled. This may crash games.</source>
-        <translation>Ускорение чтения/поиска дисковода включено. Это может привести к сбоям в играх.</translation>
+        <translation>Включено ускорение чтения/поиска данных CD-ROM. Это может привести к сбоям в играх.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5569"/>
+        <location filename="../../core/system.cpp" line="5578"/>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
-        <translation>Используется кэшированный интерпретатор, который может быть несовместим с некоторыми играми.</translation>
+        <translation>Используется кэшированный интерпретатор - возможно снижение совместимости с некоторыми играми.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5574"/>
+        <location filename="../../core/system.cpp" line="5583"/>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>
         <translation>Кэш текстур включен. Эта функция является экспериментальной, некоторые игры могут отображаться некорректно.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5581"/>
+        <location filename="../../core/system.cpp" line="5590"/>
         <source>Fastmem mode is set to {}, this will reduce performance.</source>
         <translation>Режим Fastmem установлен на {}, это снизит производительность.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5518"/>
+        <location filename="../../core/system.cpp" line="5527"/>
         <source>Safe mode is enabled.</source>
         <translation>Безопасный режим включен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5458"/>
+        <location filename="../../core/system.cpp" line="5467"/>
         <source>Overclock disabled.</source>
         <translation>Разгон отключен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5464"/>
+        <location filename="../../core/system.cpp" line="5473"/>
         <source>Resolution scale set to 1x.</source>
         <translation>Масштаб разрешения установлен на 1x.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5466"/>
+        <location filename="../../core/system.cpp" line="5475"/>
         <source>Multisample anti-aliasing disabled.</source>
         <translation>Мультисэмпловое сглаживание отключено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5540"/>
+        <location filename="../../core/system.cpp" line="5549"/>
         <source>Frame rate is not set to automatic. Games may run at incorrect speeds.</source>
         <translation>Частота кадров не установлена в автоматическом режиме. Игры могут работать на неправильной скорости.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../core/system.cpp" line="1763"/>
+        <location filename="../../core/system.cpp" line="1772"/>
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
             <numerusform>Вы не можете сделать паузу, пока не пройдет еще %n секунда.</numerusform>
@@ -34235,51 +34225,51 @@ The name of the SBI file must match the name of the disc image.</source>
         </translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4735"/>
+        <location filename="../../core/system.cpp" line="4744"/>
         <source>No valid game is running.</source>
         <translation>В данный момент не запущено ни одной игры.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4856"/>
+        <location filename="../../core/system.cpp" line="4865"/>
         <source>Current game does not have multiple discs.</source>
         <translation>Текущая игра не имеет нескольких дисков.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4877"/>
+        <location filename="../../core/system.cpp" line="4886"/>
         <source>Could not determine current disc for switching.</source>
         <translation>Не удалось определить текущий диск для переключения.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4839"/>
-        <location filename="../../core/system.cpp" line="4889"/>
+        <location filename="../../core/system.cpp" line="4848"/>
+        <location filename="../../core/system.cpp" line="4898"/>
         <source>There is no previous disc to switch to.</source>
         <translation>Нет предыдущего диска, на который можно было бы переключиться.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4840"/>
-        <location filename="../../core/system.cpp" line="4890"/>
+        <location filename="../../core/system.cpp" line="4849"/>
+        <location filename="../../core/system.cpp" line="4899"/>
         <source>There is no next disc to switch to.</source>
         <translation>Нет следующего диска, на который можно было бы переключиться.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4910"/>
+        <location filename="../../core/system.cpp" line="4919"/>
         <source>No disc found for serial {}.</source>
         <translation>Не найден диск для серийного номера {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5430"/>
+        <location filename="../../core/system.cpp" line="5439"/>
         <source>This save state was created with the following tainted options, and may be unstable.
 You must save to a memory card and reset the game to clear any effects.</source>
         <translation>Это сохранённое состояние было создано с использованием следующих опасных настроек и может быть нестабильным.
 Чтобы устранить все последствия, необходимо сохранить игру на карту памяти и перезапустить ее.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5555"/>
+        <location filename="../../core/system.cpp" line="5564"/>
         <source>PGXP Geometry Tolerance is not set to default. This may cause rendering errors.</source>
         <translation>Допуск геометрии PGXP не установлен по умолчанию. Это может привести к ошибкам рендеринга.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5468"/>
+        <location filename="../../core/system.cpp" line="5477"/>
         <source>Dithering set to unscaled.</source>
         <translation>Дизеринг установлен на значение &quot;Без масштабирования&quot;.</translation>
     </message>
@@ -34290,17 +34280,17 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>Несоответствие карты памяти</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="2713"/>
+        <location filename="../../core/system.cpp" line="2722"/>
         <source>This save state was created with a different console region, and may be unstable.</source>
         <translation>Это состояние сохранения было создано с другим регионом консоли и может работать нестабильно.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="2816"/>
+        <location filename="../../core/system.cpp" line="2825"/>
         <source>CPU Overclock Changed</source>
         <translation>Изменён разгон процессора</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="2818"/>
+        <location filename="../../core/system.cpp" line="2827"/>
         <source>The save state does not match the current configuration.
 Save State: {0}%
 Configuration: {1}%</source>
@@ -34329,12 +34319,12 @@ Configuration: {1}%</source>
         <translation>Не удалось выделить память для состояний перемотки назад: {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3277"/>
+        <location filename="../../core/system.cpp" line="3286"/>
         <source>Failed to open CD image from save state.</source>
         <translation>Не удалось открыть образ диска из сохранённого состояния.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3279"/>
+        <location filename="../../core/system.cpp" line="3288"/>
         <source>Path: {0}
 Error: {1}
 Using current CD image, this may result in instability.</source>
@@ -34343,215 +34333,215 @@ Using current CD image, this may result in instability.</source>
 Использование текущего образа диска может привести к нестабильности.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3614"/>
+        <location filename="../../core/system.cpp" line="3623"/>
         <source>Global Save Slot {}</source>
         <translation>Глобальная ячейка сохранения {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3616"/>
+        <location filename="../../core/system.cpp" line="3625"/>
         <source>Save Slot {}</source>
         <translation>Ячейка сохранения {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3628"/>
-        <location filename="../../core/system.cpp" line="3671"/>
+        <location filename="../../core/system.cpp" line="3637"/>
+        <location filename="../../core/system.cpp" line="3680"/>
         <source>Save States Unavailable</source>
         <translation>Сохранённые состояния недоступны</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3629"/>
-        <location filename="../../core/system.cpp" line="3672"/>
+        <location filename="../../core/system.cpp" line="3638"/>
+        <location filename="../../core/system.cpp" line="3681"/>
         <source>Save states require a disc inserted with a valid serial.</source>
         <translation>Сохранённые состояния требуют вставленный диск с действительным серийным номером.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3638"/>
+        <location filename="../../core/system.cpp" line="3647"/>
         <source>No save state found in slot {}.</source>
         <translation>Не найдено сохранённое состояние в ячейке {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3651"/>
+        <location filename="../../core/system.cpp" line="3660"/>
         <source>Loaded save state from {}.</source>
         <translation>Загружено сохранённое состояние из {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3657"/>
+        <location filename="../../core/system.cpp" line="3666"/>
         <source>Failed to load state from {0}:
 {1}</source>
         <translation>Не удалось загрузить состояние из {0}:
 {1}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3680"/>
+        <location filename="../../core/system.cpp" line="3689"/>
         <source>Saving state to {}...</source>
         <translation>Сохранение состояния в {}...</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3692"/>
+        <location filename="../../core/system.cpp" line="3701"/>
         <source>State saved to {}.</source>
         <translation>Состояние сохранено в {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3698"/>
+        <location filename="../../core/system.cpp" line="3707"/>
         <source>Failed to save state to {0}:
 {1}</source>
         <translation>Не удалось сохранить состояние в {0}:
 {1}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4208"/>
+        <location filename="../../core/system.cpp" line="4217"/>
         <source>Failed to inhibit screensaver</source>
         <translation>Не удалось отключить заставку</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4209"/>
+        <location filename="../../core/system.cpp" line="4218"/>
         <source>Failed to allow screensaver</source>
         <translation>Не удалось включить заставку</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4342"/>
-        <location filename="../../core/system.cpp" line="6518"/>
+        <location filename="../../core/system.cpp" line="4351"/>
+        <location filename="../../core/system.cpp" line="6527"/>
         <source>Memory Card Slot {}</source>
         <translation>Ячейка карты памяти {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4343"/>
+        <location filename="../../core/system.cpp" line="4352"/>
         <source>Card changed to {}.</source>
         <translation>Карта сменилась на {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="4658"/>
-        <location filename="../../core/system.cpp" line="4670"/>
+        <location filename="../../core/system.cpp" line="4667"/>
+        <location filename="../../core/system.cpp" line="4679"/>
         <source>Physical Disc</source>
         <translation>Физический диск</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5462"/>
+        <location filename="../../core/system.cpp" line="5471"/>
         <source>2MB VRAM disabled.</source>
-        <translation>2 МБ видеопамяти отключено.</translation>
+        <translation>Отключено 2 МБ видеопамяти.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5472"/>
+        <location filename="../../core/system.cpp" line="5481"/>
         <source>Texture filtering disabled.</source>
         <translation>Фильтрация текстур отключена.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5475"/>
+        <location filename="../../core/system.cpp" line="5484"/>
         <source>Wireframe rendering disabled.</source>
         <translation>Каркасная отрисовка отключена.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5477"/>
+        <location filename="../../core/system.cpp" line="5486"/>
         <source>Textures enabled.</source>
         <translation>Текстуры включены.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5479"/>
+        <location filename="../../core/system.cpp" line="5488"/>
         <source>Vertex lighting enabled.</source>
         <translation>Вершинное освещение включено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5481"/>
+        <location filename="../../core/system.cpp" line="5490"/>
         <source>Downsampling disabled.</source>
         <translation>Понижение разрешения отключено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5483"/>
+        <location filename="../../core/system.cpp" line="5492"/>
         <source>Interlaced rendering enabled.</source>
         <translation>Чересстрочная отрисовка включена.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5485"/>
+        <location filename="../../core/system.cpp" line="5494"/>
         <source>Video timings set to default.</source>
         <translation>Тайминги видео установлены по умолчанию.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5487"/>
+        <location filename="../../core/system.cpp" line="5496"/>
         <source>Widescreen rendering disabled.</source>
         <translation>Широкоэкранная отрисовка отключена.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5489"/>
+        <location filename="../../core/system.cpp" line="5498"/>
         <source>PGXP disabled.</source>
         <translation>PGXP отключен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5491"/>
+        <location filename="../../core/system.cpp" line="5500"/>
         <source>Texture modulation cropping disabled.</source>
         <translation>Отключена «Обрезка с модуляцией текстуры».</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5493"/>
+        <location filename="../../core/system.cpp" line="5502"/>
         <source>GPU texture cache disabled.</source>
         <translation>Текстурный кэш ГП отключен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5495"/>
+        <location filename="../../core/system.cpp" line="5504"/>
         <source>FMV chroma smoothing disabled.</source>
         <translation>Сглаживание цветности FMV отключено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5497"/>
+        <location filename="../../core/system.cpp" line="5506"/>
         <source>CD-ROM read speedup disabled.</source>
         <translation>Ускорение чтения дисковода отключено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5499"/>
+        <location filename="../../core/system.cpp" line="5508"/>
         <source>CD-ROM seek speedup disabled.</source>
         <translation>Ускорение поиска на дисководе отключено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5501"/>
+        <location filename="../../core/system.cpp" line="5510"/>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Звук CD-ROM отключен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5503"/>
+        <location filename="../../core/system.cpp" line="5512"/>
         <source>VRAM write texture replacements disabled.</source>
         <translation>Замена текстур записи в VRAM отключена.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5505"/>
+        <location filename="../../core/system.cpp" line="5514"/>
         <source>Use old MDEC routines disabled.</source>
         <translation>Использовать старые процедуры MDEC отключено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5507"/>
+        <location filename="../../core/system.cpp" line="5516"/>
         <source>PIO device removed.</source>
         <translation>Устройство PIO удалено.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5509"/>
+        <location filename="../../core/system.cpp" line="5518"/>
         <source>PCDrv disabled.</source>
         <translation>PCDrv отключен.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5511"/>
+        <location filename="../../core/system.cpp" line="5520"/>
         <source>PCSX Expansion Region disabled.</source>
         <translation>Регион расширения PCSX отключён.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5513"/>
+        <location filename="../../core/system.cpp" line="5522"/>
         <source>Fast boot disabled.</source>
         <translation>Быстрая загрузка отключена.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5560"/>
+        <location filename="../../core/system.cpp" line="5569"/>
         <source>RAM size is set to {}, this may be incompatible with some games.</source>
         <translation>Установлен объём ОЗУ {}, это может быть несовместимо с некоторыми играми.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5565"/>
+        <location filename="../../core/system.cpp" line="5574"/>
         <source>VRAM size is set to {}, this may be incompatible with some games.</source>
         <translation>Установлен объём видеопамяти {}, это может быть несовместимо с некоторыми играми.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5590"/>
+        <location filename="../../core/system.cpp" line="5599"/>
         <source>CD-ROM SubQ Skew is enabled. This will break games.</source>
-        <translation>CD-ROM SubQ Skew включён. Это нарушит работу игр.</translation>
+        <translation>Включено CD-ROM SubQ Skew. Это нарушит работу игр.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5601"/>
+        <location filename="../../core/system.cpp" line="5610"/>
         <source>One or more unsafe settings is enabled.</source>
         <translation>Включена одна или несколько небезопасных настроек.</translation>
     </message>
@@ -34571,36 +34561,36 @@ Using current CD image, this may result in instability.</source>
         <translation>Недопустимый слот перемотки назад {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5935"/>
+        <location filename="../../core/system.cpp" line="5944"/>
         <source>Undo load state</source>
         <translation>Отменить загрузку состояния</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5943"/>
+        <location filename="../../core/system.cpp" line="5952"/>
         <source>Undo Load State</source>
         <translation>Отменить загрузку состояния</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5950"/>
+        <location filename="../../core/system.cpp" line="5959"/>
         <source>Failed to load undo state, restarting game.
 {}</source>
         <translation>Не удалось загрузить отмену сохранённого состояния, игра перезапускается.
 {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5960"/>
+        <location filename="../../core/system.cpp" line="5969"/>
         <source>Loaded undo save state created {}.</source>
         <translation>Загружено состояние отмены сохранения, созданное {}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6819"/>
+        <location filename="../../core/system.cpp" line="6828"/>
         <source>Failed to change GPU dump: {}</source>
         <translation>Не удалось изменить дамп ГП: {}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6164"/>
+        <location filename="../../core/system.cpp" line="6173"/>
         <source>capturing audio and video</source>
-        <translation>запись звука и видео</translation>
+        <translation>захват звука и изображения</translation>
     </message>
     <message>
         <location filename="../../core/system.cpp" line="472"/>
@@ -34609,42 +34599,42 @@ Using current CD image, this may result in instability.</source>
         <translation>Расширение видеопамяти</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="3095"/>
+        <location filename="../../core/system.cpp" line="3104"/>
         <source>Unknown BIOS</source>
         <translation>Неизвестный BIOS</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6165"/>
+        <location filename="../../core/system.cpp" line="6174"/>
         <source>capturing video</source>
-        <translation>запись видео</translation>
+        <translation>запись изображения</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6166"/>
+        <location filename="../../core/system.cpp" line="6175"/>
         <source>capturing audio</source>
-        <translation>запись звука</translation>
+        <translation>захват звука</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6251"/>
+        <location filename="../../core/system.cpp" line="6260"/>
         <source>Failed to create media capture: {0}</source>
         <translation>Не удалось сделать запись мультимедиа: {0}</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6259"/>
+        <location filename="../../core/system.cpp" line="6268"/>
         <source>Starting {0} to &apos;{1}&apos;.</source>
         <translation>Начата {0} в &apos;{1}&apos;.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6299"/>
+        <location filename="../../core/system.cpp" line="6308"/>
         <source>Stopped {0} to &apos;{1}&apos;.</source>
         <translation>Остановлена {0} в &apos;{1}&apos;.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6306"/>
+        <location filename="../../core/system.cpp" line="6315"/>
         <source>Stopped {0}: {1}.</source>
         <translation>Остановлена {0}: {1}.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="6521"/>
+        <location filename="../../core/system.cpp" line="6530"/>
         <source>Cannot use per-game memory card without a disc.
 Using shared card instead.</source>
         <translation>Невозможно использовать игровую карту памяти без диска.
@@ -34677,12 +34667,12 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 По юридическим причинам вы должны получить BIOS с настоящей консоли PS1/PS2, которой вы владеете (заимствование не считается).</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1183"/>
+        <location filename="../../core/settings.cpp" line="1186"/>
         <source>Rewind has been disabled.</source>
         <translation>Перемотка назад отключена.</translation>
     </message>
     <message>
-        <location filename="../../core/settings.cpp" line="1184"/>
+        <location filename="../../core/settings.cpp" line="1187"/>
         <source>Rewind and runahead cannot be used at the same time.</source>
         <translation>Перемотку назад и опережение нельзя использовать одновременно.</translation>
     </message>
@@ -34693,12 +34683,12 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Расширение ОЗУ</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5460"/>
+        <location filename="../../core/system.cpp" line="5469"/>
         <source>RAM size set to default.</source>
         <translation>Установлен стандартный размер ОЗУ.</translation>
     </message>
     <message>
-        <location filename="../../core/system.cpp" line="5515"/>
+        <location filename="../../core/system.cpp" line="5524"/>
         <source>Reset SPU on game start disabled.</source>
         <translation>Выключен сброс SPU при запуске игры.</translation>
     </message>
